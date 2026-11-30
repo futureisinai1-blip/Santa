@@ -70,7 +70,7 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .pbl b{flex:none;color:#1d7a46}.pbl b.ov{color:var(--red)}
 .pbe{font-size:12px;color:#5b5f63;flex:1;margin:8px 0}
 .pbt{font-size:11px;color:#5b5f63;margin-top:4px}
-.pbe-btn{flex:none;min-height:32px;margin-top:5px;background:var(--cink);color:var(--card);font-size:13px;padding:0 10px;border-radius:9px}
+.pbe-btn{flex:none;min-width:0;min-height:32px;margin-top:5px;background:var(--cink);color:var(--card);font-size:12.5px;padding:0 4px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hand .addc{aspect-ratio:5/7}
 
 /* opening scene */
@@ -266,7 +266,7 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 @keyframes tbBclose{from{transform:translateZ(-24px) rotateX(28deg)}to{transform:translateZ(-24px) rotateX(-90deg)}}
 .swbtn{display:block;margin:18px auto 0;background:none;border:0;min-height:44px;padding:8px 12px;color:rgba(255,253,246,.7);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
 .swbtn:hover{color:#fff;background:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.intro):not(.intro *):not(#outv *){animation:none!important;transition:none!important}.intro .ibox,.intro .ic{transition-duration:.7s!important}}
 
 main,#reveal,#join,#accept,#locked{position:relative;z-index:1}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,max-content));gap:10px;margin-top:16px}
@@ -484,7 +484,7 @@ const budgetText=b=>b?('up to $'+b):'not set yet';
 const corner=(c,cls)=>("<span class=\"corner "+(cls)+"\">"+(c.r)+"<span>"+(c.s)+"</span></span>");
 const RETRYABLE=/NetworkError|HTTP 0|Failed to fetch|timed? ?out|server error|try again|too many times|temporarily|unavailable|Load failed/i;
 const API="https://script.google.com/macros/s/AKfycbw4Yqi7AWd0CEqTzbG--nNFUZ3CwfEVCVHSK0Ti7nPgcG7ABsqcD0TcXBcRXLWLk0vt/exec";
-const run1=(fn,a)=>new Promise((res,rej)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('NetworkError: timed out'))}},25000);
+const run1=(fn,a)=>new Promise((res,rej)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('NetworkError: timed out'))}},45000);
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),credentials:'omit',redirect:'follow'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(done)return;done=true;clearTimeout(t);if(j&&j.ok)res(j.r);else rej(new Error((j&&j.e)||'Something went wrong'))}).catch(e=>{if(done)return;done=true;clearTimeout(t);rej(new Error('NetworkError: '+((e&&e.message)||e)))})});
 const run=async(fn,...a)=>{let last;for(let k=0;k<3;k++){try{return await run1(fn,a)}catch(e){last=e;if(!RETRYABLE.test(String(e&&e.message||e)))throw e;if(k<2){netNote(true);await new Promise(r=>setTimeout(r,900*(k+1)))}}}netNote(false);throw new Error('Connection hiccup — check your signal and try again.')};
 let netT=null;function netNote(on){const el=$('net');if(!el)return;clearTimeout(netT);if(on){el.hidden=false;netT=setTimeout(()=>{el.hidden=true},6000)}else el.hidden=true}
@@ -527,8 +527,8 @@ try{localStorage.setItem('fss-token',token)}catch(e){}
 /* opening scene */
 let introT=[];
 function playIntro(title,sub){const el=$('intro');$('iwh').textContent=title;$('iws').textContent=sub;el.hidden=false;el.className='intro';introT.forEach(clearTimeout);introT=[];
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.className='intro x-in x-fan x-done';return}
-  const steps=[['x-in',80],['x-open',900],['x-out',1500],['x-away',2300],['x-shuf',2900],['x-fan',4250],['x-done',4900]];let cls='intro';
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps=calm?[['x-in',80],['x-open',800],['x-fan',1500],['x-done',2300]]:[['x-in',80],['x-open',900],['x-out',1500],['x-away',2300],['x-shuf',2900],['x-fan',4250],['x-done',4900]];let cls='intro';
   steps.forEach(([c,t])=>introT.push(setTimeout(()=>{if(c==='x-fan')cls=cls.replace(' x-shuf','');cls+=' '+c;el.className=cls},t)))}
 function endIntro(){introT.forEach(clearTimeout);$('intro').hidden=true;window.scrollTo(0,0)}
 $('igo').onclick=endIntro;$('iskip').onclick=endIntro;
@@ -596,14 +596,14 @@ $('jnSend').onclick=async()=>{const nm=$('jnName').value.trim(),items=clean(read
   if(!nm){toast('Add your name first');$('jnName').focus();return}
   if(!items.length){toast('Add at least one wish');return}
   const bad=items.findIndex(i=>over(i,capNow));if(bad>=0){toast(("Wish "+(bad+1)+" is over the $"+(capNow)+" limit"));return}
-  const b=$('jnSend');b.disabled=true;b.textContent='Saving…';
-  try{const em=$('jnEmail').value.trim();let r=await run('api_join',token,nm,jnPick,items,em);
+  const b=$('jnSend');b.disabled=true;b.textContent='Saving…';const busy=setTimeout(()=>{if(b.disabled)b.textContent='Lots of family joining — hang tight…'},5000);
+  try{const em=$('jnEmail').value.trim();let r=await run('api_join',token,nm,jnPick,items,em);clearTimeout(busy);
     if(r&&r.linkSent){toast('Is that you? We just emailed your private link to '+r.linkSent+' — open it to get back in.',9000);b.disabled=false;b.textContent='Deal me in';return}
     if(r&&r.reclaim){token=r.reclaim;try{localStorage.setItem('fss-token',token)}catch(e){}r=await run('api_join',token,nm,jnPick,items,em);toast('Welcome back! Your card is saved.')}
     else if(r&&r.swapped!=null){toast('Your '+cardName(r.swapped)+' got snatched a second before you — you\'re the '+cardName(r.card)+' instead. Change it anytime with Edit my card.',8000)}
     else toast('You\'re in the deck!');
     try{localStorage.removeItem('fss-draft')}catch(e){}await loadGuest(false)}
-  catch(e){toast(errMsg(e));b.disabled=false;b.textContent=G&&G.me&&G.me.status==='in'?'Save my card':'Deal me in';try{G=await run('api_state',token);taken=new Set(G.taken);if(jnPick!=null&&taken.has(jnPick)&&!(G.me&&G.me.card===jnPick))jnPick=null;drawDeck()}catch(x){}}};
+  catch(e){clearTimeout(busy);toast(errMsg(e));b.disabled=false;b.textContent=G&&G.me&&G.me.status==='in'?'Save my card':'Deal me in';try{G=await run('api_state',token);taken=new Set(G.taken);if(jnPick!=null&&taken.has(jnPick)&&!(G.me&&G.me.card===jnPick))jnPick=null;drawDeck()}catch(x){}}};
 function newPlayer(){const who=G&&G.me&&G.me.name;if(!confirmTap('sw','Tap again to add someone new on this phone'+(who?' — '+who+' stays in the deck':'')))return;
   token=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24);
   try{localStorage.setItem('fss-token',token);localStorage.removeItem('fss-draft')}catch(e){}
@@ -644,7 +644,7 @@ function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==
   $('hand').innerHTML=ins.map(p=>{const c=card((p.card==null?0:p.card)),k=p.wishes.length;
     const back=k?'<ol class="pbl">'+p.wishes.map(i=>'<li><span>'+esc(i.t||i.b)+(i.b&&i.t?' <em>'+esc(i.b)+'</em>':'')+'</span>'+(i.u?' 🔗':'')+(money(i.p)!=null?'<b class="'+(over(i,S.budget)?'ov':'')+'">$'+esc(money(i.p))+'</b>':'')+'</li>').join('')+'</ol>':'<p class="pbe">No wishes yet</p>';
     const badges=(complete(p.wishes)?'<span class="done-badge">✓ List complete</span>':'')+(A.dealtAt&&!A.stale?(p.drew?'<span class="done-badge">✓ Drew</span>':'<span class="nodraw">Not drawn yet</span>'):'');
-    return ("<div class=\"pcw\" data-flip=\""+(esc(p.id))+"\" role=\"button\" tabindex=\"0\" aria-label=\""+(esc(p.name))+", tap to flip\"><div class=\"pcin\"><div class=\"pc pf "+(isRed(c.s)?'red':'')+"\">"+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><span class=\"pname\">"+(esc(p.name))+"</span><span class=\"pmeta\">"+(k?k+' wish'+(k>1?'es':''):'No wishes yet')+(p.hasEmail?' · ✉':'')+"</span>"+(badges)+"<span class=\"pflip\">Tap to flip</span>"+(corner(c,'br'))+"</div><div class=\"pc pb\"><span class=\"pbh\">"+(c.r)+(c.s)+" "+(esc(p.name))+"</span>"+(back)+"<div style=\"display:flex;gap:4px\"><button class=\"pbe-btn\" style=\"flex:1\" data-me=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Link</button><button class=\"pbe-btn\" style=\"flex:1;background:#8a0a1f\" data-rm=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Remove</button></div></div></div></div>")}).join('');
+    return ("<div class=\"pcw\" data-flip=\""+(esc(p.id))+"\" role=\"button\" tabindex=\"0\" aria-label=\""+(esc(p.name))+", tap to flip\"><div class=\"pcin\"><div class=\"pc pf "+(isRed(c.s)?'red':'')+"\">"+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><span class=\"pname\">"+(esc(p.name))+"</span><span class=\"pmeta\">"+(k?k+' wish'+(k>1?'es':''):'No wishes yet')+(p.hasEmail?' · ✉':'')+"</span>"+(badges)+"<span class=\"pflip\">Tap to flip</span>"+(corner(c,'br'))+"</div><div class=\"pc pb\"><span class=\"pbh\">"+(c.r)+(c.s)+" "+(esc(p.name))+"</span>"+(back)+"<div style=\"display:flex;gap:4px;min-width:0\"><button class=\"pbe-btn\" style=\"flex:1\" data-me=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Link</button><button class=\"pbe-btn\" style=\"flex:0 0 38px;background:#8a0a1f;font-size:15px\" data-rm=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\" aria-label=\"Remove "+(esc(p.name))+"\" title=\"Remove "+(esc(p.name))+"\">✕</button></div></div></div></div>")}).join('');
   const opts=['','20','25','50','75','100'],custom=S.budget&&!opts.includes(S.budget);
   $('budget').innerHTML=opts.map(o=>("<button class=\"chip\" data-b=\""+(o)+"\" aria-pressed=\""+((S.budget||'')===o)+"\">"+(o?'$'+o:'Not yet')+"</button>")).join('')+("<input id=\"bcustom\" inputmode=\"decimal\" placeholder=\"Other $\" value=\""+(custom?esc(S.budget):'')+"\" aria-label=\"Custom budget\">");
   for(const k of ['date','host'])if(document.activeElement!==$(k))$(k).value=S[k]||'';
