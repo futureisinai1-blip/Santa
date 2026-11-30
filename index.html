@@ -195,10 +195,10 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}.hand{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.pname{font-size:16px}.pip{font-size:26px}}
 .stage.up .flip{-webkit-transform:translateY(-14px) rotateY(180deg)}
-.bwrap{position:relative;width:150px;height:200px;margin-top:110px!important;perspective:700px;margin:4px auto 6px}
+.bwrap{position:relative;width:150px;height:200px;perspective:700px;margin:clamp(40px,9vh,90px) auto 40px}
 .bbox{position:absolute;left:0;bottom:0;width:150px;height:160px;z-index:2}
 .bbf .tfront b{font-size:18px}.bbf .tfront span{font-size:28px}
-.bc{position:absolute;left:14px;bottom:8px;width:122px;height:148px;border-radius:10px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:6px solid var(--card);box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:1}
+.bc{position:absolute;left:16px;bottom:8px;width:118px;height:132px;border-radius:10px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:6px solid var(--card);box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:1}
 .bc::after{content:"★";position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:32px;color:#ffe39a}
 .bseal{position:absolute;right:-18px;top:-22px;z-index:4;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 12px/1.15 Outfit,system-ui,sans-serif;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e0b04f 70%);border:3px dashed #a8781f;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(12deg)}
 #outv.bye .bc0{animation:bd0 .75s cubic-bezier(.5,0,.6,1) .25s both}
@@ -233,6 +233,9 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 .tshadow{position:absolute;left:-18%;right:-30%;bottom:-16px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));z-index:0}
 .iwrap,.iwrap *,.bwrap,.bwrap *{pointer-events:none}
 .intro:not(.x-open):not(.x-done) .ic{opacity:0}
+.iwel{margin-top:18px}
+.intro.x-done:not(.x-away) .iwel{margin-top:44px}
+@media(max-height:640px){.bwrap{height:180px;margin:18px auto 40px}#outv h1{font-size:30px}#outv .sub{margin-top:4px}}
 .ibb{z-index:1!important}.ic{z-index:2}.ibf{z-index:3!important}
 .bbb{z-index:1}.bc{z-index:2!important}.bbf{z-index:3}
 #outv.bye .bbb .tlid{animation:tbBclose .55s cubic-bezier(.5,0,.6,1.3) 1.45s both}
@@ -416,7 +419,7 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
 
 <section id="outv" class="solo">
   <div class="bwrap" aria-hidden="true">
-    <div class="bbox bbb tb tbB"><div class="tshadow"></div><div class="tb3"><div class="tinF"></div><div class="tinL"></div><div class="tinB"></div><div class="tlid open"><div class="ttuck"></div></div></div></div><div class="bc bc0"></div><div class="bc bc1"></div><div class="bc bc2"></div>
+    <div class="bbox bbb tb tbB"><div class="tshadow"></div><div class="tb3"><div class="tinF"></div><div class="tinL"></div><div class="tinB"></div><div class="tlid"><div class="ttuck"></div></div></div></div><div class="bc bc0"></div><div class="bc bc1"></div><div class="bc bc2"></div>
     <div class="bbox bbf tb tbB"><div class="tb3"><div class="tside"></div><div class="tfront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div></div><div class="bseal">See you<br>next year!</div></div>
   </div>
   <div class="bcopy">
