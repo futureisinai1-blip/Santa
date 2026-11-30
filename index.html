@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Family Secret Santa</title>
-<meta name="theme-color" content="#0e5a3b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#0b3d24">
+<meta property="og:title" content="Family Secret Santa 🎄">
+<meta property="og:description" content="Pick your card, make your wish list, get dealt in.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.onerror=function(msg,src,l,c){var t=document.getElementById("lkTitle"),e=document.getElementById("lkSub");if(t&&document.body.className=="locked"){t.textContent="Oops, the deck got stuck";if(e)e.textContent="Close this page and open the link again. If it keeps happening, open it in Safari or Chrome. ("+msg+" "+l+":"+c+")"}};</script>
 <style>
 /* VOICE: warm family game night, a little showy.
    IDEA: a card table: every person is a playing card; the draw is a dealt card.
@@ -17,8 +18,8 @@
 :root{color-scheme:dark;--felt:#0e5a3b;--felt2:#073420;--ink:#f3efe2;--soft:#c3dccd;--card:#fffdf6;--cink:#17181a;--red:#c8102e;--brass:#e0b04f;--brass2:#b9862a;--line:rgba(255,255,255,.16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,var(--felt) 0%,var(--felt2) 75%) var(--felt2);background-attachment:scroll}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,var(--felt) 0%,var(--felt2) 75%) var(--felt2);background-attachment:scroll}
+.snow{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;overflow:hidden}
 .snow i{position:absolute;top:-20px;color:rgba(255,255,255,.75);font-style:normal;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
 
@@ -59,7 +60,7 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .pcin{position:relative;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.25,.5,1)}
 .pcw.on .pcin{transform:rotateY(540deg)}
 .pcw:hover:not(.on) .pcin{transform:translateY(-4px) rotate(-1deg)}
-.pcw .pc{position:absolute;inset:0;aspect-ratio:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pcw .pc{position:absolute;top:0;right:0;bottom:0;left:0;aspect-ratio:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .pcw .pb{transform:rotateY(180deg);justify-content:flex-start;align-items:stretch;text-align:left;padding:9px 9px 8px;background:linear-gradient(180deg,#fffdf6,#f6f0dc);border:2px solid #c8102e}
 .pflip{font-size:11px;color:#8a8f94;margin-top:4px}
 .pbh{font:700 14px/1.1 "Playfair Display",serif;color:var(--red);border-bottom:1px dashed #d8d2c0;padding-bottom:5px;overflow-wrap:anywhere}
@@ -73,14 +74,14 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .hand .addc{aspect-ratio:5/7}
 
 /* opening scene */
-.intro{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,#13704a 0%,#062a1c 80%)}
+.intro{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,#13704a 0%,#062a1c 80%)}
 .intro[hidden]{display:none}
 .iwrap{position:relative;width:200px;height:250px;perspective:700px;margin-top:150px;transition:margin .7s ease}
 .intro.x-fan .iwrap,.intro.x-done .iwrap{margin-top:40px}
 .ic{position:absolute;left:24px;top:14px;width:152px;height:212px;border-radius:12px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:7px solid var(--card);box-shadow:0 6px 16px rgba(0,0,0,.35);transform-origin:50% 100%;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .65s cubic-bezier(.3,1.2,.5,1);z-index:1}
-.ic::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:#ffe39a}
+.ic::after{content:"★";position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:40px;color:#ffe39a}
 .ibox{position:absolute;left:10px;bottom:0;width:180px;height:200px;z-index:2;transform:translateY(-60vh);opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .4s}
-.ifront{position:absolute;inset:0;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,#d3183a,#8a0a1f);border:3px solid var(--brass);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 5px rgba(255,227,154,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b0;padding:10px}
+.ifront{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,#d3183a,#8a0a1f);border:3px solid var(--brass);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 5px rgba(255,227,154,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b0;padding:10px}
 .ifront span{font-size:34px;line-height:1;color:var(--brass)}
 .ifront b{font:900 21px/1.05 "Playfair Display",serif;margin-top:8px}
 .ifront small{font-size:12px;letter-spacing:.04em;margin-top:8px;color:#ffd5dc}
@@ -101,6 +102,37 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .iwel h1{margin-top:4px}
 .iskip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:transparent;color:var(--soft);font-weight:500}
 .intro.x-done .iskip{display:none}
+
+/* shopping tiles, who's in, countdown, confetti */
+.tiles{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
+.wl.tiles li.tile{display:flex;gap:10px;align-items:flex-start;background:var(--card);color:var(--cink);border:0;border-radius:14px;padding:12px 12px 12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.tbody{flex:1}
+.ttop{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.ttop .brand{margin-left:0}
+.store{font-size:12px;font-weight:700;background:var(--cink);color:#fff;border-radius:999px;padding:1px 9px}
+.tname{display:block;font:700 17px/1.25 "Playfair Display",serif;color:var(--cink)}
+.wl.tiles .tile small{display:block;color:#5b5f63;font-size:14px}
+.wl.tiles .tile small.ovm{color:var(--red);font-weight:600}
+.tag{flex:none;position:relative;background:#1d7a46;color:#fff;font-weight:800;font-size:15px;border-radius:6px 10px 10px 6px;padding:5px 10px 5px 16px}
+.tag::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
+.tag.ov{background:var(--red)}
+.shop{display:inline-flex;align-items:center;min-height:42px;margin-top:9px;padding:0 16px;border-radius:10px;background:linear-gradient(180deg,var(--brass),var(--brass2));color:#2a1a00;font-weight:700;text-decoration:none}
+.finds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;font-size:13px;color:#5b5f63}
+.fbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 11px;border-radius:9px;border:1px solid #d8d2c0;background:#f2efe4;color:var(--cink);font-weight:600;text-decoration:none}
+.who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;max-width:520px}
+.info .who{justify-content:flex-start}
+.whoh{width:100%;font-size:13px;color:var(--soft);margin:0}
+.chip2{display:inline-flex;gap:5px;align-items:center;background:var(--card);color:var(--cink);border-radius:999px;padding:3px 11px 3px 8px;font-size:14px;font-weight:600}
+.chip2 i{font:700 13px/1 "Playfair Display",serif;font-style:normal}
+.chip2.red i{color:var(--red)}
+.cd{display:inline-block;margin-top:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;color:var(--ink)}
+.cd:empty{display:none}
+.done-badge{font-size:13px;font-weight:700;color:#1d7a46}
+.prog{font-size:14px;margin:10px 0 0;color:#5b5f63}
+.prog.ok{color:#1d7a46;font-weight:700}
+.confetti{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:35;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:.9}}
 /* table rules */
 .rules{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -121,7 +153,7 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .tag.up{color:#ffd27a}
 .msgs .acts{display:flex;gap:8px;flex-wrap:wrap}
 /* editor + toast */
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.on{display:flex}
 .panel{background:#123f2c;border:1px solid var(--line);border-radius:20px 20px 0 0;width:min(560px,100%);padding:20px max(4vw,18px) 26px;max-height:92vh;overflow:auto}
 .panel textarea{min-height:150px}
@@ -135,9 +167,9 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 #reveal{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vw,60px) 18px 40px}
 body.rv #reveal{display:flex}body.rv #setup{display:none}
 .stage{position:relative;width:220px;height:308px;margin:28px auto 10px;perspective:1200px}
-.back,.flip{position:absolute;inset:0;border-radius:16px}
+.back,.flip{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:16px}
 .back{background:repeating-linear-gradient(45deg,#a50d26 0 8px,#8a0a1f 8px 16px);border:8px solid var(--card);box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.back::after{content:"★";color:#ffe39a!important;position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:rgba(255,253,246,.85)}
+.back::after{content:"★";color:#ffe39a!important;position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:54px;color:rgba(255,253,246,.85)}
 .stage .back:nth-child(1){transform:translate(-6px,6px) rotate(-4deg)}
 .stage .back:nth-child(2){transform:translate(4px,3px) rotate(3deg)}
 .stage .back:nth-child(3){transform:translate(-2px,1px) rotate(-1deg)}
@@ -146,7 +178,7 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 @keyframes sl{to{transform:translate(-90px,0) rotate(-14deg)}}
 @keyframes sr{to{transform:translate(90px,0) rotate(14deg)}}
 .flip{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.flip>div{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px}
+.flip>div{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px}
 .flip .face{transform:rotateY(180deg);background:var(--card);color:var(--cink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .flip .face.red{color:var(--red)}
 .flip .face .corner{font-size:24px}
@@ -186,13 +218,13 @@ main,#reveal,#join,#accept,#locked{position:relative;z-index:1}
 .wrow{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center;padding:8px 0;border-top:1px dashed #d8d2c0}
 .wrow .wn{font:700 18px/1 "Playfair Display",serif;color:var(--red);text-align:center}
 .wrow .wt{grid-column:2/4}
-.wrow .wb{grid-column:2/3}.wrow .wp{grid-column:3/4}.wrow .wx{grid-column:2/4}
+.wrow .wb{grid-column:2/3}.wrow .wp{grid-column:3/4}.wrow .wx{grid-column:2/4}.wrow .wu{grid-column:2/4;font-size:16px}
 .wrow .wp.over{border-color:var(--red);background:#fde8eb}
 .wover{grid-column:2/4;color:var(--red);font-size:13px;font-weight:600}
 .wover:empty{display:none}
 .price{display:inline-block;color:#1d7a46;font-weight:700;margin-left:6px;font-size:14px}
 .info .price,.done .price{color:#9fe3b5}
-.wrow .wdel{grid-column:4;grid-row:1/4;background:transparent;color:#8a8f94;font-size:22px;padding:0}
+.wrow .wdel{grid-column:4;grid-row:1/5;background:transparent;color:#8a8f94;font-size:22px;padding:0}
 .wadd{margin-top:8px;background:transparent;color:var(--red);border:2px dashed #e3b4bc;width:100%}
 .solo{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vw,60px) 16px 40px}
 body.jn #join,body.ac #accept,body.lk #locked{display:flex}
@@ -213,117 +245,121 @@ body.jn #setup,body.ac #setup,body.lk #setup{display:none}
 .pickrow{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:#5b5f63}
 .pickrow b{font:700 18px/1 "Playfair Display",serif;color:var(--cink)}
 @media(max-width:560px){.deck{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dk{font-size:13px}}
-@media(max-width:480px){.wrow{grid-template-columns:24px minmax(0,1fr) 40px}.wrow .wt,.wrow .wx,.wover{grid-column:2/3}.wrow .wb{grid-column:2/3}.wrow .wp{grid-column:2/3}.wrow .wdel{grid-column:3;grid-row:1/5}}
+@media(max-width:480px){.wrow{grid-template-columns:24px minmax(0,1fr) 40px}.wrow .wt,.wrow .wx,.wrow .wu,.wover{grid-column:2/3}.wrow .wb{grid-column:2/3}.wrow .wp{grid-column:2/3}.wrow .wdel{grid-column:3;grid-row:1/6}}
+
+body.wait #wait,body.outv #outv,body.locked #locked{display:flex}
+body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #setup{display:none}
+#wait,#outv,#locked{position:relative;z-index:1}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin-top:14px;color:var(--soft)}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--brass)}
+.wcard label[for=jnEmail]{margin-top:12px}
+
+.pcw .pf{gap:2px;justify-content:center}
+.pcw .pf .done-badge,.pcw .pf .pmeta+.pmeta{font-size:11px;line-height:1.2}
+@media(max-width:700px){.pcw .pf .pip{display:none}.pcw .pf .pflip{display:none}.pcw .pf .pname{margin-top:0}}
+.nodraw{font-size:11px;font-weight:600;color:#8a8f94}
+
+.netbar{pointer-events:none;position:fixed;top:0;left:0;right:0;z-index:50;background:#e0b04f;color:#2a1a00;text-align:center;font-weight:700;font-size:14px;padding:8px 12px calc(8px + env(safe-area-inset-top))}
+@supports not (aspect-ratio:1){.pcw,.hand .addc{height:190px}.dk{min-height:40px}}
+[hidden]{display:none!important}
 </style>
 </head>
-<body>
+<body class="locked">
 <div class="snow" id="snow" aria-hidden="true"></div>
+
 <main id="setup">
   <section class="band">
-    <p class="holly"><span>❦</span> Feliz Navidad · Merry Christmas</p>
+    <p class="holly"><span>❦</span> Organizer table</p>
     <h1>Family Secret Santa</h1>
-    <p class="sub">The Family Deck · our Christmas gift exchange</p>
+    <p class="sub">Everyone's wish cards come in here as they join.</p>
     <div class="stats" id="stats"></div>
+    <span class="cd" id="tblCd"></span>
     <div class="hand" id="hand"></div>
     <p class="note" id="outNote" hidden></p>
-    <p class="note" id="emptyNote" hidden>No one's at the table yet. Send the invite below, or type a name on the + card.</p>
-    <p class="note">Green check = they joined and sent their own wish card. Tap a card to flip it and see their wish list. Tap Edit on the back to change it or pick a different card.</p>
+    <p class="note" id="emptyNote" hidden>No one's at the table yet. Send the invite below.</p>
+    <p class="note">Tap a card to flip it and see their wish list. After the deal, a green ✓ Drew means they opened their card. <button class="btn" id="refresh" style="min-height:36px;margin-left:6px">Refresh</button></p>
   </section>
 
   <section class="band rules">
-    <div>
-      <h2>Max per gift</h2>
-      <div class="chips" id="budget"></div>
-    </div>
-    <div>
-      <h2>Exchange day</h2>
-      <input id="date" type="text" placeholder="e.g. Christmas Eve, Dec 24" maxlength="40" aria-label="Exchange day">
-    </div>
+    <div><h2>Max per gift</h2><div class="chips" id="budget"></div></div>
+    <div><h2>Exchange day</h2><input id="date" type="text" placeholder="e.g. Christmas Eve, Dec 24" maxlength="40" aria-label="Exchange day">
+      <label for="host">Organized by</label><input id="host" maxlength="30" placeholder="Your name (optional)">
+      <label class="chk"><input type="checkbox" id="notifyJoin"> Email me when someone joins</label></div>
   </section>
 
   <section class="band invite">
     <h2>Invite the family</h2>
-    <label for="link">Your page's share link</label>
-    <input id="link" type="url" placeholder="Paste the link from Share → Copy link" inputmode="url">
-    <label for="host">Send cards back to</label>
-    <input id="host" maxlength="30" placeholder="Your name">
-    <div class="dealrow" style="margin-top:14px"><button class="gold" id="inv">Copy invite text</button></div>
-    <p class="note">Paste it in the family group chat. Each person opens it, adds their name, writes their wish list on a card, and texts their card back to you. Open what they send and tap Add.</p>
+    <div class="dealrow"><button class="gold" id="inv">Copy invite text</button></div>
+    <p class="note">Post it in the family group chat. That one link is all anyone needs: they join with it now, and draw their person with the same link after you deal.</p>
   </section>
 
   <section class="band dealbox">
     <h2>Deal the cards</h2>
-    <div class="dealrow">
-      <button class="gold" id="deal">Shuffle &amp; deal</button>
-      <span class="tag" id="dealt"></span>
-    </div>
-    <p class="note">Everyone gives one gift and gets one gift — never themselves, and no two people just swap. Nobody, including you, sees who has who.</p>
+    <div class="dealrow"><button class="gold" id="deal">Shuffle &amp; deal</button><span class="tag" id="dealt"></span></div>
+    <label class="chk"><input type="checkbox" id="dealMail" checked> Email everyone their draw link when I deal</label>
+    <div class="dealrow" id="remindRow" hidden style="margin-top:12px"><button class="btn" id="remind">Remind people who haven't drawn</button></div>
+    <p class="note">Everyone gives one gift and gets one — never themselves, and no two people just swap. The pairs are kept hidden, even from you and the spreadsheet.</p>
     <div id="dealwarn"></div>
-    <ul class="msgs" id="msgs"></ul>
+    <p class="note">People without an email on their card won't get the email, so also post "Cards are dealt! Open the link to draw" in the group chat.</p>
   </section>
 
   <section class="band dealbox">
-    <h2>Backup</h2>
-    <div class="dealrow"><button class="btn" id="bk">Copy backup code</button><button class="btn" id="rs">Restore from backup</button></div>
-    <div id="rsBox" hidden style="margin-top:12px"><textarea id="rsTxt" rows="4" placeholder="Paste your backup code here"></textarea><div class="dealrow" style="margin-top:10px"><button class="gold" id="rsGo">Restore</button></div></div>
-    <p class="note">Your table is saved in this phone's browser. Every so often, copy a backup code and text or email it to yourself. If you clear your browser or switch phones, paste it back here.</p>
-  </section>
-
-  <section class="band dealbox">
-    <h2>Start over</h2>
-    <div class="dealrow"><button class="del" id="reset">Reset the whole game</button></div>
-    <p class="note">Removes every player, wish list, budget, date or deal. Your share link stays. Use it after testing.</p>
+    <h2>Behind the scenes</h2>
+    <p class="note">Everything is saved in a Google Sheet in your Drive: <a id="sheetLink" href="#" target="_blank" rel="noopener" style="color:var(--brass)">open the sheet</a>.</p>
+    <div class="dealrow" style="margin-top:14px"><button class="del" id="reset">Reset the whole game</button></div>
+    <p class="note">Removes every player and the deal. Budget and date stay.</p>
   </section>
 </main>
-
-<section id="locked" class="solo">
-  <p class="holly"><span>❦</span> Family Secret Santa</p>
-  <h1>Ho, ho, hold on!</h1>
-  <p class="sub" style="max-width:440px">This is Santa's workshop, and no peeking at the deck! 🎄 Open the invite link from the family group chat to grab your card and make your wish list. Once the cards are dealt, your own link lets you draw your person. 🎁</p>
-  <div class="stage" style="pointer-events:none"><div class="back"></div><div class="back"></div><div class="back"></div></div>
-</section>
 
 <section id="join" class="solo">
   <p class="holly"><span>❦</span> You're invited</p>
   <h1>Join Family Secret Santa</h1>
   <p class="sub" id="jnSub"></p>
+  <span class="cd" id="jnCd"></span>
+  <div class="who" id="jnWho"></div>
   <div class="wcard">
     <span class="corner tl" id="jnCorner">★<span>W</span></span>
     <label for="jnName">Your name</label>
     <input id="jnName" maxlength="30" placeholder="First name" autocomplete="given-name">
+    <label for="jnEmail">Email (optional)</label>
+    <input id="jnEmail" type="email" inputmode="email" maxlength="80" placeholder="you@email.com — for the deal alert" autocomplete="email">
     <h3>Pick your playing card</h3>
-    <p class="hint">Any card in the deck. Faded ones are already taken.</p>
+    <p class="hint">Any card in the deck. Faded ones are taken.</p>
     <div class="deck" id="jnDeck" role="group" aria-label="Pick your card"></div>
     <div class="pickrow">Your card: <b id="jnPicked">none yet</b></div>
     <h3>My wish list</h3>
     <p class="hint" id="jnHint">Be specific: brand, size, color or store all help.</p>
     <div id="jnRows"></div>
     <button type="button" class="wadd" data-add="jnRows">+ Add another wish</button>
+    <p class="prog" id="jnProg"></p>
   </div>
   <button class="gold big" id="jnSend">Deal me in</button>
   <button class="btn" id="jnNo" style="margin-top:14px">Can't play this year</button>
-  <div class="done" id="jnNoBox" hidden>
-    <h2>No worries!</h2>
-    <p id="jnNoTxt">Tap below and text it back so the organizer knows to leave you out of the deal.</p>
-    <button class="gold" id="jnNoCopy">Copy my "sitting out" text</button>
-    <p class="note">Change your mind? Come back to this invite link and tap Deal me in instead.</p>
-  </div>
-  <div class="done" id="jnDone" hidden>
-    <h2>You're in, Santa!</h2>
-    <p id="jnLast">Last step: send your card back so it gets added to the table.</p>
-    <button class="gold" id="jnCopy">Copy my card</button>
-    <p class="note">Paste it in a text. Want to change your list later? Come back to this same invite link, edit it, and send again.</p>
-  </div>
 </section>
 
-<section id="accept" class="solo">
-  <p class="holly"><span>❦</span> A wish card came in</p>
-  <h1 id="acTitle">New card</h1>
-  <div class="wcard" id="acCard"></div>
-  <div class="dealrow" style="justify-content:center;margin-top:22px">
-    <button class="gold" id="acYes">Add to the table</button>
-    <button class="btn" id="acNo">Not now</button>
-  </div>
+<section id="wait" class="solo">
+  <p class="holly"><span>❦</span> Family Secret Santa</p>
+  <h1 id="wtTitle">You're in!</h1>
+  <p class="sub" id="wtSub"></p>
+  <span class="cd" id="wtCd"></span>
+  <div class="who" id="wtWho"></div>
+  <div class="wcard" id="wtCard"></div>
+  <div class="dealrow" style="justify-content:center;margin-top:22px"><button class="btn" id="wtEdit">Edit my card</button><button class="btn" id="wtCheck">Check for the deal</button></div>
+  <p class="note" style="max-width:440px">Keep this link. When the cards are dealt, open it again to draw your person.</p>
+</section>
+
+<section id="outv" class="solo">
+  <p class="holly"><span>❦</span> Family Secret Santa</p>
+  <h1>You're sitting out this year</h1>
+  <p class="sub">No worries — the organizer can see you're out.</p>
+  <button class="gold big" id="outBack">Changed my mind, deal me in</button>
+</section>
+
+<section id="locked" class="solo">
+  <p class="holly"><span>❦</span> Family Secret Santa</p>
+  <h1 id="lkTitle">One moment…</h1>
+  <p class="sub" id="lkSub" style="max-width:440px">Shuffling the deck.</p>
+  <button class="gold big" id="lkRetry" hidden>Try again</button>
 </section>
 
 <section id="reveal">
@@ -336,24 +372,9 @@ body.jn #setup,body.ac #setup,body.lk #setup{display:none}
   </div>
   <button class="gold tap" id="draw">Draw my card</button>
   <div class="info" id="info"></div>
-  <button class="btn" id="rvClose" style="margin-top:18px;display:none">Back to the table</button>
+  <button class="btn" id="rvMine" style="margin-top:18px;display:none">See my own wish card</button>
 </section>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="edTitle">
-  <div class="panel">
-    <h2 id="edTitle">Edit player</h2>
-    <label for="edName">Name</label>
-    <input id="edName" maxlength="30">
-    <label>Their card</label>
-    <div class="wcard" style="margin-top:4px;padding:14px"><div class="deck" id="edDeck" role="group" aria-label="Pick their card"></div></div>
-    <label>Wish list</label>
-    <div class="wcard" style="margin-top:4px;padding-top:18px"><div id="edRows"></div><button type="button" class="wadd" data-add="edRows">+ Add another wish</button></div>
-    <div class="prow">
-      <button class="del" id="edDel">Remove from game</button>
-      <button class="gold" id="edDone">Done</button>
-    </div>
-  </div>
-</div>
 <div class="intro" id="intro" hidden>
   <button class="iskip" id="iskip">Skip</button>
   <div class="iwrap" aria-hidden="true">
@@ -367,255 +388,201 @@ body.jn #setup,body.ac #setup,body.lk #setup{display:none}
     <button class="gold big" id="igo">Let's play</button>
   </div>
 </div>
+<div class="netbar" id="net" hidden>Connection hiccup — retrying…</div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" style="display:none">Undo</button></div>
 
 <script>
 {
-const SUITS=['♥','♠','♦','♣'],RANKS=['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
-const NAMES=[];
-const LK='gx-family-v2',JK='gx-join-v1',MAXW=6,$=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rid=()=>Math.random().toString(36).slice(2,10);
+const P=(function(){var q={};try{location.search.replace(/^\?/,'').split('&').forEach(function(kv){if(!kv)return;var i=kv.indexOf('=');var k=decodeURIComponent(i<0?kv:kv.slice(0,i));var v=i<0?'':decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '));q[k]=v})}catch(e){}return{host:String(q.host||'').slice(0,40),me:String(q.me||'').slice(0,40)}})();
+const SUITS=['♥','♠','♦','♣'],RANKS=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],MAXW=6,$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=i=>({r:RANKS[Math.floor(i/4)%13],s:SUITS[i%4]});
 const isRed=s=>s==='♥'||s==='♦';
-const norm=s=>String(s||'').trim().toLowerCase();
-const fresh=()=>({people:NAMES.map((n,i)=>({id:rid(),name:n,items:[],card:i,edited:0,joined:false})),budget:'',date:'',link:'',host:'Jazmin',deal:null,out:[],sent:{},savedAt:0,dealtOff:false});
-function fix(st){if(!st||!Array.isArray(st.people))return null;if(!Array.isArray(st.out))st.out=[];st.people.forEach(p=>{if(!Array.isArray(p.items)){p.items=String(p.wish||'').split('\n').map(t=>t.trim()).filter(Boolean).map(t=>({t,b:'',n:''}))}delete p.wish});if(st.host===undefined)st.host='Jazmin';st.sent=st.sent||{};return st}
-let S=null;try{S=fix(JSON.parse(localStorage.getItem(LK)))}catch(e){}
-if(!S)S=fresh();
-
-/* secret code: xor + base32 so links don't spell names out */
-const A32='abcdefghijklmnopqrstuvwxyz234567';
-function ks(n){let x=0x9e3779b1,o=[];for(let i=0;i<n;i++){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;o.push((x^'giftdeck'.charCodeAt(i%8))&255)}return o}
-function enc(obj){const b=new TextEncoder().encode(JSON.stringify(obj)),k=ks(b.length);let bits=0,v=0,o='';for(let i=0;i<b.length;i++){v=(v<<8)|(b[i]^k[i]);bits+=8;while(bits>=5){o+=A32[(v>>>(bits-5))&31];bits-=5}v&=(1<<bits)-1}if(bits)o+=A32[(v<<(5-bits))&31];return o}
-function dec(s){let bits=0,v=0,o=[];for(const ch of s){const x=A32.indexOf(ch);if(x<0)throw new Error('bad');v=(v<<5)|x;bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;v&=(1<<bits)-1}}const k=ks(o.length);return JSON.parse(new TextDecoder().decode(new Uint8Array(o.map((x,i)=>x^k[i]))))}
-const pack=items=>items.slice(0,MAXW).map(i=>[i.t.slice(0,50),i.b.slice(0,30),i.n.slice(0,40),String(i.p||'').slice(0,8)]);
-const unpack=a=>(Array.isArray(a)?a:[]).slice(0,MAXW).map(r=>Array.isArray(r)?{t:String(r[0]||''),b:String(r[1]||''),n:String(r[2]||''),p:String(r[3]||'')}:{t:String(r),b:'',n:'',p:''}).filter(x=>x.t||x.b);
-const base=()=>(S.link||'').trim().split('#')[0];
-const hasLink=()=>/^https:\/\//.test(base());
-
-/* saving: this browser + your private cloud copy */
-let db=null,uid=null,saving=false,again=false,tmr=null;
-function save(){S.savedAt=Date.now();try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(flush,800)}
-async function flush(){if(!db||!uid)return;if(saving){again=true;return}saving=true;try{await db.collection('data/users/'+uid).doc('exchange2').set({state:JSON.stringify(S)})}catch(e){}saving=false;if(again){again=false;flush()}}
-
-let tt=null,undoFn=null;
-function toast(msg,undo){$('toastT').textContent=msg;undoFn=undo||null;$('toastB').style.display=undo?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2800)}
-$('toastB').onclick=()=>{if(undoFn)undoFn();$('toast').classList.remove('on')};
-
-const budgetText=b=>b?('up to $'+b):'not set yet';
+const cardName=i=>{const c=card(i);return c.r+c.s};
 const money=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?Math.round(n*100)/100:null};
 const over=(it,cap)=>{const c=money(cap),pr=money(it.p);return c!=null&&pr!=null&&pr>c};
-const corner=(c,cls)=>`<span class="corner ${cls}">${c.r}<span>${c.s}</span></span>`;
-const listHTML=(items,cap)=>items.length?'<ul class="wl">'+items.map(i=>`<li>${esc(i.t||i.b)}${i.b&&i.t?`<span class="brand">${esc(i.b)}</span>`:''}${money(i.p)!=null?`<span class="price">~$${esc(money(i.p))}</span>`:''}${over(i,cap)?'<small style="color:#ff9aa5">Over the limit — find something similar for less</small>':''}${i.n?`<small>${esc(i.n)}</small>`:''}</li>`).join('')+'</ul>':'<p>No wishes listed yet — ask around (quietly).</p>';
+const budgetText=b=>b?('up to $'+b):'not set yet';
+const corner=(c,cls)=>("<span class=\"corner "+(cls)+"\">"+(c.r)+"<span>"+(c.s)+"</span></span>");
+const RETRYABLE=/NetworkError|HTTP 0|Failed to fetch|timed? ?out|server error|try again|too many times|temporarily|unavailable|Load failed/i;
+const API="https://script.google.com/macros/s/AKfycbw4Yqi7AWd0CEqTzbG--nNFUZ3CwfEVCVHSK0Ti7nPgcG7ABsqcD0TcXBcRXLWLk0vt/exec";
+const run1=(fn,a)=>new Promise((res,rej)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('NetworkError: timed out'))}},25000);
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),credentials:'omit',redirect:'follow'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(done)return;done=true;clearTimeout(t);if(j&&j.ok)res(j.r);else rej(new Error((j&&j.e)||'Something went wrong'))}).catch(e=>{if(done)return;done=true;clearTimeout(t);rej(new Error('NetworkError: '+((e&&e.message)||e)))})});
+const run=async(fn,...a)=>{let last;for(let k=0;k<3;k++){try{return await run1(fn,a)}catch(e){last=e;if(!RETRYABLE.test(String(e&&e.message||e)))throw e;if(k<2){netNote(true);await new Promise(r=>setTimeout(r,900*(k+1)))}}}netNote(false);throw new Error('Connection hiccup — check your signal and try again.')};
+let netT=null;function netNote(on){const el=$('net');if(!el)return;clearTimeout(netT);if(on){el.hidden=false;netT=setTimeout(()=>{el.hidden=true},6000)}else el.hidden=true}
+const errMsg=e=>String((e&&e.message)||e||'Something went wrong').replace(/^Error:\s*/,'').replace(/^Exception:\s*/,'');
+let tt=null;
+function toast(msg){$('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)}
+function view(name){document.body.className=name;window.scrollTo(0,0)}
+async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast('Copied — paste it in the group chat')}catch(e){const box=btn.parentElement;let ta=box.querySelector('.copyfall');if(!ta){ta=document.createElement('textarea');ta.className='copyfall';ta.readOnly=true;box.appendChild(ta)}ta.value=text;ta.focus();ta.select();toast('Press and hold the text below, then Copy')}}
+const cleanUrl=u=>{u=String(u||'').trim();if(!/^https:\/\//i.test(u))return '';try{const x=new URL(u);if(/(^|\.)(amazon|target|walmart|bestbuy|etsy)\./i.test(x.hostname))x.search='';x.hash='';return x.href.slice(0,220)}catch(e){return ''}};
+const STORES={amazon:'Amazon',amzn:'Amazon',target:'Target',walmart:'Walmart',etsy:'Etsy',bestbuy:'Best Buy',nike:'Nike',sephora:'Sephora',ulta:'Ulta',shein:'SHEIN',temu:'Temu',macys:"Macy's",kohls:"Kohl's",lululemon:'lululemon',apple:'Apple',adidas:'adidas',gamestop:'GameStop',costco:'Costco',homedepot:'Home Depot',lowes:"Lowe's"};
+const storeOf=u=>{try{const parts=new URL(u).hostname.replace(/^www\./,'').split('.');for(const k of parts)if(STORES[k])return STORES[k];return parts.length>1?parts[parts.length-2]:parts[0]}catch(e){return 'Store'}};
+const complete=items=>items.length>=3&&items.every(i=>money(i.p)!=null);
+function exDate(t){t=String(t||'').toLowerCase();if(!t)return null;const now=new Date(),y=now.getFullYear(),M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const mi=M.findIndex(x=>t.includes(x)),dm=t.match(/(^|[^0-9])([0-9]{1,2})(st|nd|rd|th)?([^0-9]|$)/);let m=null,d=null;
+  if(t.includes('christmas eve')){m=11;d=24}else if(t.includes('christmas')&&!dm){m=11;d=25}else if(t.includes('new year')&&!dm){m=0;d=1}
+  if(d==null&&dm){d=+dm[2];m=mi>=0?mi:11}
+  if(d==null||d<1||d>31)return null;let dt=new Date(y,m,d);if(dt<new Date(y,now.getMonth(),now.getDate()))dt=new Date(y+1,m,d);return dt}
+function countdown(t){const dt=exDate(t);if(!dt)return '';const n=new Date(),days=Math.round((dt-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  return days===0?'🎁 Exchange day is today!':days===1?'🎄 1 day until the exchange':("🎄 "+(days)+" days until the exchange")}
+const whoHTML=(list,label)=>Array.isArray(list)&&list.length?("<p class=\"whoh\">"+(esc(label))+" ("+(list.length)+")</p>")+list.map(r=>{const c=card(+r[1]||0);return ("<span class=\"chip2 "+(isRed(c.s)?'red':'')+"\"><i>"+(c.r)+(c.s)+"</i>"+(esc(String(r[0]||'').slice(0,20)))+"</span>")}).join(''):'';
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='confetti';const cols=['#c8102e','#e0b04f','#fffdf6','#1d7a46','#ffe39a'];
+  box.innerHTML=Array.from({length:70},()=>("<i style=\"left:"+(Math.random()*100)+"%;background:"+(cols[Math.floor(Math.random()*cols.length)])+";--dx:"+(Math.round(Math.random()*160-80))+"px;--rot:"+(Math.round(Math.random()*720))+"deg;animation-duration:"+(1.6+Math.random()*1.6)+"s;animation-delay:"+(Math.random()*.35)+"s\"></i>")).join('');
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3800)}
 
-/* wish card rows */
-function capFor(id){return id==='jnRows'?(inv&&inv.b)||'':S.budget}
-function rowsHTML(items,id){return items.map((it,i)=>`<div class="wrow"><span class="wn">${i+1}</span><input class="wt" placeholder="What do you want?" maxlength="50" value="${esc(it.t)}" aria-label="Wish ${i+1}"><input class="wb" placeholder="Brand" maxlength="30" value="${esc(it.b)}" aria-label="Brand for wish ${i+1}"><input class="wp ${over(it,capFor(id))?'over':''}" placeholder="Price $" inputmode="decimal" maxlength="8" value="${esc(it.p||'')}" aria-label="Price for wish ${i+1}"><input class="wx" placeholder="Size, color, store" maxlength="40" value="${esc(it.n)}" aria-label="Details for wish ${i+1}"><span class="wover">${over(it,capFor(id))?'Over the $'+esc(capFor(id))+' limit':''}</span><button type="button" class="wdel" aria-label="Remove wish ${i+1}">×</button></div>`).join('')}
-function readRows(id){return [...$(id).querySelectorAll('.wrow')].map(r=>({t:r.querySelector('.wt').value.trim(),b:r.querySelector('.wb').value.trim(),n:r.querySelector('.wx').value.trim(),p:r.querySelector('.wp').value.trim()}))}
-function checkRow(r,id){const it={p:r.querySelector('.wp').value},o=over(it,capFor(id));r.querySelector('.wp').classList.toggle('over',o);r.querySelector('.wover').textContent=o?'Over the $'+capFor(id)+' limit':''}
-function setRows(id,items){const list=items.length?items:[{t:'',b:'',n:''}];$(id).innerHTML=rowsHTML(list,id);const add=document.querySelector(`[data-add="${id}"]`);if(add)add.style.display=list.length>=MAXW?'none':''}
-const clean=items=>items.filter(x=>x.t||x.b);
+const qy=i=>encodeURIComponent([i.b,i.t,i.n].filter(Boolean).join(' '));
+const finds=i=>("<span class=\"finds\">Find it: <a class=\"fbtn\" href=\"https://www.amazon.com/s?k="+(qy(i))+"\" target=\"_blank\" rel=\"noopener\">Amazon</a><a class=\"fbtn\" href=\"https://www.target.com/s?searchTerm="+(qy(i))+"\" target=\"_blank\" rel=\"noopener\">Target</a><a class=\"fbtn\" href=\"https://www.walmart.com/search?q="+(qy(i))+"\" target=\"_blank\" rel=\"noopener\">Walmart</a></span>");
+const tileHTML=(i,cap,shop)=>{const pr=money(i.p),u=cleanUrl(i.u),ov=over(i,cap);
+  const top=(u?'<span class="store">'+esc(storeOf(u))+'</span>':'')+(i.b?'<span class="brand">'+esc(i.b)+'</span>':'');
+  const act=shop?(u?'<a class="shop" href="'+esc(u)+'" target="_blank" rel="noopener">Shop this on '+esc(storeOf(u))+' →</a>':finds(i)):(u?'<small>🔗 Has a product link</small>':'');
+  return '<li class="tile"><div class="tbody"><div class="ttop">'+top+'</div><b class="tname">'+esc(i.t||i.b)+'</b>'+(i.n?'<small>'+esc(i.n)+'</small>':'')+(ov?'<small class="ovm">Over the limit — find something similar for less</small>':'')+act+'</div>'+(pr!=null?'<span class="tag '+(ov?'ov':'')+'">$'+esc(pr)+'</span>':'')+'</li>'};
+const listHTML=(items,cap,shop)=>items.length?'<ul class="wl tiles">'+items.map(i=>tileHTML(i,cap,shop)).join('')+'</ul>':'<p>No wishes listed yet — ask around (quietly).</p>';
 
-const byId=id=>S.people.find(p=>p.id===id);
-function render(){
-  const n=S.people.length,j=S.people.filter(p=>p.joined).length,w=S.people.filter(p=>p.items.length).length;
-  $('emptyNote').hidden=n>0;
-  $('outNote').hidden=!S.out.length;$('outNote').textContent=S.out.length?'Sitting out this year: '+S.out.join(', '):'';
-  $('stats').innerHTML=`<div class="stat"><b>${n}</b><span>playing</span></div><div class="stat"><b>${j}</b><span>joined</span></div>${S.out.length?`<div class="stat"><b>${S.out.length}</b><span>sitting out</span></div>`:''}<div class="stat"><b>${w}</b><span>wish lists in</span></div><div class="stat ${S.budget?'':'sm'}"><b>${esc(S.budget?'$'+S.budget:'Not set')}</b><span>max per gift</span></div>`;
-  $('hand').innerHTML=S.people.map(p=>{const c=card(p.card),k=p.items.length;
-    const tot=p.items.reduce((a,i)=>a+(money(i.p)||0),0),fl=flipped.has(p.id);
-    return `<div class="pcw ${fl?'on':''}" data-flip="${p.id}" role="button" tabindex="0" aria-pressed="${fl}" aria-label="${esc(p.name)}, tap to ${fl?'see their card':'see their wish list'}"><div class="pcin"><div class="pc pf ${isRed(c.s)?'red':''}">${corner(c,'tl')}${p.joined?'<span class="pin">✓</span>':''}<span class="pip">${c.s}</span><span class="pname">${esc(p.name)}</span><span class="pmeta ${p.joined?'joined':''}">${p.joined?'Joined · ':''}${k?k+' wish'+(k>1?'es':''):'No wishes yet'}</span><span class="pflip">Tap to flip</span>${corner(c,'br')}</div><div class="pc pb"><span class="pbh">${c.r}${c.s} ${esc(p.name)}</span>${k?'<ol class="pbl">'+p.items.map(i=>`<li><span>${esc(i.t||i.b)}${i.b&&i.t?' <em>'+esc(i.b)+'</em>':''}</span>${money(i.p)!=null?`<b class="${over(i,S.budget)?'ov':''}">$${esc(money(i.p))}</b>`:''}</li>`).join('')+'</ol>':'<p class="pbe">No wishes yet</p>'}<button class="pbe-btn" data-ed="${p.id}">Edit</button></div></div></div>`}).join('')+
-    `<div class="pc addc"><form id="addf"><b>+</b><input id="addn" placeholder="Add player" maxlength="30" aria-label="New player name"></form></div>`;
-  const opts=['','20','25','50','75','100'],custom=S.budget&&!opts.includes(S.budget);
-  $('budget').innerHTML=opts.map(o=>`<button class="chip" data-b="${o}" aria-pressed="${S.budget===o}">${o?'$'+o:'Not yet'}</button>`).join('')+
-    `<input id="bcustom" inputmode="decimal" placeholder="Other $" value="${custom?esc(S.budget):''}" aria-label="Custom budget">`;
-  for(const k of ['date','link','host'])if(document.activeElement!==$(k))$(k).value=S[k]||'';
-  $('deal').textContent=S.deal?'Re-deal':'Shuffle & deal';
-  if(S.deal){const pr=S.deal.pairs,g=Object.keys(pr),r=new Set(Object.values(pr));const even=g.length===n&&r.size===n&&g.every(x=>pr[x]!==x&&byId(pr[x]));
-    $('dealt').textContent=(even&&!S.dealtOff?`✓ Even: ${n} give, ${n} get · `:'')+'Dealt '+new Date(S.deal.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
-  else $('dealt').textContent=`${n} players ready`;
-  $('dealwarn').innerHTML=S.dealtOff?'<div class="warn">Players changed since the last deal. Deal again so it stays even, then re-send everyone\'s text.</div>':'';
-  if(!S.deal){$('msgs').innerHTML='';return}
-  $('msgs').innerHTML=S.people.map(p=>{const c=card(p.card),rec=byId(S.deal.pairs[p.id]),sent=S.sent[p.id],stale=sent&&rec&&rec.edited>sent;
-    const tag=!sent?'Not sent':stale?'Their person\'s list changed — re-send':'Sent';
-    return `<li><span class="mini ${isRed(c.s)?'red':''}">${c.r}${c.s}</span><span class="nm">${esc(p.name)}<br><span class="tag ${stale?'up':''}">${tag}</span></span><span class="acts"><button class="btn" data-copy="${p.id}">Copy text</button><button class="btn" data-here="${p.id}">Draw here</button></span></li>`}).join('');
-}
+/* this phone's player id */
+let token='';
+try{token=localStorage.getItem('fss-token')||''}catch(e){}
+if(P.me){token=P.me}
+if(!token){token=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24)}
+try{localStorage.setItem('fss-token',token)}catch(e){}
 
-function deal(){
-  const ids=S.people.map(p=>p.id);
-  if(ids.length<3){toast('Add at least 3 players first');return}
-  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
-  const pairs={};ids.forEach((g,i)=>pairs[g]=ids[(i+1)%ids.length]);
-  S.deal={at:Date.now(),pairs};S.sent={};S.dealtOff=false;save();render();toast(`Dealt evenly: ${ids.length} give, ${ids.length} get`);
-}
-let confirmRe=0;
-$('bk').onclick=e=>copy('FAMILYSANTA-'+enc(S),e.currentTarget);
-$('rs').onclick=()=>{$('rsBox').hidden=!$('rsBox').hidden;if(!$('rsBox').hidden)$('rsTxt').focus()};
-$('rsGo').onclick=()=>{let d=null;try{d=fix(dec($('rsTxt').value.trim().replace(/^FAMILYSANTA-/,'').toLowerCase().replace(/[^a-z2-7]/g,'')))}catch(e){}
-  if(!d){toast('That backup code didn\'t work — copy the whole thing');return}S=d;save();flush();$('rsTxt').value='';$('rsBox').hidden=true;render();toast('Backup restored — '+S.people.length+' players')};
-let confirmReset=0;
-$('reset').onclick=()=>{if(Date.now()-confirmReset>4000){confirmReset=Date.now();toast('Tap Reset again to confirm — this clears everything');return}
-  confirmReset=0;const link=S.link,host=S.host;S=fresh();S.link=link;S.host=host;try{localStorage.removeItem(JK)}catch(e){}save();flush();render();window.scrollTo(0,0);toast('Fresh deck! Ready to test.')};
-$('deal').onclick=()=>{if(S.deal&&!S.dealtOff&&Date.now()-confirmRe>4000){confirmRe=Date.now();toast('Tap Re-deal again to confirm — old links stop matching');return}confirmRe=0;deal()};
-function payload(gid){const g=byId(gid),r=byId(S.deal.pairs[gid]);return{g:g.name,r:r.name,w:pack(r.items),b:S.budget,d:S.date,c:r.card}}
-async function copy(text,btn){
-  try{await navigator.clipboard.writeText(text);toast('Copied — paste it in a text');return}
-  catch(e){const box=btn.closest('li')||btn.parentElement;let ta=box.querySelector('.copyfall');if(!ta){ta=document.createElement('textarea');ta.className='copyfall';ta.readOnly=true;box.appendChild(ta)}ta.value=text;ta.focus();ta.select();toast('Press and hold the text below, then Copy')}
-}
-const needLink=()=>{if(hasLink())return false;toast('Paste your share link first');$('link').focus();return true};
-
-document.addEventListener('click',async e=>{
-  const t=e.target.closest('button');if(!t){const w=e.target.closest('[data-flip]');if(w)flip(w.dataset.flip);return}
-  if(t.dataset.pick!==undefined){const i=+t.dataset.pick;if(t.closest('#jnDeck')){jnPick=i;drawJoinDeck();saveJoin()}else{edPick=i;drawEdDeck()}return}
-  if(t.dataset.ed)openEd(t.dataset.ed);
-  else if(t.dataset.b!==undefined){S.budget=t.dataset.b;save();render()}
-  else if(t.dataset.add){const id=t.dataset.add,cur=readRows(id);if(cur.length<MAXW){cur.push({t:'',b:'',n:'',p:''});setRows(id,cur);$(id).querySelector('.wrow:last-child .wt').focus()}}
-  else if(t.classList.contains('wdel')){const box=t.closest('[id]');t.closest('.wrow').remove();setRows(box.id,readRows(box.id))}
-  else if(t.dataset.copy){
-    if(S.dealtOff){toast('Deal again first — players changed');return}
-    if(needLink())return;
-    const g=byId(t.dataset.copy);
-    const msg=`Hey ${g.name}! 🎄 Family Secret Santa cards are dealt! Tap your link to draw who you're Secret Santa for — keep it a secret!\nBudget: ${budgetText(S.budget)}${S.date?'\nExchange: '+S.date:''}\n${base()}#c${enc(payload(g.id))}`;
-    S.sent[g.id]=Date.now();save();render();await copy(msg,document.querySelector(`[data-copy="${g.id}"]`)||t);
-  }
-  else if(t.dataset.here){if(S.dealtOff){toast('Deal again first — players changed');return}showReveal(payload(t.dataset.here),true)}
-});
-$('inv').onclick=e=>{if(needLink())return;const host=(S.host||'').trim();
-  copy(`🎄🃏 You're invited to Family Secret Santa 🎅 — our Christmas gift exchange!\nTap the link, add your name and write your wish list on your card. Brands, sizes and colors help!\nBudget: ${budgetText(S.budget)}${S.date?'\nExchange: '+S.date:''}\nWhen you're done, text your card back${host?' to '+host:''}.\n${base()}#i${enc({h:host,b:S.budget,d:S.date,u:base(),t:S.people.map(x=>x.card)})}`,e.currentTarget)};
-document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault();const v=$('addn').value.trim();if(!v)return;addPlayer(v,[],false);render();$('addn').focus();toast(v+' joined the table')});
-function addPlayer(name,items,joined){const used=new Set(S.people.map(p=>p.card));let c=0;while(used.has(c))c++;const p={id:rid(),name,items,card:c,edited:Date.now(),joined};S.people.push(p);if(S.deal)S.dealtOff=true;save();return p}
-document.addEventListener('input',e=>{const id=e.target.id;
-  if(id==='bcustom'){S.budget=e.target.value.replace(/[^0-9.]/g,'').slice(0,6);save();document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.b===S.budget));const st=$('stats').lastElementChild;if(st){st.firstElementChild.textContent=S.budget?'$'+S.budget:'Not set';st.classList.toggle('sm',!S.budget)}}
-  else if(id==='date'||id==='link'||id==='host'){S[id]=e.target.value;save()}
-  if(e.target.classList.contains('wp')){const box=e.target.closest('[id$=Rows]');checkRow(e.target.closest('.wrow'),box.id)}
-  if(e.target.closest('#jnRows')||id==='jnName')saveJoin();
-});
-
-/* editor */
-let edId=null;const flipped=new Set();
-function flip(id){flipped.has(id)?flipped.delete(id):flipped.add(id);const el=document.querySelector(`[data-flip="${id}"]`);if(el){const on=flipped.has(id);el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)}}
-document.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('[data-flip]');if(w&&e.target===w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(w.dataset.flip)}});
-function openEd(id){const p=byId(id);if(!p)return;edId=id;$('edTitle').textContent='Edit '+p.name;$('edName').value=p.name;edPick=p.card;setRows('edRows',p.items);drawEdDeck();$('sheet').classList.add('on')}
-function closeEd(){const p=byId(edId);if(p){const nm=$('edName').value.trim()||p.name,items=clean(readRows('edRows'));
-  if(edPick!=null&&edPick!==p.card&&!S.people.some(x=>x.id!==p.id&&x.card===edPick)){p.card=edPick;save()}
-  if(nm!==p.name||JSON.stringify(items)!==JSON.stringify(p.items)){if(JSON.stringify(items)!==JSON.stringify(p.items))p.edited=Date.now();p.name=nm;p.items=items;save()}}
-  edId=null;$('sheet').classList.remove('on');render()}
-$('edDone').onclick=closeEd;
-$('sheet').onclick=e=>{if(e.target.id==='sheet')closeEd()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&edId)closeEd()});
-$('edDel').onclick=()=>{const i=S.people.findIndex(p=>p.id===edId);if(i<0)return;const [gone]=S.people.splice(i,1),was=S.dealtOff;
-  if(S.deal)S.dealtOff=true;edId=null;$('sheet').classList.remove('on');save();render();
-  toast('Removed '+gone.name,()=>{S.people.splice(i,0,gone);S.dealtOff=was;save();render()})};
-
-/* guest: join from invite */
-let inv=null;
-let jnPick=null,edPick=null;
-function deckHTML(sel,taken){let h='';for(let su=0;su<4;su++)for(let r=0;r<13;r++){const i=r*4+su,c=card(i),t=taken.has(i)&&i!==sel;h+=`<button type="button" class="dk ${isRed(c.s)?'red':''}" data-pick="${i}" aria-pressed="${i===sel}" ${t?'disabled':''} aria-label="${c.r} of ${({'♥':'hearts','♠':'spades','♦':'diamonds','♣':'clubs'})[c.s]}${t?', taken':''}">${c.r}<span>${c.s}</span></button>`}return h}
-const cardName=i=>{const c=card(i);return c.r+c.s};
-function drawJoinDeck(){$('jnDeck').innerHTML=deckHTML(jnPick,new Set((inv&&inv.t)||[]));$('jnPicked').textContent=jnPick==null?'none yet':cardName(jnPick);
-  const c=jnPick==null?null:card(jnPick);$('jnCorner').innerHTML=c?`${c.r}<span>${c.s}</span>`:'★<span>W</span>';$('jnCorner').style.color=c&&!isRed(c.s)?'var(--cink)':''}
-function drawEdDeck(){$('edDeck').innerHTML=deckHTML(edPick,new Set(S.people.filter(p=>p.id!==edId).map(p=>p.card)))}
-function saveJoin(){try{localStorage.setItem(JK,JSON.stringify({nm:$('jnName').value,items:readRows('jnRows'),c:jnPick}))}catch(e){}}
-function showJoin(p){inv=p;document.body.className='jn';window.scrollTo(0,0);
-  $('jnSub').textContent=`Budget ${budgetText(p.b)}${p.d?' · Exchange '+p.d:''}`;
-  $('jnHint').textContent=`Be specific: brand, size, color or store all help.${p.b?' Every gift has to be $'+p.b+' or less, so add a price.':''}`;
-  let d=null;try{d=JSON.parse(localStorage.getItem(JK))}catch(e){}
-  $('jnName').value=d&&d.nm||'';jnPick=d&&Number.isInteger(d.c)&&d.c>=0&&d.c<52?d.c:null;if(jnPick!=null&&(p.t||[]).includes(jnPick))jnPick=null;drawJoinDeck();setRows('jnRows',d&&Array.isArray(d.items)?d.items:[{t:'',b:'',n:''},{t:'',b:'',n:''},{t:'',b:'',n:''}]);
-  $('jnDone').hidden=true;$('jnNoBox').hidden=true;$('jnLast').textContent=`Last step: text your card back${p.h?' to '+p.h:''} so it gets added to the table.`}
-const p0=()=>(inv&&inv.b)||'';
-$('jnSend').onclick=()=>{const nm=$('jnName').value.trim(),items=clean(readRows('jnRows'));
-  if(!nm){toast('Add your name first');$('jnName').focus();return}
-  const bad=items.findIndex(i=>over(i,p0()));if(bad>=0){toast(`Wish ${bad+1} is over the $${p0()} limit`);return}
-  if(!items.length){toast('Add at least one wish');$('jnRows').querySelector('.wt').focus();return}
-  saveJoin();$('jnNoBox').hidden=true;$('jnDone').hidden=false;$('jnDone').scrollIntoView({behavior:'smooth',block:'center'})};
-$('jnCopy').onclick=e=>{const nm=$('jnName').value.trim(),items=clean(readRows('jnRows'));
-  copy(`🃏 ${nm}'s wish card for Family Secret Santa:\n${items.map((i,k)=>`${k+1}. ${i.t}${i.b?' ('+i.b+')':''}${money(i.p)!=null?' ~$'+money(i.p):''}${i.n?' – '+i.n:''}`).join('\n')}\n${jnPick!=null?'My card: '+cardName(jnPick)+'\n':''}Tap to add me: ${(inv&&inv.u)||''}#j${enc({nm,w:pack(items),c:jnPick})}`,e.currentTarget)};
-
-/* organizer: accept a card */
-let incoming=null;
-function showAccept(p){incoming={nm:String(p.nm||'').slice(0,30),items:unpack(p.w),c:Number.isInteger(p.c)&&p.c>=0&&p.c<52?p.c:null,x:p.x===1};document.body.className='ac';window.scrollTo(0,0);
-  if(incoming.x){const m=S.people.find(x=>norm(x.name)===norm(incoming.nm));$('acTitle').textContent=`${incoming.nm||'Someone'} is sitting out`;
-    $('acCard').innerHTML=`<span class="corner tl">★<span>✕</span></span><h3>${esc(incoming.nm)}</h3><p>Can't play Secret Santa this year.</p>${m&&S.deal&&!S.dealtOff?'<p class="hint">They\'re already in the deal, so you\'ll need to deal again and re-send everyone\'s text.</p>':''}`;
-    $('acYes').textContent=m?`Take ${m.name} off the table`:'Mark as sitting out';return}
-  const match=S.people.find(x=>norm(x.name)===norm(incoming.nm));
-  $('acTitle').textContent=`${incoming.nm||'Someone'}'s wish card`;
-  const ic=incoming.c==null?null:card(incoming.c);$('acCard').innerHTML=`<span class="corner tl" style="${ic&&!isRed(ic.s)?'color:var(--cink)':''}">${ic?ic.r+'<span>'+ic.s+'</span>':'★<span>W</span>'}</span><h3>${esc(incoming.nm)}</h3>${listHTML(incoming.items,S.budget)}`;
-  $('acYes').textContent=match?`Update ${match.name}'s list`:`Add ${incoming.nm||'them'} to the table`}
-function home(){document.body.className=isOwnerView()?'':'lk';if(location.hash)history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,0)}
-$('acYes').onclick=()=>{if(!incoming||!incoming.nm)return home();
-  if(incoming.x){const i=S.people.findIndex(x=>norm(x.name)===norm(incoming.nm));if(i>=0){S.people.splice(i,1);if(S.deal)S.dealtOff=true}
-    if(!S.out.some(n=>norm(n)===norm(incoming.nm)))S.out.push(incoming.nm);save();toast(incoming.nm+' is sitting out this year');incoming=null;return home()}
-  S.out=S.out.filter(n=>norm(n)!==norm(incoming.nm));const m=S.people.find(x=>norm(x.name)===norm(incoming.nm));
-  const p=m||addPlayer(incoming.nm,incoming.items,true);let note='';
-  if(incoming.c!=null&&incoming.c!==p.card){const holder=S.people.find(x=>x.card===incoming.c&&x.id!==p.id);if(!holder)p.card=incoming.c;else note=` (${cardName(incoming.c)} was taken by ${holder.name}, so they kept ${cardName(p.card)})`}
-  if(m){m.items=incoming.items;m.joined=true;m.edited=Date.now()}
-  save();toast((m?m.name+"'s wish list updated":incoming.nm+' joined the deck')+note)
-  incoming=null;home()};
-$('jnNo').onclick=()=>{$('jnNoBox').hidden=false;$('jnDone').hidden=true;$('jnNoTxt').textContent=`Tap below and text it back${inv&&inv.h?' to '+inv.h:''} so you're left out of the deal.`;$('jnNoBox').scrollIntoView({behavior:'smooth',block:'center'})};
-$('jnNoCopy').onclick=e=>{const nm=$('jnName').value.trim();if(!nm){toast('Add your name at the top first');$('jnName').focus();return}
-  copy(`🎄 ${nm} can't play Family Secret Santa this year. Tap to update the table: ${(inv&&inv.u)||''}#j${enc({nm,x:1})}`,e.currentTarget)};
-$('acNo').onclick=()=>{incoming=null;home()};
-
-/* reveal */
-let local=false;
-function showReveal(p,isLocal){local=isLocal;document.body.className='rv';window.scrollTo(0,0);
-  const c=card(p.c??0);
-  $('rvHi').textContent='Hi '+(p.g||'there')+', you\'re a Secret Santa!';
-  $('rvSub').textContent='Tap the deck to draw your person. Keep it a secret!';
-  $('stage').className='stage';$('stage').style.display='';$('info').className='info';$('draw').style.display='';$('rvClose').style.display=isLocal?'':'none';
-  $('face').className='face '+(isRed(c.s)?'red':'');
-  $('face').innerHTML=`${corner(c,'tl')}<span class="pip">${c.s}</span><small>You're Secret Santa for</small><strong>${esc(p.r)}</strong>${corner(c,'br')}`;
-  $('info').innerHTML=`<h2>${esc(p.r)}'s wish list</h2>${listHTML(unpack(p.w),p.b)}<div class="facts"><span>Spend <b>${esc(budgetText(p.b))}</b>${p.b?' — not a penny more':''}</span>${p.d?`<span>Exchange <b>${esc(p.d)}</b></span>`:''}</div><p class="note">Screenshot this so you don't forget. Shh, and Merry Christmas!</p>`}
-function draw(){$('draw').style.display='none';const st=$('stage'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;st.classList.add('shuf');
-  setTimeout(()=>{st.classList.remove('shuf');st.classList.add('up');$('rvSub').textContent='Your person is…';setTimeout(()=>$('info').classList.add('on'),reduce?0:700)},reduce?0:1450)}
-$('draw').onclick=draw;$('stage').onclick=()=>{if($('draw').style.display!=='none')draw()};
-$('rvClose').onclick=()=>{local=false;home()};
-
-function bent(){document.body.className='rv';$('rvHi').textContent='This card looks bent';$('rvSub').textContent='The link got cut off. Ask for it to be sent again.';$('stage').style.display='none';$('draw').style.display='none';$('info').className='info';$('rvClose').style.display='none'}
-
-/* opening scene: box drops, flap opens, cards slide out, shuffle, fan, welcome */
+/* opening scene */
 let introT=[];
-function playIntro(title,sub){const el=$('intro');$('iwh').textContent=title;$('iws').textContent=sub;el.hidden=false;el.className='intro';
-  introT.forEach(clearTimeout);introT=[];
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.className='intro x-in x-fan x-done';$('igo').focus();return}
+function playIntro(title,sub){const el=$('intro');$('iwh').textContent=title;$('iws').textContent=sub;el.hidden=false;el.className='intro';introT.forEach(clearTimeout);introT=[];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.className='intro x-in x-fan x-done';return}
   const steps=[['x-in',80],['x-open',900],['x-out',1500],['x-away',2300],['x-shuf',2900],['x-fan',4250],['x-done',4900]];let cls='intro';
-  steps.forEach(([c,t])=>introT.push(setTimeout(()=>{if(c==='x-fan')cls=cls.replace(' x-shuf','');cls+=' '+c;el.className=cls;if(c==='x-done')$('igo').focus()},t)))}
+  steps.forEach(([c,t])=>introT.push(setTimeout(()=>{if(c==='x-fan')cls=cls.replace(' x-shuf','');cls+=' '+c;el.className=cls},t)))}
 function endIntro(){introT.forEach(clearTimeout);$('intro').hidden=true;window.scrollTo(0,0)}
 $('igo').onclick=endIntro;$('iskip').onclick=endIntro;
-/* only the page's owner sees the table; family only sees their invite or their own draw */
-const OK='gx-owner';let owner=null;
-try{owner=localStorage.getItem(OK)==='1'?true:null}catch(e){}
-/* on its own website (no Claude): only a browser that opened the private organizer link sees the table */
-const STAND=typeof claude==='undefined'&&/^https?:$/.test(location.protocol),HOSTKEY='host-cvefdw3i';
-if(STAND){if(location.hash==='#'+HOSTKEY){try{localStorage.setItem(OK,'1')}catch(e){}owner=true;history.replaceState(null,'',location.pathname+location.search)}
-  if(!S.link){S.link=location.origin+location.pathname}}
-else if(typeof claude==='undefined')owner=true; /* local file preview */
-function isOwnerView(){return owner===true}
-let guestShown=false;
-function guestJoin(){if(document.body.className==='jn'&&guestShown)return;guestShown=true;
-  showJoin({h:'',b:'',d:'',u:STAND?location.origin+location.pathname:'',t:[]});
-  playIntro('Welcome to Family Secret Santa!','Pick your playing card, write your wish list, and get dealt in.')}
-function route(){const h=location.hash.slice(1),k=h[0],code=h.slice(1);
-  if(h.length>2&&'cij'.includes(k)){let p;try{p=dec(code)}catch(e){return bent()}
-    if(k==='c'){showReveal(p,false);return playIntro(`Welcome, ${p.g||'Santa'}!`,`Your Secret Santa card is waiting in the deck.${p.b?' Gifts are up to $'+p.b+'.':''}`)}
-    if(k==='i'){p.u=/^https:\/\//.test(String(p.u||''))?String(p.u):'';showJoin(p);return playIntro('Welcome to Family Secret Santa!',`Pick your playing card, write your wish list, and get dealt in.${p.b?' Gifts are up to $'+p.b+'.':''}`)}
-    if(k==='j'){if(!isOwnerView()){document.body.className='lk';return}return showAccept(p)}}
-  if(!local)document.body.className=isOwnerView()?'':'lk';
-}
-window.addEventListener('hashchange',route);
-render();route();
-(async()=>{try{if(typeof claude==='undefined')return;const u=await claude.use('user');const me=u?await u.isOwner():false;owner=!!me;try{me?localStorage.setItem(OK,'1'):localStorage.removeItem(OK)}catch(e){}if(!owner){S=fresh();flipped.clear()}route();render()}catch(e){owner=false;route()}})();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('snow').innerHTML=Array.from({length:26},()=>`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*12}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s">❄</i>`).join('')}
 
-(async()=>{try{
-  if(typeof claude==='undefined')return;
-  db=await claude.use('db');const u=await claude.use('user');uid=u?await u.id():null;if(!db||!uid)return;
-  const snap=await Promise.race([db.collection('data/users/'+uid).doc('exchange2').get(),new Promise(r=>setTimeout(()=>r(null),10000))]);
-  if(snap&&snap.exists){const d=fix(JSON.parse(snap.data().state));if(d&&(d.savedAt||0)>(S.savedAt||0)){S=d;try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}render();if(document.body.className==='ac'&&incoming)$('acYes').textContent=S.people.some(x=>norm(x.name)===norm(incoming.nm))?'Update list':'Add to the table'}}
-  else if(snap)flush();
-}catch(e){}})();
+/* wish rows */
+let capNow='';
+function rowsHTML(items){return items.map((it,i)=>("<div class=\"wrow\"><span class=\"wn\">"+(i+1)+"</span><input class=\"wt\" placeholder=\"What do you want?\" maxlength=\"50\" value=\""+(esc(it.t))+"\" aria-label=\"Wish "+(i+1)+"\"><input class=\"wb\" placeholder=\"Brand\" maxlength=\"30\" value=\""+(esc(it.b))+"\" aria-label=\"Brand for wish "+(i+1)+"\"><input class=\"wp "+(over(it,capNow)?'over':'')+"\" placeholder=\"Price $\" inputmode=\"decimal\" maxlength=\"8\" value=\""+(esc(it.p||''))+"\" aria-label=\"Price for wish "+(i+1)+"\"><input class=\"wx\" placeholder=\"Size, color, store\" maxlength=\"40\" value=\""+(esc(it.n))+"\" aria-label=\"Details for wish "+(i+1)+"\"><input class=\"wu\" type=\"url\" inputmode=\"url\" placeholder=\"Product link (optional)\" maxlength=\"600\" value=\""+(esc(it.u||''))+"\" aria-label=\"Product link for wish "+(i+1)+"\"><span class=\"wover\">"+(over(it,capNow)?'Over the $'+esc(capNow)+' limit':'')+"</span><button type=\"button\" class=\"wdel\" aria-label=\"Remove wish "+(i+1)+"\">×</button></div>")).join('')}
+function readRows(id){return [...$(id).querySelectorAll('.wrow')].map(r=>({t:r.querySelector('.wt').value.trim(),b:r.querySelector('.wb').value.trim(),n:r.querySelector('.wx').value.trim(),p:r.querySelector('.wp').value.trim(),u:r.querySelector('.wu').value.trim()}))}
+function setRows(id,items){const list=items.length?items:[{t:'',b:'',n:'',p:''}];$(id).innerHTML=rowsHTML(list);const add=document.querySelector(("[data-add=\""+(id)+"\"]"));if(add)add.style.display=list.length>=MAXW?'none':''}
+const clean=items=>items.filter(x=>x.t||x.b);
+function updProg(){const el=$('jnProg');if(!el)return;const it=clean(readRows('jnRows')),ok=complete(it),need=Math.max(0,3-it.length);el.className='prog'+(ok?' ok':'');
+  el.textContent=ok?'Wish list complete ✓':("Add "+(need?need+' more wish'+(need>1?'es':'')+' and ':'')+"a price on each to complete your list")}
+function saveDraft(){try{localStorage.setItem('fss-draft',JSON.stringify({nm:$('jnName').value,em:$('jnEmail').value,items:readRows('jnRows'),c:jnPick}))}catch(e){}}
+
+/* card picker */
+let jnPick=null,taken=new Set();
+function deckHTML(sel){let h='';for(let su=0;su<4;su++)for(let r=0;r<13;r++){const i=r*4+su,c=card(i),t=taken.has(i)&&i!==sel;h+=("<button type=\"button\" class=\"dk "+(isRed(c.s)?'red':'')+"\" data-pick=\""+(i)+"\" aria-pressed=\""+(i===sel)+"\" "+(t?'disabled':'')+" aria-label=\""+(c.r)+" of "+(({'♥':'hearts','♠':'spades','♦':'diamonds','♣':'clubs'})[c.s])+(t?', taken':'')+"\">"+(c.r)+"<span>"+(c.s)+"</span></button>")}return h}
+function drawDeck(){$('jnDeck').innerHTML=deckHTML(jnPick);$('jnPicked').textContent=jnPick==null?'none yet':cardName(jnPick);const c=jnPick==null?null:card(jnPick);$('jnCorner').innerHTML=c?(""+(c.r)+"<span>"+(c.s)+"</span>"):'★<span>W</span>';$('jnCorner').style.color=c&&!isRed(c.s)?'var(--cink)':''}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');
+  if(!t){const w=e.target.closest('[data-flip]');if(w)w.classList.toggle('on');return}
+  if(t.dataset.pick!==undefined){jnPick=+t.dataset.pick;drawDeck();saveDraft();return}
+  if(t.dataset.add){const id=t.dataset.add,cur=readRows(id);if(cur.length<MAXW){cur.push({t:'',b:'',n:'',p:''});setRows(id,cur);$(id).querySelector('.wrow:last-child .wt').focus()}return}
+  if(t.classList.contains('wdel')){const box=t.closest('[id]');t.closest('.wrow').remove();setRows(box.id,readRows(box.id));saveDraft();return}
+  if(t.dataset.b!==undefined){setSetting({budget:t.dataset.b});return}
+  if(t.dataset.rm){removePlayer(t.dataset.rm,t.dataset.nm);return}
+  if(t.dataset.me){copy((""+(t.dataset.nm)+"'s personal Secret Santa link (use this on a new phone): "+(A.url)+"?me="+(t.dataset.me)),t);return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.classList.contains('wp')){const r=e.target.closest('.wrow'),o=over({p:e.target.value},capNow);e.target.classList.toggle('over',o);r.querySelector('.wover').textContent=o?'Over the $'+capNow+' limit':''}
+  if(e.target.closest('#jnRows')||e.target.id==='jnName'||e.target.id==='jnEmail'){saveDraft();updProg()}
+  if(e.target.id==='date'||e.target.id==='host'){clearTimeout(setT);const k=e.target.id,v=e.target.value;setT=setTimeout(()=>setSetting({[k]:v},true),700)}
+  if(e.target.id==='bcustom'){clearTimeout(setT);const v=e.target.value;setT=setTimeout(()=>setSetting({budget:v}),900)}
+});
+
+/* ===== family side ===== */
+let G=null;
+async function loadGuest(first){
+  const slow=setTimeout(()=>{if(document.body.className==='locked')$('lkSub').textContent='Still shuffling… slow connection, hang tight.'},6000);
+  try{G=await run('api_state',token)}catch(e){clearTimeout(slow);showOops('Couldn\'t reach the deck','Check your signal, then tap Try again.');return}
+  clearTimeout(slow);
+  capNow=G.budget;taken=new Set(G.taken);
+  const name=G.me&&G.me.name?G.me.name:'';
+  if(G.me&&G.me.status==='in'&&G.dealt){showRevealReady(name);if(first)playIntro(("Welcome back, "+(name)+"!"),'The cards are dealt. Your Secret Santa card is waiting in the deck.');return}
+  if(G.me&&G.me.status==='in'){showWait();if(first)playIntro(("Welcome back, "+(name)+"!"),'You\'re in the deck. The cards haven\'t been dealt yet.');return}
+  if(G.me&&G.me.status==='out'){view('outv');return}
+  showJoin();if(first)playIntro('Welcome to Family Secret Santa!',("Pick your playing card, write your wish list, and get dealt in."+(G.budget?' Gifts are up to $'+G.budget+'.':'')));
+}
+function showJoin(){view('jn');
+  $('jnSub').textContent=(""+(G.count)+" in so far · Gifts "+(budgetText(G.budget))+(G.date?' · '+G.date:''));
+  $('jnCd').textContent=countdown(G.date);$('jnWho').innerHTML=whoHTML(G.roster,"Who's in");
+  $('jnHint').textContent=("Be specific: brand, size, color or store all help."+(G.budget?' Every gift has to be $'+G.budget+' or less, so add a price.':''));
+  let d=null;try{d=JSON.parse(localStorage.getItem('fss-draft'))}catch(e){}
+  const me=G.me&&G.me.status==='in'?G.me:null;
+  $('jnName').value=me?me.name:(d&&d.nm||'');$('jnEmail').value=me?(me.email||''):(d&&d.em||'');
+  jnPick=me?me.card:(d&&Number.isInteger(d.c)?d.c:null);if(jnPick!=null&&taken.has(jnPick))jnPick=null;drawDeck();
+  setRows('jnRows',me&&me.wishes.length?me.wishes:(d&&Array.isArray(d.items)&&d.items.length?d.items:[{t:'',b:'',n:'',p:''},{t:'',b:'',n:'',p:''},{t:'',b:'',n:'',p:''}]));
+  $('jnSend').textContent=me?'Save my card':'Deal me in';updProg()}
+function showWait(){view('wait');const m=G.me,c=card((m.card==null?0:m.card));
+  $('wtTitle').textContent=("You're in, "+(m.name)+"!");
+  $('wtSub').textContent=(""+(G.count)+" in the deck so far · Gifts "+(budgetText(G.budget))+(G.date?' · '+G.date:''));
+  $('wtCard').innerHTML=("<span class=\"corner tl\" style=\""+(isRed(c.s)?'':'color:var(--cink)')+"\">"+(c.r)+"<span>"+(c.s)+"</span></span><h3>My wish list</h3>"+(listHTML(m.wishes,G.budget))+(m.email?'':'<p class="hint">Tip: add your email (Edit my card) and you\'ll get an email when the cards are dealt.</p>'));
+  $('wtCd').textContent=countdown(G.date);$('wtWho').innerHTML=whoHTML(G.roster,"Who's in")}
+$('jnSend').onclick=async()=>{const nm=$('jnName').value.trim(),items=clean(readRows('jnRows'));
+  if(!nm){toast('Add your name first');$('jnName').focus();return}
+  if(!items.length){toast('Add at least one wish');return}
+  const bad=items.findIndex(i=>over(i,capNow));if(bad>=0){toast(("Wish "+(bad+1)+" is over the $"+(capNow)+" limit"));return}
+  const b=$('jnSend');b.disabled=true;b.textContent='Saving…';
+  try{const em=$('jnEmail').value.trim();let r=await run('api_join',token,nm,jnPick,items,em);
+    if(r&&r.reclaim){token=r.reclaim;try{localStorage.setItem('fss-token',token)}catch(e){}r=await run('api_join',token,nm,jnPick,items,em);toast('Welcome back! Your card is saved.')}else toast('You\'re in the deck!');
+    try{localStorage.removeItem('fss-draft')}catch(e){}await loadGuest(false)}
+  catch(e){toast(errMsg(e));b.disabled=false;b.textContent=G&&G.me&&G.me.status==='in'?'Save my card':'Deal me in';try{G=await run('api_state',token);taken=new Set(G.taken);if(jnPick!=null&&taken.has(jnPick)&&!(G.me&&G.me.card===jnPick))jnPick=null;drawDeck()}catch(x){}}};
+$('jnNo').onclick=async()=>{const nm=$('jnName').value.trim();if(!nm){toast('Add your name at the top first');$('jnName').focus();return}
+  try{await run('api_out',token,nm);view('outv')}catch(e){toast(errMsg(e))}};
+$('outBack').onclick=()=>{G.me=null;showJoin()};
+$('wtEdit').onclick=()=>showJoin();
+$('wtCheck').onclick=async()=>{await loadGuest(false);if(document.body.className==='wait')toast('Not dealt yet — check back soon')};
+
+/* reveal */
+let drawData=null;
+function showRevealReady(name){view('rv');$('rvHi').textContent=("Hi "+(name)+", you're a Secret Santa!");$('rvSub').textContent='Tap the deck to draw your person. Keep it a secret!';$('stage').className='stage';$('info').className='info';$('draw').style.display='';$('rvMine').style.display='none'}
+async function draw(){$('draw').style.display='none';const st=$('stage'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;st.classList.add('shuf');
+  const t0=Date.now();try{drawData=await run('api_draw',token)}catch(e){st.classList.remove('shuf');$('draw').style.display='';toast(errMsg(e));return}
+  const p=drawData,c=card((p.c==null?0:p.c));
+  $('face').className='face '+(isRed(c.s)?'red':'');
+  $('face').innerHTML=(""+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><small>You're Secret Santa for</small><strong>"+(esc(p.r))+"</strong>"+(corner(c,'br')));
+  const cdT=countdown(p.d);
+  $('info').innerHTML='<h2>'+esc(p.r)+"'s wish list</h2>"+listHTML(p.w,p.b,true)+'<div class="facts"><span>Spend <b>'+esc(budgetText(p.b))+'</b>'+(p.b?' — not a penny more':'')+'</span>'+(p.d?'<span>Exchange <b>'+esc(p.d)+'</b></span>':'')+'</div><p class="note">Their list updates if they change it, so open this link again before you shop. Shh, and Merry Christmas!</p>'+(cdT?'<p><span class="cd">'+esc(cdT)+'</span></p>':'')+'<div class="who">'+whoHTML(p.roster,"Who's playing")+'</div>';
+  setTimeout(()=>{st.classList.remove('shuf');st.classList.add('up');setTimeout(confetti,reduce?0:450);$('rvSub').textContent='Your person is…';setTimeout(()=>{$('info').classList.add('on');$('rvMine').style.display=''},reduce?0:700)},reduce?0:Math.max(0,1450-(Date.now()-t0)))}
+$('draw').onclick=draw;$('stage').onclick=()=>{if($('draw').style.display!=='none')draw()};
+$('rvMine').onclick=()=>showJoin();
+
+/* ===== organizer side ===== */
+let A=null,setT=null;
+async function loadAdmin(){try{A=await run('admin_state',P.host)}catch(e){if(/organizer/i.test(String(e&&e.message))){view('locked');$('lkTitle').textContent='Ho, ho, hold on!';$('lkSub').textContent='This table is just for the organizer. Use the invite link from the family group chat to join.'}else showOops('Couldn\'t reach the table','Check your signal, then tap Try again.');return}
+  view('');renderAdmin()}
+function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==='in'),outs=A.players.filter(p=>p.status==='out'),wl=ins.filter(p=>p.wishes.length).length;
+  capNow=S.budget||'';$('tblCd').textContent=countdown(S.date);if(document.activeElement!==$('notifyJoin'))$('notifyJoin').checked=S.notifyJoin!==false;
+  const drewN=ins.filter(p=>p.drew).length;
+  $('stats').innerHTML='<div class="stat"><b>'+ins.length+'</b><span>playing</span></div>'+(outs.length?'<div class="stat"><b>'+outs.length+'</b><span>sitting out</span></div>':'')+'<div class="stat"><b>'+wl+'</b><span>wish lists in</span></div>'+(A.dealtAt&&!A.stale?'<div class="stat"><b>'+drewN+'/'+ins.length+'</b><span>have drawn</span></div>':'')+'<div class="stat '+(S.budget?'':'sm')+'"><b>'+esc(S.budget?'$'+S.budget:'Not set')+'</b><span>max per gift</span></div>';
+  $('emptyNote').hidden=ins.length>0;
+  $('outNote').hidden=!outs.length;$('outNote').textContent=outs.length?'Sitting out this year: '+outs.map(p=>p.name).join(', '):'';
+  $('hand').innerHTML=ins.map(p=>{const c=card((p.card==null?0:p.card)),k=p.wishes.length;
+    const back=k?'<ol class="pbl">'+p.wishes.map(i=>'<li><span>'+esc(i.t||i.b)+(i.b&&i.t?' <em>'+esc(i.b)+'</em>':'')+'</span>'+(i.u?' 🔗':'')+(money(i.p)!=null?'<b class="'+(over(i,S.budget)?'ov':'')+'">$'+esc(money(i.p))+'</b>':'')+'</li>').join('')+'</ol>':'<p class="pbe">No wishes yet</p>';
+    const badges=(complete(p.wishes)?'<span class="done-badge">✓ List complete</span>':'')+(A.dealtAt&&!A.stale?(p.drew?'<span class="done-badge">✓ Drew</span>':'<span class="nodraw">Not drawn yet</span>'):'');
+    return ("<div class=\"pcw\" data-flip=\""+(esc(p.id))+"\" role=\"button\" tabindex=\"0\" aria-label=\""+(esc(p.name))+", tap to flip\"><div class=\"pcin\"><div class=\"pc pf "+(isRed(c.s)?'red':'')+"\">"+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><span class=\"pname\">"+(esc(p.name))+"</span><span class=\"pmeta\">"+(k?k+' wish'+(k>1?'es':''):'No wishes yet')+(p.hasEmail?' · ✉':'')+"</span>"+(badges)+"<span class=\"pflip\">Tap to flip</span>"+(corner(c,'br'))+"</div><div class=\"pc pb\"><span class=\"pbh\">"+(c.r)+(c.s)+" "+(esc(p.name))+"</span>"+(back)+"<div style=\"display:flex;gap:4px\"><button class=\"pbe-btn\" style=\"flex:1\" data-me=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Link</button><button class=\"pbe-btn\" style=\"flex:1;background:#8a0a1f\" data-rm=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Remove</button></div></div></div></div>")}).join('');
+  const opts=['','20','25','50','75','100'],custom=S.budget&&!opts.includes(S.budget);
+  $('budget').innerHTML=opts.map(o=>("<button class=\"chip\" data-b=\""+(o)+"\" aria-pressed=\""+((S.budget||'')===o)+"\">"+(o?'$'+o:'Not yet')+"</button>")).join('')+("<input id=\"bcustom\" inputmode=\"decimal\" placeholder=\"Other $\" value=\""+(custom?esc(S.budget):'')+"\" aria-label=\"Custom budget\">");
+  for(const k of ['date','host'])if(document.activeElement!==$(k))$(k).value=S[k]||'';
+  $('sheetLink').href=A.sheetUrl||'#';
+  $('deal').textContent=A.dealtAt?'Re-deal':'Shuffle & deal';
+  $('dealt').textContent=A.dealtAt&&!A.stale?("✓ Even: "+(A.dealtCount)+" give, "+(A.dealtCount)+" get · Dealt "+(new Date(A.dealtAt).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))):(""+(ins.length)+" players ready");
+  $('remindRow').hidden=!(A.dealtAt&&!A.stale);
+  $('dealwarn').innerHTML=A.dealtAt&&A.stale?'<div class="warn">Players changed since the last deal. Deal again so everyone can draw.</div>':'';
+}
+async function setSetting(obj,quiet){try{A.settings=await run('admin_settings',P.host,obj);if(!quiet)renderAdmin();else toast('Saved')}catch(e){toast(errMsg(e))}}
+async function removePlayer(id,nm){if(!confirmTap('rm'+id,'Tap Remove again to take '+nm+' off'))return;try{await run('admin_remove',P.host,id);toast(nm+' removed');await loadAdmin()}catch(e){toast(errMsg(e))}}
+const taps={};function confirmTap(k,msg){if(Date.now()-(taps[k]||0)<4000){taps[k]=0;return true}taps[k]=Date.now();toast(msg);return false}
+$('refresh').onclick=async()=>{await loadAdmin();toast('Up to date')};
+$('inv').onclick=e=>{const S=A.settings||{};copy(("🎄🃏 You're invited to Family Secret Santa 🎅 — our Christmas gift exchange!\nTap the link, pick your playing card and write your wish list. Brands, sizes and prices help!\nGifts: "+(budgetText(S.budget))+(S.date?'\nExchange: '+S.date:'')+"\nOpen the same link again after the cards are dealt to draw your person.\n"+(A.url)),e.currentTarget)};
+$('deal').onclick=async()=>{if(A.dealtAt&&!A.stale&&!confirmTap('deal','Tap Re-deal again to confirm — everyone gets a new person'))return;
+  const b=$('deal');b.disabled=true;b.textContent='Dealing…';try{const r=await run('admin_deal',P.host,$('dealMail').checked);toast(("Dealt evenly: "+(r.n)+" give, "+(r.n)+" get"+($('dealMail').checked?' · emailed '+r.sent:'')));confetti();await loadAdmin()}catch(e){toast(errMsg(e))}b.disabled=false;renderAdmin()};
+$('remind').onclick=async()=>{const b=$('remind');b.disabled=true;try{const r=await run('admin_remind',P.host);toast(("Reminder emailed to "+(r.sent)+(r.noEmail.length?' · no email for '+r.noEmail.join(', '):'')))}catch(e){toast(errMsg(e))}b.disabled=false};
+$('notifyJoin').onchange=e=>setSetting({notifyJoin:e.target.checked},true);
+$('reset').onclick=async()=>{if(!confirmTap('reset','Tap Reset again to confirm — this clears every player'))return;try{await run('admin_reset',P.host);toast('Fresh deck!');await loadAdmin()}catch(e){toast(errMsg(e))}};
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('snow').innerHTML=Array.from({length:22},()=>("<i style=\"left:"+(Math.random()*100)+"%;font-size:"+(8+Math.random()*12)+"px;animation-duration:"+(9+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s\">❄</i>")).join('')}
+function showOops(t,s){view('locked');endIntro();$('lkTitle').textContent=t;$('lkSub').textContent=s;$('lkRetry').hidden=false}
+$('lkRetry').onclick=()=>{location.reload()};
+view('locked');
+if(P.host)loadAdmin();else loadGuest(true);
 }
 </script>
+
 </body>
 </html>
