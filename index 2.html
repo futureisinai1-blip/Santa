@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Secret Santa</title>
+<meta name="theme-color" content="#0b3d24">
+<meta property="og:title" content="Family Secret Santa 🎄">
+<meta property="og:description" content="Pick your card, make your wish list, get dealt in.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.onerror=function(msg,src,l,c){var t=document.getElementById("lkTitle"),e=document.getElementById("lkSub");if(t&&document.body.className=="locked"){t.textContent="Oops, the deck got stuck";if(e)e.textContent="Close this page and open the link again. If it keeps happening, open it in Safari or Chrome. ("+msg+" "+l+":"+c+")"}};</script>
+<style>
+/* VOICE: warm family game night, a little showy.
+   IDEA: a card table: every person is a playing card; the draw is a dealt card.
+   PICTURE: the hand of player cards on green felt; the reveal is a deck that shuffles and flips.
+   COLOUR and TYPE: felt green, ivory cards, card red, brass for the deal button. Playfair for ranks and names, Outfit for text.
+   LAYOUT: title, hand of cards, table rules (budget/date), deal, then each person's message. */
+:root{color-scheme:dark;--felt:#0e5a3b;--felt2:#073420;--ink:#f3efe2;--soft:#c3dccd;--card:#fffdf6;--cink:#17181a;--red:#c8102e;--brass:#e0b04f;--brass2:#b9862a;--line:rgba(255,255,255,.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;background:radial-gradient(120% 80% at 50% 0%,var(--felt) 0%,var(--felt2) 75%) var(--felt2);background-attachment:scroll}
+.snow{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:rgba(255,255,255,.75);font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
+
+.holly{font-size:15px;color:var(--brass);letter-spacing:.02em;margin:0 0 8px;font-weight:600}
+.holly span{color:#ff5a6e}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+h2{font-size:26px;margin-bottom:12px}
+.sub{color:var(--soft);margin:8px 0 0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{background:rgba(255,255,255,.18)}
+.gold{background:linear-gradient(180deg,var(--brass),var(--brass2));color:#2a1a00;box-shadow:0 4px 0 #7a5814,0 10px 24px rgba(0,0,0,.3)}
+.gold:active{transform:translateY(2px);box-shadow:0 2px 0 #7a5814}
+input,textarea{width:100%;font-size:16px;color:var(--cink);background:var(--card);border:2px solid transparent;border-radius:10px;padding:10px 12px}
+label{font-weight:600;display:block;margin:12px 0 6px}
+/* playing cards */
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:14px;margin-top:22px}
+.pc{position:relative;aspect-ratio:5/7;background:var(--card);color:var(--cink);border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.15),0 10px 22px rgba(0,0,0,.35);padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s}
+button.pc{width:100%;height:auto;font-weight:400}
+button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
+.pc.red{color:var(--red)}
+.corner{position:absolute;font:700 17px/1 "Playfair Display",serif;display:flex;flex-direction:column;align-items:center}
+.corner.tl{top:8px;left:9px}.corner.br{bottom:8px;right:9px;transform:rotate(180deg)}
+.pip{font-size:34px;line-height:1}
+.pname{font:700 19px/1.1 "Playfair Display",serif;color:var(--cink);margin-top:6px;overflow-wrap:anywhere}
+.pmeta{font-size:13px;color:#5b5f63;margin-top:4px}
+.addc{background:transparent;border:2px dashed rgba(255,255,255,.45);color:var(--ink);box-shadow:none}
+.addc form{width:100%}
+.addc input{padding:8px;font-size:16px;text-align:center}
+.addc b{display:block;font:700 34px/1 "Playfair Display",serif;margin-bottom:8px}
+
+.pcw{perspective:900px;aspect-ratio:5/7;cursor:pointer;outline:none;border-radius:12px}
+.pcw:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.pcin{position:relative;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.25,.5,1)}
+.pcw.on .pcin{transform:rotateY(540deg)}
+.pcw:hover:not(.on) .pcin{transform:translateY(-4px) rotate(-1deg)}
+.pcw .pc{position:absolute;top:0;right:0;bottom:0;left:0;aspect-ratio:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pcw .pb{transform:rotateY(180deg);justify-content:flex-start;align-items:stretch;text-align:left;padding:9px 9px 8px;background:linear-gradient(180deg,#fffdf6,#f6f0dc);border:2px solid #c8102e}
+.pflip{font-size:11px;color:#8a8f94;margin-top:4px}
+.pbh{font:700 14px/1.1 "Playfair Display",serif;color:var(--red);border-bottom:1px dashed #d8d2c0;padding-bottom:5px;overflow-wrap:anywhere}
+.pbl{list-style:none;margin:4px 0 0;padding:0;font-size:12px;line-height:1.2;flex:1 1 auto;min-height:0;overflow:auto;color:var(--cink)}
+.pbl li{display:flex;justify-content:space-between;gap:4px;padding:3px 0;border-bottom:1px solid #ebe5d3}
+.pbl em{display:block;font-style:normal;color:var(--red);font-weight:600;font-size:11px}
+.pbl b{flex:none;color:#1d7a46}.pbl b.ov{color:var(--red)}
+.pbe{font-size:12px;color:#5b5f63;flex:1;margin:8px 0}
+.pbt{font-size:11px;color:#5b5f63;margin-top:4px}
+.pbe-btn{flex:none;min-height:32px;margin-top:5px;background:var(--cink);color:var(--card);font-size:13px;padding:0 10px;border-radius:9px}
+.hand .addc{aspect-ratio:5/7}
+
+/* opening scene */
+.intro{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,#13704a 0%,#062a1c 80%)}
+.intro[hidden]{display:none}
+.iwrap{position:relative;width:200px;height:250px;perspective:700px;margin-top:150px;transition:margin .7s ease}
+.intro.x-fan .iwrap,.intro.x-done .iwrap{margin-top:40px}
+.ic{position:absolute;left:24px;top:14px;width:152px;height:212px;border-radius:12px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:7px solid var(--card);box-shadow:0 6px 16px rgba(0,0,0,.35);transform-origin:50% 100%;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .65s cubic-bezier(.3,1.2,.5,1);z-index:1}
+.ic::after{content:"★";position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:40px;color:#ffe39a}
+.ibox{position:absolute;left:10px;bottom:0;width:180px;height:200px;z-index:2;transform:translateY(-60vh);opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .4s}
+.ifront{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,#d3183a,#8a0a1f);border:3px solid var(--brass);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 5px rgba(255,227,154,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b0;padding:10px}
+.ifront span{font-size:34px;line-height:1;color:var(--brass)}
+.ifront b{font:900 21px/1.05 "Playfair Display",serif;margin-top:8px}
+.ifront small{font-size:12px;letter-spacing:.04em;margin-top:8px;color:#ffd5dc}
+.iflap{position:absolute;left:0;right:0;top:-34px;height:36px;border-radius:14px 14px 3px 3px;background:linear-gradient(180deg,#e0284a,#b0112e);border:3px solid var(--brass);border-bottom:0;transform-origin:50% 100%;transition:transform .55s ease;z-index:3}
+.intro.x-in .ibox{transform:none;opacity:1}
+.intro.x-open .iflap{transform:rotateX(-165deg)}
+.intro.x-out .ic{--y:-150px}
+.intro.x-out .ic:nth-child(2){transition-delay:.08s}.intro.x-out .ic:nth-child(3){transition-delay:.16s}.intro.x-out .ic:nth-child(4){transition-delay:.24s}.intro.x-out .ic:nth-child(5){transition-delay:.32s}
+.intro.x-away .ibox{transform:translateY(70vh) rotate(8deg);opacity:0;transition-duration:.8s}
+.intro.x-away .ic{--y:-40px;transition-delay:0s}
+.intro.x-shuf .ic:nth-child(odd){animation:ish1 .32s ease-in-out 4 alternate}
+.intro.x-shuf .ic:nth-child(even){animation:ish2 .32s ease-in-out 4 alternate}
+@keyframes ish1{from{transform:translate(0,-40px)}to{transform:translate(-80px,-40px) rotate(-12deg)}}
+@keyframes ish2{from{transform:translate(0,-40px)}to{transform:translate(80px,-40px) rotate(12deg)}}
+.intro.x-fan .ic{--y:-60px;--r:calc((var(--i) - 2) * 9deg);--x:calc((var(--i) - 2) * 10px)}
+.iwel{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;max-width:460px;margin-top:6px}
+.intro.x-done .iwel{opacity:1;transform:none}
+.iwel h1{margin-top:4px}
+.iskip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:transparent;color:var(--soft);font-weight:500}
+.intro.x-done .iskip{display:none}
+
+/* shopping tiles, who's in, countdown, confetti */
+.tiles{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:10px}
+.wl.tiles li.tile{display:flex;gap:10px;align-items:flex-start;background:var(--card);color:var(--cink);border:0;border-radius:14px;padding:12px 12px 12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.tbody{flex:1}
+.ttop{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.ttop .brand{margin-left:0}
+.store{font-size:12px;font-weight:700;background:var(--cink);color:#fff;border-radius:999px;padding:1px 9px}
+.tname{display:block;font:700 17px/1.25 "Playfair Display",serif;color:var(--cink)}
+.wl.tiles .tile small{display:block;color:#5b5f63;font-size:14px}
+.wl.tiles .tile small.ovm{color:var(--red);font-weight:600}
+.tag{flex:none;position:relative;background:#1d7a46;color:#fff;font-weight:800;font-size:15px;border-radius:6px 10px 10px 6px;padding:5px 10px 5px 16px}
+.tag::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
+.tag.ov{background:var(--red)}
+.shop{display:inline-flex;align-items:center;min-height:42px;margin-top:9px;padding:0 16px;border-radius:10px;background:linear-gradient(180deg,var(--brass),var(--brass2));color:#2a1a00;font-weight:700;text-decoration:none}
+.finds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;font-size:13px;color:#5b5f63}
+.fbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 11px;border-radius:9px;border:1px solid #d8d2c0;background:#f2efe4;color:var(--cink);font-weight:600;text-decoration:none}
+.who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;max-width:520px}
+.info .who{justify-content:flex-start}
+.whoh{width:100%;font-size:13px;color:var(--soft);margin:0}
+.chip2{display:inline-flex;gap:5px;align-items:center;background:var(--card);color:var(--cink);border-radius:999px;padding:3px 11px 3px 8px;font-size:14px;font-weight:600}
+.chip2 i{font:700 13px/1 "Playfair Display",serif;font-style:normal}
+.chip2.red i{color:var(--red)}
+.cd{display:inline-block;margin-top:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;color:var(--ink)}
+.cd:empty{display:none}
+.done-badge{font-size:13px;font-weight:700;color:#1d7a46}
+.prog{font-size:14px;margin:10px 0 0;color:#5b5f63}
+.prog.ok{color:#1d7a46;font-weight:700}
+.confetti{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:35;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:.9}}
+/* table rules */
+.rules{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--card);color:var(--cink);border-color:var(--card)}
+.chips input{width:110px}
+.dealbox{border-top:1px solid var(--line)}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dealrow .gold{font-size:18px;padding:0 26px;min-height:54px}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+.warn{background:rgba(200,16,46,.25);border:1px solid rgba(255,120,130,.5);border-radius:12px;padding:10px 14px;margin-top:14px}
+.msgs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.msgs li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.mini{width:34px;height:46px;border-radius:6px;background:var(--card);color:var(--cink);display:grid;place-items:center;font:700 14px/1 "Playfair Display",serif;flex:none}
+.mini.red{color:var(--red)}
+.msgs .nm{flex:1 1 120px;font-weight:600}
+.tag{font-size:13px;color:var(--soft)}
+.tag.up{color:#ffd27a}
+.msgs .acts{display:flex;gap:8px;flex-wrap:wrap}
+/* editor + toast */
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.panel{background:#123f2c;border:1px solid var(--line);border-radius:20px 20px 0 0;width:min(560px,100%);padding:20px max(4vw,18px) 26px;max-height:92vh;overflow:auto}
+.panel textarea{min-height:150px}
+.prow{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.del{background:transparent;color:#ff9aa5;border:1px solid rgba(255,154,165,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);color:var(--cink);padding:6px 6px 6px 16px;border-radius:14px;display:none;align-items:center;gap:10px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:92vw}
+.toast.on{display:flex}
+.toast button{background:var(--cink);color:var(--card)}
+.copyfall{margin-top:8px}
+/* reveal */
+#reveal{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vw,60px) 18px 40px}
+body.rv #reveal{display:flex}body.rv #setup{display:none}
+.stage{position:relative;width:220px;height:308px;margin:28px auto 10px;perspective:1200px}
+.back,.flip{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:16px}
+.back{background:repeating-linear-gradient(45deg,#a50d26 0 8px,#8a0a1f 8px 16px);border:8px solid var(--card);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.back::after{content:"★";color:#ffe39a!important;position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:54px;color:rgba(255,253,246,.85)}
+.stage .back:nth-child(1){transform:translate(-6px,6px) rotate(-4deg)}
+.stage .back:nth-child(2){transform:translate(4px,3px) rotate(3deg)}
+.stage .back:nth-child(3){transform:translate(-2px,1px) rotate(-1deg)}
+.stage.shuf .back:nth-child(1){animation:sl .35s ease-in-out 4 alternate}
+.stage.shuf .back:nth-child(2){animation:sr .35s ease-in-out 4 alternate}
+@keyframes sl{to{transform:translate(-90px,0) rotate(-14deg)}}
+@keyframes sr{to{transform:translate(90px,0) rotate(14deg)}}
+.flip{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.flip>div{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px}
+.flip .face{transform:rotateY(180deg);background:var(--card);color:var(--cink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.flip .face.red{color:var(--red)}
+.flip .face .corner{font-size:24px}
+.flip .face .pip{font-size:58px}
+.flip .face small{color:#5b5f63;font-size:14px;margin-top:10px}
+.flip .face strong{font:900 clamp(28px,8vw,36px)/1.05 "Playfair Display",serif;color:var(--cink);overflow-wrap:anywhere}
+.stage.up .flip{transform:translateY(-14px) rotateY(180deg)}
+.tap{margin-top:14px;font-size:18px;min-height:54px;padding:0 28px}
+.info{max-width:460px;width:100%;margin-top:22px;text-align:left;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:none}
+.info.on{display:block;animation:fade .6s ease}
+.info ul{margin:6px 0 12px;padding-left:20px}
+.facts{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft)}
+.facts b{color:var(--ink)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}.hand{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.pname{font-size:16px}.pip{font-size:26px}}
+.stage.up .flip{-webkit-transform:translateY(-14px) rotateY(180deg)}
+.bwrap{position:relative;width:150px;height:200px;margin-top:110px!important;perspective:700px;margin:4px auto 6px}
+.bbox{position:absolute;left:0;bottom:0;width:150px;height:160px;z-index:2}
+.bbox .ifront b{font-size:18px}
+.bc{position:absolute;left:14px;bottom:8px;width:122px;height:148px;border-radius:10px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:6px solid var(--card);box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:1}
+.bc::after{content:"★";position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:32px;color:#ffe39a}
+.bseal{position:absolute;right:-18px;top:-22px;z-index:4;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 12px/1.15 Outfit,system-ui,sans-serif;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e0b04f 70%);border:3px dashed #a8781f;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(12deg)}
+#outv.bye .bc0{animation:bd0 .75s cubic-bezier(.5,0,.6,1) .25s both}
+#outv.bye .bc1{animation:bd1 .75s cubic-bezier(.5,0,.6,1) .45s both}
+#outv.bye .bc2{animation:bd2 .75s cubic-bezier(.5,0,.6,1) .65s both}
+@keyframes bd0{from{transform:translate(-46px,-160px) rotate(-16deg)}to{transform:none}}
+@keyframes bd1{from{transform:translate(0,-180px)}to{transform:none}}
+@keyframes bd2{from{transform:translate(46px,-160px) rotate(16deg)}to{transform:none}}
+#outv.bye .blid{animation:blc .5s ease-in 1.45s both}
+@keyframes blc{from{transform:rotateX(-165deg)}to{transform:none}}
+#outv.bye .bbox{animation:bwig .5s ease 1.95s both}
+@keyframes bwig{0%,100%{transform:none}30%{transform:rotate(-4deg) scale(1.03)}65%{transform:rotate(3deg)}}
+#outv.bye .bseal{animation:bpop .45s cubic-bezier(.3,1.6,.5,1) 2.3s both}
+@keyframes bpop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:rotate(12deg);opacity:1}}
+#outv.bye .bcopy{animation:bfade .6s ease 2.5s both}
+@keyframes bfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+main,#reveal,#join,#accept,#locked{position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,max-content));gap:10px;margin-top:16px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.stat.sm b{font-size:20px}
+.stat b{font:900 30px/1 "Playfair Display",serif;color:var(--ink)}
+.stat span{color:var(--soft);font-size:14px}
+.stat.ok b{color:#9fe3b5}
+.pin{position:absolute;top:6px;right:8px;font-size:12px;font-weight:700;color:#1d7a46}
+.pmeta.joined{color:#1d7a46;font-weight:600}
+.invite{border-top:1px solid var(--line)}
+/* wish card editor */
+.wcard{position:relative;background:var(--card);color:var(--cink);border-radius:18px;padding:64px 18px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45);width:100%;max-width:520px;text-align:left;margin:22px auto 0}
+.wcard .corner{color:var(--red);font-size:22px}
+.wcard label{color:var(--cink);margin-top:0}
+.wcard input{background:#f2efe4;border-color:#e4dfcf}
+.wcard h3{font:700 20px/1.2 "Playfair Display",serif;margin:18px 0 4px}
+.wcard .hint{font-size:13px;color:#5b5f63;margin:0 0 10px}
+.wrow{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center;padding:8px 0;border-top:1px dashed #d8d2c0}
+.wrow .wn{font:700 18px/1 "Playfair Display",serif;color:var(--red);text-align:center}
+.wrow .wt{grid-column:2/4}
+.wrow .wb{grid-column:2/3}.wrow .wp{grid-column:3/4}.wrow .wx{grid-column:2/4}.wrow .wu{grid-column:2/4;font-size:16px}
+.wrow .wp.over{border-color:var(--red);background:#fde8eb}
+.wover{grid-column:2/4;color:var(--red);font-size:13px;font-weight:600}
+.wover:empty{display:none}
+.price{display:inline-block;color:#1d7a46;font-weight:700;margin-left:6px;font-size:14px}
+.info .price,.done .price{color:#9fe3b5}
+.wrow .wdel{grid-column:4;grid-row:1/5;background:transparent;color:#8a8f94;font-size:22px;padding:0}
+.wadd{margin-top:8px;background:transparent;color:var(--red);border:2px dashed #e3b4bc;width:100%}
+.solo{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vw,60px) 16px 40px}
+body.jn #join,body.ac #accept,body.lk #locked{display:flex}
+body.jn #setup,body.ac #setup,body.lk #setup{display:none}
+.big{font-size:18px;min-height:54px;padding:0 28px;margin-top:22px}
+.done{max-width:520px;width:100%;margin-top:22px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:18px}
+.wl{list-style:none;padding:0;margin:6px 0 12px}
+.wl li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.wl li small{display:block;color:var(--soft);font-size:14px}
+.wcard .wl li{border-color:#e4dfcf}.wcard .wl li small{color:#5b5f63}
+.brand{display:inline-block;background:#c8102e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.deck{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:6px 0 4px}
+.dk{aspect-ratio:5/7;min-height:0;padding:0;border-radius:5px;background:#fff;border:1px solid #d8d2c0;color:var(--cink);font:700 12px/1 "Playfair Display",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.dk.red{color:var(--red)}
+.dk[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-3px);box-shadow:0 4px 10px rgba(200,16,46,.4)}
+.dk.red[aria-pressed=true]{background:var(--cink)}
+.dk:disabled{opacity:.22;cursor:not-allowed}
+.pickrow{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:#5b5f63}
+.pickrow b{font:700 18px/1 "Playfair Display",serif;color:var(--cink)}
+@media(max-width:560px){.deck{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dk{font-size:13px}}
+@media(max-width:480px){.wrow{grid-template-columns:24px minmax(0,1fr) 40px}.wrow .wt,.wrow .wx,.wrow .wu,.wover{grid-column:2/3}.wrow .wb{grid-column:2/3}.wrow .wp{grid-column:2/3}.wrow .wdel{grid-column:3;grid-row:1/6}}
+
+body.wait #wait,body.outv #outv,body.locked #locked{display:flex}
+body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #setup{display:none}
+#wait,#outv,#locked{position:relative;z-index:1}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin-top:14px;color:var(--soft)}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--brass)}
+.wcard label[for=jnEmail]{margin-top:12px}
+
+.pcw .pf{gap:2px;justify-content:center}
+.pcw .pf .done-badge,.pcw .pf .pmeta+.pmeta{font-size:11px;line-height:1.2}
+@media(max-width:700px){.pcw .pf .pip{display:none}.pcw .pf .pflip{display:none}.pcw .pf .pname{margin-top:0}}
+.nodraw{font-size:11px;font-weight:600;color:#8a8f94}
+
+.netbar{pointer-events:none;position:fixed;top:0;left:0;right:0;z-index:50;background:#e0b04f;color:#2a1a00;text-align:center;font-weight:700;font-size:14px;padding:8px 12px calc(8px + env(safe-area-inset-top))}
+@supports not (aspect-ratio:1){.pcw,.hand .addc{height:190px}.dk{min-height:40px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="locked">
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main id="setup">
+  <section class="band">
+    <p class="holly"><span>❦</span> Organizer table</p>
+    <h1>Family Secret Santa</h1>
+    <p class="sub">Everyone's wish cards come in here as they join.</p>
+    <div class="stats" id="stats"></div>
+    <span class="cd" id="tblCd"></span>
+    <div class="hand" id="hand"></div>
+    <p class="note" id="outNote" hidden></p>
+    <p class="note" id="emptyNote" hidden>No one's at the table yet. Send the invite below.</p>
+    <p class="note">Tap a card to flip it and see their wish list. After the deal, a green ✓ Drew means they opened their card. <button class="btn" id="refresh" style="min-height:36px;margin-left:6px">Refresh</button></p>
+  </section>
+
+  <section class="band rules">
+    <div><h2>Max per gift</h2><div class="chips" id="budget"></div></div>
+    <div><h2>Exchange day</h2><input id="date" type="text" placeholder="e.g. Christmas Eve, Dec 24" maxlength="40" aria-label="Exchange day">
+      <label for="host">Organized by</label><input id="host" maxlength="30" placeholder="Your name (optional)">
+      <label class="chk"><input type="checkbox" id="notifyJoin"> Email me when someone joins</label></div>
+  </section>
+
+  <section class="band invite">
+    <h2>Invite the family</h2>
+    <div class="dealrow"><button class="gold" id="inv">Copy invite text</button></div>
+    <p class="note">Post it in the family group chat. That one link is all anyone needs: they join with it now, and draw their person with the same link after you deal.</p>
+  </section>
+
+  <section class="band dealbox">
+    <h2>Deal the cards</h2>
+    <div class="dealrow"><button class="gold" id="deal">Shuffle &amp; deal</button><span class="tag" id="dealt"></span></div>
+    <label class="chk"><input type="checkbox" id="dealMail" checked> Email everyone their draw link when I deal</label>
+    <div class="dealrow" id="remindRow" hidden style="margin-top:12px"><button class="btn" id="remind">Remind people who haven't drawn</button></div>
+    <p class="note">Everyone gives one gift and gets one — never themselves, and no two people just swap. The pairs are kept hidden, even from you and the spreadsheet.</p>
+    <div id="dealwarn"></div>
+    <p class="note">People without an email on their card won't get the email, so also post "Cards are dealt! Open the link to draw" in the group chat.</p>
+  </section>
+
+  <section class="band dealbox">
+    <h2>Behind the scenes</h2>
+    <p class="note">Everything is saved in a Google Sheet in your Drive: <a id="sheetLink" href="#" target="_blank" rel="noopener" style="color:var(--brass)">open the sheet</a>.</p>
+    <div class="dealrow" style="margin-top:14px"><button class="del" id="reset">Reset the whole game</button></div>
+    <p class="note">Removes every player and the deal. Budget and date stay.</p>
+  </section>
+</main>
+
+<section id="join" class="solo">
+  <p class="holly"><span>❦</span> You're invited</p>
+  <h1>Join Family Secret Santa</h1>
+  <p class="sub" id="jnSub"></p>
+  <span class="cd" id="jnCd"></span>
+  <div class="who" id="jnWho"></div>
+  <div class="wcard">
+    <span class="corner tl" id="jnCorner">★<span>W</span></span>
+    <label for="jnName">Your name</label>
+    <input id="jnName" maxlength="30" placeholder="First name" autocomplete="given-name">
+    <label for="jnEmail">Email (optional)</label>
+    <input id="jnEmail" type="email" inputmode="email" maxlength="80" placeholder="you@email.com — for the deal alert" autocomplete="email">
+    <h3>Pick your playing card</h3>
+    <p class="hint">Any card in the deck. Faded ones are taken.</p>
+    <div class="deck" id="jnDeck" role="group" aria-label="Pick your card"></div>
+    <div class="pickrow">Your card: <b id="jnPicked">none yet</b></div>
+    <h3>My wish list</h3>
+    <p class="hint" id="jnHint">Be specific: brand, size, color or store all help.</p>
+    <div id="jnRows"></div>
+    <button type="button" class="wadd" data-add="jnRows">+ Add another wish</button>
+    <p class="prog" id="jnProg"></p>
+  </div>
+  <button class="gold big" id="jnSend">Deal me in</button>
+  <button class="btn" id="jnNo" style="margin-top:14px">Can't play this year</button>
+</section>
+
+<section id="wait" class="solo">
+  <p class="holly"><span>❦</span> Family Secret Santa</p>
+  <h1 id="wtTitle">You're in!</h1>
+  <p class="sub" id="wtSub"></p>
+  <span class="cd" id="wtCd"></span>
+  <div class="who" id="wtWho"></div>
+  <div class="wcard" id="wtCard"></div>
+  <div class="dealrow" style="justify-content:center;margin-top:22px"><button class="btn" id="wtEdit">Edit my card</button><button class="btn" id="wtCheck">Check for the deal</button></div>
+  <p class="note" style="max-width:440px">Keep this link. When the cards are dealt, open it again to draw your person.</p>
+</section>
+
+<section id="outv" class="solo">
+  <div class="bwrap" aria-hidden="true">
+    <div class="bc bc0"></div><div class="bc bc1"></div><div class="bc bc2"></div>
+    <div class="bbox"><div class="iflap blid"></div><div class="ifront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div><div class="bseal">See you<br>next year!</div></div>
+  </div>
+  <div class="bcopy">
+    <p class="holly"><span>❦</span> Family Secret Santa</p>
+    <h1 id="outH">We'll miss you this year!</h1>
+    <p class="sub">The deck's all packed up. Thanks for letting us know — have a Merry Christmas, and we'll deal you in next year! 🎄</p>
+    <button class="gold big" id="outBack">Changed my mind, deal me in</button>
+  </div>
+</section>
+
+<section id="locked" class="solo">
+  <p class="holly"><span>❦</span> Family Secret Santa</p>
+  <h1 id="lkTitle">One moment…</h1>
+  <p class="sub" id="lkSub" style="max-width:440px">Shuffling the deck.</p>
+  <button class="gold big" id="lkRetry" hidden>Try again</button>
+</section>
+
+<section id="reveal">
+  <p class="holly"><span>❦</span> Family Secret Santa</p>
+  <h1 id="rvHi">Your card is ready</h1>
+  <p class="sub" id="rvSub">Tap the deck to draw your person. Keep it a secret.</p>
+  <div class="stage" id="stage">
+    <div class="back"></div><div class="back"></div><div class="back"></div>
+    <div class="flip" id="flip"><div class="back"></div><div class="face" id="face"></div></div>
+  </div>
+  <button class="gold tap" id="draw">Draw my card</button>
+  <div class="info" id="info"></div>
+  <button class="btn" id="rvMine" style="margin-top:18px;display:none">See my own wish card</button>
+</section>
+
+<div class="intro" id="intro" hidden>
+  <button class="iskip" id="iskip">Skip</button>
+  <div class="iwrap" aria-hidden="true">
+    <div class="ic" style="--i:0"></div><div class="ic" style="--i:1"></div><div class="ic" style="--i:2"></div><div class="ic" style="--i:3"></div><div class="ic" style="--i:4"></div>
+    <div class="ibox"><div class="iflap"></div><div class="ifront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div></div>
+  </div>
+  <div class="iwel">
+    <p class="holly"><span>❦</span> Feliz Navidad · Merry Christmas</p>
+    <h1 id="iwh">Welcome!</h1>
+    <p class="sub" id="iws"></p>
+    <button class="gold big" id="igo">Let's play</button>
+  </div>
+</div>
+<div class="netbar" id="net" hidden>Connection hiccup — retrying…</div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" style="display:none">Undo</button></div>
+
+<script>
+{
+const P=(function(){var q={};try{location.search.replace(/^\?/,'').split('&').forEach(function(kv){if(!kv)return;var i=kv.indexOf('=');var k=decodeURIComponent(i<0?kv:kv.slice(0,i));var v=i<0?'':decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '));q[k]=v})}catch(e){}return{host:String(q.host||'').slice(0,40),me:String(q.me||'').slice(0,40)}})();
+const SUITS=['♥','♠','♦','♣'],RANKS=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],MAXW=6,$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=i=>({r:RANKS[Math.floor(i/4)%13],s:SUITS[i%4]});
+const isRed=s=>s==='♥'||s==='♦';
+const cardName=i=>{const c=card(i);return c.r+c.s};
+const money=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?Math.round(n*100)/100:null};
+const over=(it,cap)=>{const c=money(cap),pr=money(it.p);return c!=null&&pr!=null&&pr>c};
+const budgetText=b=>b?('up to $'+b):'not set yet';
+const corner=(c,cls)=>("<span class=\"corner "+(cls)+"\">"+(c.r)+"<span>"+(c.s)+"</span></span>");
+const RETRYABLE=/NetworkError|HTTP 0|Failed to fetch|timed? ?out|server error|try again|too many times|temporarily|unavailable|Load failed/i;
+const API="https://script.google.com/macros/s/AKfycbw4Yqi7AWd0CEqTzbG--nNFUZ3CwfEVCVHSK0Ti7nPgcG7ABsqcD0TcXBcRXLWLk0vt/exec";
+const run1=(fn,a)=>new Promise((res,rej)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;rej(new Error('NetworkError: timed out'))}},25000);
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),credentials:'omit',redirect:'follow'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(done)return;done=true;clearTimeout(t);if(j&&j.ok)res(j.r);else rej(new Error((j&&j.e)||'Something went wrong'))}).catch(e=>{if(done)return;done=true;clearTimeout(t);rej(new Error('NetworkError: '+((e&&e.message)||e)))})});
+const run=async(fn,...a)=>{let last;for(let k=0;k<3;k++){try{return await run1(fn,a)}catch(e){last=e;if(!RETRYABLE.test(String(e&&e.message||e)))throw e;if(k<2){netNote(true);await new Promise(r=>setTimeout(r,900*(k+1)))}}}netNote(false);throw new Error('Connection hiccup — check your signal and try again.')};
+let netT=null;function netNote(on){const el=$('net');if(!el)return;clearTimeout(netT);if(on){el.hidden=false;netT=setTimeout(()=>{el.hidden=true},6000)}else el.hidden=true}
+const errMsg=e=>String((e&&e.message)||e||'Something went wrong').replace(/^Error:\s*/,'').replace(/^Exception:\s*/,'');
+let tt=null;
+function toast(msg){$('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)}
+function view(name){document.body.className=name;window.scrollTo(0,0)}
+async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast('Copied — paste it in the group chat')}catch(e){const box=btn.parentElement;let ta=box.querySelector('.copyfall');if(!ta){ta=document.createElement('textarea');ta.className='copyfall';ta.readOnly=true;box.appendChild(ta)}ta.value=text;ta.focus();ta.select();toast('Press and hold the text below, then Copy')}}
+const cleanUrl=u=>{u=String(u||'').trim();if(!/^https:\/\//i.test(u))return '';try{const x=new URL(u);if(/(^|\.)(amazon|target|walmart|bestbuy|etsy)\./i.test(x.hostname))x.search='';x.hash='';return x.href.slice(0,220)}catch(e){return ''}};
+const STORES={amazon:'Amazon',amzn:'Amazon',target:'Target',walmart:'Walmart',etsy:'Etsy',bestbuy:'Best Buy',nike:'Nike',sephora:'Sephora',ulta:'Ulta',shein:'SHEIN',temu:'Temu',macys:"Macy's",kohls:"Kohl's",lululemon:'lululemon',apple:'Apple',adidas:'adidas',gamestop:'GameStop',costco:'Costco',homedepot:'Home Depot',lowes:"Lowe's"};
+const storeOf=u=>{try{const parts=new URL(u).hostname.replace(/^www\./,'').split('.');for(const k of parts)if(STORES[k])return STORES[k];return parts.length>1?parts[parts.length-2]:parts[0]}catch(e){return 'Store'}};
+const complete=items=>items.length>=3&&items.every(i=>money(i.p)!=null);
+function exDate(t){t=String(t||'').toLowerCase();if(!t)return null;const now=new Date(),y=now.getFullYear(),M=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const mi=M.findIndex(x=>t.includes(x)),dm=t.match(/(^|[^0-9])([0-9]{1,2})(st|nd|rd|th)?([^0-9]|$)/);let m=null,d=null;
+  if(t.includes('christmas eve')){m=11;d=24}else if(t.includes('christmas')&&!dm){m=11;d=25}else if(t.includes('new year')&&!dm){m=0;d=1}
+  if(d==null&&dm){d=+dm[2];m=mi>=0?mi:11}
+  if(d==null||d<1||d>31)return null;let dt=new Date(y,m,d);if(dt<new Date(y,now.getMonth(),now.getDate()))dt=new Date(y+1,m,d);return dt}
+function countdown(t){const dt=exDate(t);if(!dt)return '';const n=new Date(),days=Math.round((dt-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  return days===0?'🎁 Exchange day is today!':days===1?'🎄 1 day until the exchange':("🎄 "+(days)+" days until the exchange")}
+const whoHTML=(list,label)=>Array.isArray(list)&&list.length?("<p class=\"whoh\">"+(esc(label))+" ("+(list.length)+")</p>")+list.map(r=>{const c=card(+r[1]||0);return ("<span class=\"chip2 "+(isRed(c.s)?'red':'')+"\"><i>"+(c.r)+(c.s)+"</i>"+(esc(String(r[0]||'').slice(0,20)))+"</span>")}).join(''):'';
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='confetti';const cols=['#c8102e','#e0b04f','#fffdf6','#1d7a46','#ffe39a'];
+  box.innerHTML=Array.from({length:70},()=>("<i style=\"left:"+(Math.random()*100)+"%;background:"+(cols[Math.floor(Math.random()*cols.length)])+";--dx:"+(Math.round(Math.random()*160-80))+"px;--rot:"+(Math.round(Math.random()*720))+"deg;animation-duration:"+(1.6+Math.random()*1.6)+"s;animation-delay:"+(Math.random()*.35)+"s\"></i>")).join('');
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3800)}
+
+const qy=i=>encodeURIComponent([i.b,i.t,i.n].filter(Boolean).join(' '));
+const finds=i=>("<span class=\"finds\">Find it: <a class=\"fbtn\" href=\"https://www.amazon.com/s?k="+(qy(i))+"\" target=\"_blank\" rel=\"noopener\">Amazon</a><a class=\"fbtn\" href=\"https://www.target.com/s?searchTerm="+(qy(i))+"\" target=\"_blank\" rel=\"noopener\">Target</a><a class=\"fbtn\" href=\"https://www.walmart.com/search?q="+(qy(i))+"\" target=\"_blank\" rel=\"noopener\">Walmart</a></span>");
+const tileHTML=(i,cap,shop)=>{const pr=money(i.p),u=cleanUrl(i.u),ov=over(i,cap);
+  const top=(u?'<span class="store">'+esc(storeOf(u))+'</span>':'')+(i.b?'<span class="brand">'+esc(i.b)+'</span>':'');
+  const act=shop?(u?'<a class="shop" href="'+esc(u)+'" target="_blank" rel="noopener">Shop this on '+esc(storeOf(u))+' →</a>':finds(i)):(u?'<small>🔗 Has a product link</small>':'');
+  return '<li class="tile"><div class="tbody"><div class="ttop">'+top+'</div><b class="tname">'+esc(i.t||i.b)+'</b>'+(i.n?'<small>'+esc(i.n)+'</small>':'')+(ov?'<small class="ovm">Over the limit — find something similar for less</small>':'')+act+'</div>'+(pr!=null?'<span class="tag '+(ov?'ov':'')+'">$'+esc(pr)+'</span>':'')+'</li>'};
+const listHTML=(items,cap,shop)=>items.length?'<ul class="wl tiles">'+items.map(i=>tileHTML(i,cap,shop)).join('')+'</ul>':'<p>No wishes listed yet — ask around (quietly).</p>';
+
+/* this phone's player id */
+let token='';
+try{token=localStorage.getItem('fss-token')||''}catch(e){}
+if(P.me){token=P.me}
+if(!token){token=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24)}
+try{localStorage.setItem('fss-token',token)}catch(e){}
+
+/* opening scene */
+let introT=[];
+function playIntro(title,sub){const el=$('intro');$('iwh').textContent=title;$('iws').textContent=sub;el.hidden=false;el.className='intro';introT.forEach(clearTimeout);introT=[];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.className='intro x-in x-fan x-done';return}
+  const steps=[['x-in',80],['x-open',900],['x-out',1500],['x-away',2300],['x-shuf',2900],['x-fan',4250],['x-done',4900]];let cls='intro';
+  steps.forEach(([c,t])=>introT.push(setTimeout(()=>{if(c==='x-fan')cls=cls.replace(' x-shuf','');cls+=' '+c;el.className=cls},t)))}
+function endIntro(){introT.forEach(clearTimeout);$('intro').hidden=true;window.scrollTo(0,0)}
+$('igo').onclick=endIntro;$('iskip').onclick=endIntro;
+
+/* wish rows */
+let capNow='';
+function rowsHTML(items){return items.map((it,i)=>("<div class=\"wrow\"><span class=\"wn\">"+(i+1)+"</span><input class=\"wt\" placeholder=\"What do you want?\" maxlength=\"50\" value=\""+(esc(it.t))+"\" aria-label=\"Wish "+(i+1)+"\"><input class=\"wb\" placeholder=\"Brand\" maxlength=\"30\" value=\""+(esc(it.b))+"\" aria-label=\"Brand for wish "+(i+1)+"\"><input class=\"wp "+(over(it,capNow)?'over':'')+"\" placeholder=\"Price $\" inputmode=\"decimal\" maxlength=\"8\" value=\""+(esc(it.p||''))+"\" aria-label=\"Price for wish "+(i+1)+"\"><input class=\"wx\" placeholder=\"Size, color, store\" maxlength=\"40\" value=\""+(esc(it.n))+"\" aria-label=\"Details for wish "+(i+1)+"\"><input class=\"wu\" type=\"url\" inputmode=\"url\" placeholder=\"Product link (optional)\" maxlength=\"600\" value=\""+(esc(it.u||''))+"\" aria-label=\"Product link for wish "+(i+1)+"\"><span class=\"wover\">"+(over(it,capNow)?'Over the $'+esc(capNow)+' limit':'')+"</span><button type=\"button\" class=\"wdel\" aria-label=\"Remove wish "+(i+1)+"\">×</button></div>")).join('')}
+function readRows(id){return [...$(id).querySelectorAll('.wrow')].map(r=>({t:r.querySelector('.wt').value.trim(),b:r.querySelector('.wb').value.trim(),n:r.querySelector('.wx').value.trim(),p:r.querySelector('.wp').value.trim(),u:r.querySelector('.wu').value.trim()}))}
+function setRows(id,items){const list=items.length?items:[{t:'',b:'',n:'',p:''}];$(id).innerHTML=rowsHTML(list);const add=document.querySelector(("[data-add=\""+(id)+"\"]"));if(add)add.style.display=list.length>=MAXW?'none':''}
+const clean=items=>items.filter(x=>x.t||x.b);
+function updProg(){const el=$('jnProg');if(!el)return;const it=clean(readRows('jnRows')),ok=complete(it),need=Math.max(0,3-it.length);el.className='prog'+(ok?' ok':'');
+  el.textContent=ok?'Wish list complete ✓':("Add "+(need?need+' more wish'+(need>1?'es':'')+' and ':'')+"a price on each to complete your list")}
+function saveDraft(){try{localStorage.setItem('fss-draft',JSON.stringify({nm:$('jnName').value,em:$('jnEmail').value,items:readRows('jnRows'),c:jnPick}))}catch(e){}}
+
+/* card picker */
+let jnPick=null,taken=new Set();
+function deckHTML(sel){let h='';for(let su=0;su<4;su++)for(let r=0;r<13;r++){const i=r*4+su,c=card(i),t=taken.has(i)&&i!==sel;h+=("<button type=\"button\" class=\"dk "+(isRed(c.s)?'red':'')+"\" data-pick=\""+(i)+"\" aria-pressed=\""+(i===sel)+"\" "+(t?'disabled':'')+" aria-label=\""+(c.r)+" of "+(({'♥':'hearts','♠':'spades','♦':'diamonds','♣':'clubs'})[c.s])+(t?', taken':'')+"\">"+(c.r)+"<span>"+(c.s)+"</span></button>")}return h}
+function drawDeck(){$('jnDeck').innerHTML=deckHTML(jnPick);$('jnPicked').textContent=jnPick==null?'none yet':cardName(jnPick);const c=jnPick==null?null:card(jnPick);$('jnCorner').innerHTML=c?(""+(c.r)+"<span>"+(c.s)+"</span>"):'★<span>W</span>';$('jnCorner').style.color=c&&!isRed(c.s)?'var(--cink)':''}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');
+  if(!t){const w=e.target.closest('[data-flip]');if(w)w.classList.toggle('on');return}
+  if(t.dataset.pick!==undefined){jnPick=+t.dataset.pick;drawDeck();saveDraft();return}
+  if(t.dataset.add){const id=t.dataset.add,cur=readRows(id);if(cur.length<MAXW){cur.push({t:'',b:'',n:'',p:''});setRows(id,cur);$(id).querySelector('.wrow:last-child .wt').focus()}return}
+  if(t.classList.contains('wdel')){const box=t.closest('[id]');t.closest('.wrow').remove();setRows(box.id,readRows(box.id));saveDraft();return}
+  if(t.dataset.b!==undefined){setSetting({budget:t.dataset.b});return}
+  if(t.dataset.rm){removePlayer(t.dataset.rm,t.dataset.nm);return}
+  if(t.dataset.me){copy((""+(t.dataset.nm)+"'s personal Secret Santa link (use this on a new phone): "+(A.url)+"?me="+(t.dataset.me)),t);return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.classList.contains('wp')){const r=e.target.closest('.wrow'),o=over({p:e.target.value},capNow);e.target.classList.toggle('over',o);r.querySelector('.wover').textContent=o?'Over the $'+capNow+' limit':''}
+  if(e.target.closest('#jnRows')||e.target.id==='jnName'||e.target.id==='jnEmail'){saveDraft();updProg()}
+  if(e.target.id==='date'||e.target.id==='host'){clearTimeout(setT);const k=e.target.id,v=e.target.value;setT=setTimeout(()=>setSetting({[k]:v},true),700)}
+  if(e.target.id==='bcustom'){clearTimeout(setT);const v=e.target.value;setT=setTimeout(()=>setSetting({budget:v}),900)}
+});
+
+/* ===== family side ===== */
+let G=null;
+async function loadGuest(first){
+  const slow=setTimeout(()=>{if(document.body.className==='locked')$('lkSub').textContent='Still shuffling… slow connection, hang tight.'},6000);
+  try{G=await run('api_state',token)}catch(e){clearTimeout(slow);showOops('Couldn\'t reach the deck','Check your signal, then tap Try again.');return}
+  clearTimeout(slow);
+  capNow=G.budget;taken=new Set(G.taken);
+  const name=G.me&&G.me.name?G.me.name:'';
+  if(G.me&&G.me.status==='in'&&G.dealt){showRevealReady(name);if(first)playIntro(("Welcome back, "+(name)+"!"),'The cards are dealt. Your Secret Santa card is waiting in the deck.');return}
+  if(G.me&&G.me.status==='in'){showWait();if(first)playIntro(("Welcome back, "+(name)+"!"),'You\'re in the deck. The cards haven\'t been dealt yet.');return}
+  if(G.me&&G.me.status==='out'){bye(G.me.name);return}
+  showJoin();if(first)playIntro('Welcome to Family Secret Santa!',("Pick your playing card, write your wish list, and get dealt in."+(G.budget?' Gifts are up to $'+G.budget+'.':'')));
+}
+function showJoin(){view('jn');
+  $('jnSub').textContent=(""+(G.count)+" in so far · Gifts "+(budgetText(G.budget))+(G.date?' · '+G.date:''));
+  $('jnCd').textContent=countdown(G.date);$('jnWho').innerHTML=whoHTML(G.roster,"Who's in");
+  $('jnHint').textContent=("Be specific: brand, size, color or store all help."+(G.budget?' Every gift has to be $'+G.budget+' or less, so add a price.':''));
+  let d=null;try{d=JSON.parse(localStorage.getItem('fss-draft'))}catch(e){}
+  const me=G.me&&G.me.status==='in'?G.me:null;
+  $('jnName').value=me?me.name:(d&&d.nm||'');$('jnEmail').value=me?(me.email||''):(d&&d.em||'');
+  jnPick=me?me.card:(d&&Number.isInteger(d.c)?d.c:null);if(jnPick!=null&&taken.has(jnPick))jnPick=null;drawDeck();
+  setRows('jnRows',me&&me.wishes.length?me.wishes:(d&&Array.isArray(d.items)&&d.items.length?d.items:[{t:'',b:'',n:'',p:''},{t:'',b:'',n:'',p:''},{t:'',b:'',n:'',p:''}]));
+  $('jnSend').textContent=me?'Save my card':'Deal me in';updProg()}
+function showWait(){view('wait');const m=G.me,c=card((m.card==null?0:m.card));
+  $('wtTitle').textContent=("You're in, "+(m.name)+"!");
+  $('wtSub').textContent=(""+(G.count)+" in the deck so far · Gifts "+(budgetText(G.budget))+(G.date?' · '+G.date:''));
+  $('wtCard').innerHTML=("<span class=\"corner tl\" style=\""+(isRed(c.s)?'':'color:var(--cink)')+"\">"+(c.r)+"<span>"+(c.s)+"</span></span><h3>My wish list</h3>"+(listHTML(m.wishes,G.budget))+(m.email?'':'<p class="hint">Tip: add your email (Edit my card) and you\'ll get an email when the cards are dealt.</p>'));
+  $('wtCd').textContent=countdown(G.date);$('wtWho').innerHTML=whoHTML(G.roster,"Who's in")}
+$('jnSend').onclick=async()=>{const nm=$('jnName').value.trim(),items=clean(readRows('jnRows'));
+  if(!nm){toast('Add your name first');$('jnName').focus();return}
+  if(!items.length){toast('Add at least one wish');return}
+  const bad=items.findIndex(i=>over(i,capNow));if(bad>=0){toast(("Wish "+(bad+1)+" is over the $"+(capNow)+" limit"));return}
+  const b=$('jnSend');b.disabled=true;b.textContent='Saving…';
+  try{const em=$('jnEmail').value.trim();let r=await run('api_join',token,nm,jnPick,items,em);
+    if(r&&r.reclaim){token=r.reclaim;try{localStorage.setItem('fss-token',token)}catch(e){}r=await run('api_join',token,nm,jnPick,items,em);toast('Welcome back! Your card is saved.')}else toast('You\'re in the deck!');
+    try{localStorage.removeItem('fss-draft')}catch(e){}await loadGuest(false)}
+  catch(e){toast(errMsg(e));b.disabled=false;b.textContent=G&&G.me&&G.me.status==='in'?'Save my card':'Deal me in';try{G=await run('api_state',token);taken=new Set(G.taken);if(jnPick!=null&&taken.has(jnPick)&&!(G.me&&G.me.card===jnPick))jnPick=null;drawDeck()}catch(x){}}};
+$('jnNo').onclick=async()=>{const nm=$('jnName').value.trim();if(!nm){toast('Add your name at the top first');$('jnName').focus();return}
+  try{await run('api_out',token,nm);bye(nm)}catch(e){toast(errMsg(e))}};
+function bye(nm){view('outv');$('outH').textContent=nm?'We\'ll miss you, '+nm+'!':'We\'ll miss you this year!';const o=$('outv');o.classList.remove('bye');void o.offsetWidth;o.classList.add('bye')}
+$('outBack').onclick=()=>{G.me=null;showJoin()};
+$('wtEdit').onclick=()=>showJoin();
+$('wtCheck').onclick=async()=>{await loadGuest(false);if(document.body.className==='wait')toast('Not dealt yet — check back soon')};
+
+/* reveal */
+let drawData=null;
+function showRevealReady(name){view('rv');$('rvHi').textContent=("Hi "+(name)+", you're a Secret Santa!");$('rvSub').textContent='Tap the deck to draw your person. Keep it a secret!';$('stage').className='stage';$('info').className='info';$('draw').style.display='';$('rvMine').style.display='none'}
+async function draw(){$('draw').style.display='none';const st=$('stage'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;st.classList.add('shuf');
+  const t0=Date.now();try{drawData=await run('api_draw',token)}catch(e){st.classList.remove('shuf');$('draw').style.display='';toast(errMsg(e));return}
+  const p=drawData,c=card((p.c==null?0:p.c));
+  $('face').className='face '+(isRed(c.s)?'red':'');
+  $('face').innerHTML=(""+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><small>You're Secret Santa for</small><strong>"+(esc(p.r))+"</strong>"+(corner(c,'br')));
+  const cdT=countdown(p.d);
+  $('info').innerHTML='<h2>'+esc(p.r)+"'s wish list</h2>"+listHTML(p.w,p.b,true)+'<div class="facts"><span>Spend <b>'+esc(budgetText(p.b))+'</b>'+(p.b?' — not a penny more':'')+'</span>'+(p.d?'<span>Exchange <b>'+esc(p.d)+'</b></span>':'')+'</div><p class="note">Their list updates if they change it, so open this link again before you shop. Shh, and Merry Christmas!</p>'+(cdT?'<p><span class="cd">'+esc(cdT)+'</span></p>':'')+'<div class="who">'+whoHTML(p.roster,"Who's playing")+'</div>';
+  setTimeout(()=>{st.classList.remove('shuf');st.classList.add('up');setTimeout(confetti,reduce?0:450);$('rvSub').textContent='Your person is…';setTimeout(()=>{$('info').classList.add('on');$('rvMine').style.display=''},reduce?0:700)},reduce?0:Math.max(0,1450-(Date.now()-t0)))}
+$('draw').onclick=draw;$('stage').onclick=()=>{if($('draw').style.display!=='none')draw()};
+$('rvMine').onclick=()=>showJoin();
+
+/* ===== organizer side ===== */
+let A=null,setT=null;
+async function loadAdmin(){try{A=await run('admin_state',P.host)}catch(e){if(/organizer/i.test(String(e&&e.message))){view('locked');$('lkTitle').textContent='Ho, ho, hold on!';$('lkSub').textContent='This table is just for the organizer. Use the invite link from the family group chat to join.'}else showOops('Couldn\'t reach the table','Check your signal, then tap Try again.');return}
+  view('');renderAdmin()}
+function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==='in'),outs=A.players.filter(p=>p.status==='out'),wl=ins.filter(p=>p.wishes.length).length;
+  capNow=S.budget||'';$('tblCd').textContent=countdown(S.date);if(document.activeElement!==$('notifyJoin'))$('notifyJoin').checked=S.notifyJoin!==false;
+  const drewN=ins.filter(p=>p.drew).length;
+  $('stats').innerHTML='<div class="stat"><b>'+ins.length+'</b><span>playing</span></div>'+(outs.length?'<div class="stat"><b>'+outs.length+'</b><span>sitting out</span></div>':'')+'<div class="stat"><b>'+wl+'</b><span>wish lists in</span></div>'+(A.dealtAt&&!A.stale?'<div class="stat"><b>'+drewN+'/'+ins.length+'</b><span>have drawn</span></div>':'')+'<div class="stat '+(S.budget?'':'sm')+'"><b>'+esc(S.budget?'$'+S.budget:'Not set')+'</b><span>max per gift</span></div>';
+  $('emptyNote').hidden=ins.length>0;
+  $('outNote').hidden=!outs.length;$('outNote').textContent=outs.length?'Sitting out this year: '+outs.map(p=>p.name).join(', '):'';
+  $('hand').innerHTML=ins.map(p=>{const c=card((p.card==null?0:p.card)),k=p.wishes.length;
+    const back=k?'<ol class="pbl">'+p.wishes.map(i=>'<li><span>'+esc(i.t||i.b)+(i.b&&i.t?' <em>'+esc(i.b)+'</em>':'')+'</span>'+(i.u?' 🔗':'')+(money(i.p)!=null?'<b class="'+(over(i,S.budget)?'ov':'')+'">$'+esc(money(i.p))+'</b>':'')+'</li>').join('')+'</ol>':'<p class="pbe">No wishes yet</p>';
+    const badges=(complete(p.wishes)?'<span class="done-badge">✓ List complete</span>':'')+(A.dealtAt&&!A.stale?(p.drew?'<span class="done-badge">✓ Drew</span>':'<span class="nodraw">Not drawn yet</span>'):'');
+    return ("<div class=\"pcw\" data-flip=\""+(esc(p.id))+"\" role=\"button\" tabindex=\"0\" aria-label=\""+(esc(p.name))+", tap to flip\"><div class=\"pcin\"><div class=\"pc pf "+(isRed(c.s)?'red':'')+"\">"+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><span class=\"pname\">"+(esc(p.name))+"</span><span class=\"pmeta\">"+(k?k+' wish'+(k>1?'es':''):'No wishes yet')+(p.hasEmail?' · ✉':'')+"</span>"+(badges)+"<span class=\"pflip\">Tap to flip</span>"+(corner(c,'br'))+"</div><div class=\"pc pb\"><span class=\"pbh\">"+(c.r)+(c.s)+" "+(esc(p.name))+"</span>"+(back)+"<div style=\"display:flex;gap:4px\"><button class=\"pbe-btn\" style=\"flex:1\" data-me=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Link</button><button class=\"pbe-btn\" style=\"flex:1;background:#8a0a1f\" data-rm=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Remove</button></div></div></div></div>")}).join('');
+  const opts=['','20','25','50','75','100'],custom=S.budget&&!opts.includes(S.budget);
+  $('budget').innerHTML=opts.map(o=>("<button class=\"chip\" data-b=\""+(o)+"\" aria-pressed=\""+((S.budget||'')===o)+"\">"+(o?'$'+o:'Not yet')+"</button>")).join('')+("<input id=\"bcustom\" inputmode=\"decimal\" placeholder=\"Other $\" value=\""+(custom?esc(S.budget):'')+"\" aria-label=\"Custom budget\">");
+  for(const k of ['date','host'])if(document.activeElement!==$(k))$(k).value=S[k]||'';
+  $('sheetLink').href=A.sheetUrl||'#';
+  $('deal').textContent=A.dealtAt?'Re-deal':'Shuffle & deal';
+  $('dealt').textContent=A.dealtAt&&!A.stale?("✓ Even: "+(A.dealtCount)+" give, "+(A.dealtCount)+" get · Dealt "+(new Date(A.dealtAt).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))):(""+(ins.length)+" players ready");
+  $('remindRow').hidden=!(A.dealtAt&&!A.stale);
+  $('dealwarn').innerHTML=A.dealtAt&&A.stale?'<div class="warn">Players changed since the last deal. Deal again so everyone can draw.</div>':'';
+}
+async function setSetting(obj,quiet){try{A.settings=await run('admin_settings',P.host,obj);if(!quiet)renderAdmin();else toast('Saved')}catch(e){toast(errMsg(e))}}
+async function removePlayer(id,nm){if(!confirmTap('rm'+id,'Tap Remove again to take '+nm+' off'))return;try{await run('admin_remove',P.host,id);toast(nm+' removed');await loadAdmin()}catch(e){toast(errMsg(e))}}
+const taps={};function confirmTap(k,msg){if(Date.now()-(taps[k]||0)<4000){taps[k]=0;return true}taps[k]=Date.now();toast(msg);return false}
+$('refresh').onclick=async()=>{await loadAdmin();toast('Up to date')};
+$('inv').onclick=e=>{const S=A.settings||{};copy(("🎄🃏 You're invited to Family Secret Santa 🎅 — our Christmas gift exchange!\nTap the link, pick your playing card and write your wish list. Brands, sizes and prices help!\nGifts: "+(budgetText(S.budget))+(S.date?'\nExchange: '+S.date:'')+"\nOpen the same link again after the cards are dealt to draw your person.\n"+(A.url)),e.currentTarget)};
+$('deal').onclick=async()=>{if(A.dealtAt&&!A.stale&&!confirmTap('deal','Tap Re-deal again to confirm — everyone gets a new person'))return;
+  const b=$('deal');b.disabled=true;b.textContent='Dealing…';try{const r=await run('admin_deal',P.host,$('dealMail').checked);toast(("Dealt evenly: "+(r.n)+" give, "+(r.n)+" get"+($('dealMail').checked?' · emailed '+r.sent:'')));confetti();await loadAdmin()}catch(e){toast(errMsg(e))}b.disabled=false;renderAdmin()};
+$('remind').onclick=async()=>{const b=$('remind');b.disabled=true;try{const r=await run('admin_remind',P.host);toast(("Reminder emailed to "+(r.sent)+(r.noEmail.length?' · no email for '+r.noEmail.join(', '):'')))}catch(e){toast(errMsg(e))}b.disabled=false};
+$('notifyJoin').onchange=e=>setSetting({notifyJoin:e.target.checked},true);
+$('reset').onclick=async()=>{if(!confirmTap('reset','Tap Reset again to confirm — this clears every player'))return;try{await run('admin_reset',P.host);toast('Fresh deck!');await loadAdmin()}catch(e){toast(errMsg(e))}};
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('snow').innerHTML=Array.from({length:22},()=>("<i style=\"left:"+(Math.random()*100)+"%;font-size:"+(8+Math.random()*12)+"px;animation-duration:"+(9+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s\">❄</i>")).join('')}
+function showOops(t,s){view('locked');endIntro();$('lkTitle').textContent=t;$('lkSub').textContent=s;$('lkRetry').hidden=false}
+$('lkRetry').onclick=()=>{location.reload()};
+view('locked');
+if(P.host)loadAdmin();else loadGuest(true);
+}
+</script>
+
+</body>
+</html>
