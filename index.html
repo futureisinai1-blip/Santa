@@ -78,7 +78,7 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .intro[hidden]{display:none}
 .iwrap{position:relative;width:200px;height:250px;perspective:700px;margin-top:150px;transition:margin .7s ease}
 .intro.x-fan .iwrap,.intro.x-done .iwrap{margin-top:40px}
-.ic{position:absolute;left:24px;top:14px;width:152px;height:212px;border-radius:12px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:7px solid var(--card);box-shadow:0 6px 16px rgba(0,0,0,.35);transform-origin:50% 100%;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .65s cubic-bezier(.3,1.2,.5,1);z-index:1}
+.ic{position:absolute;left:26px;top:60px;width:138px;height:176px;border-radius:12px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:7px solid var(--card);box-shadow:0 6px 16px rgba(0,0,0,.35);transform-origin:50% 100%;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .65s cubic-bezier(.3,1.2,.5,1);z-index:1}
 .ic::after{content:"★";position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:40px;color:#ffe39a}
 .ibox{position:absolute;left:10px;bottom:0;width:180px;height:200px;z-index:2;transform:translateY(-60vh);opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .4s}
 .ifront{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,#d3183a,#8a0a1f);border:3px solid var(--brass);box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 5px rgba(255,227,154,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b0;padding:10px}
@@ -87,7 +87,7 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .ifront small{font-size:12px;letter-spacing:.04em;margin-top:8px;color:#ffd5dc}
 .iflap{position:absolute;left:0;right:0;top:-34px;height:36px;border-radius:14px 14px 3px 3px;background:linear-gradient(180deg,#e0284a,#b0112e);border:3px solid var(--brass);border-bottom:0;transform-origin:50% 100%;transition:transform .55s ease;z-index:3}
 .intro.x-in .ibox{transform:none;opacity:1}
-.intro.x-open .iflap{transform:rotateX(-165deg)}
+
 .intro.x-out .ic{--y:-150px}
 .intro.x-out .ic:nth-child(2){transition-delay:.08s}.intro.x-out .ic:nth-child(3){transition-delay:.16s}.intro.x-out .ic:nth-child(4){transition-delay:.24s}.intro.x-out .ic:nth-child(5){transition-delay:.32s}
 .intro.x-away .ibox{transform:translateY(70vh) rotate(8deg);opacity:0;transition-duration:.8s}
@@ -197,7 +197,7 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 .stage.up .flip{-webkit-transform:translateY(-14px) rotateY(180deg)}
 .bwrap{position:relative;width:150px;height:200px;margin-top:110px!important;perspective:700px;margin:4px auto 6px}
 .bbox{position:absolute;left:0;bottom:0;width:150px;height:160px;z-index:2}
-.bbox .ifront b{font-size:18px}
+.bbf .tfront b{font-size:18px}.bbf .tfront span{font-size:28px}
 .bc{position:absolute;left:14px;bottom:8px;width:122px;height:148px;border-radius:10px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:6px solid var(--card);box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:1}
 .bc::after{content:"★";position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:32px;color:#ffe39a}
 .bseal{position:absolute;right:-18px;top:-22px;z-index:4;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 12px/1.15 Outfit,system-ui,sans-serif;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e0b04f 70%);border:3px dashed #a8781f;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(12deg)}
@@ -207,7 +207,7 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 @keyframes bd0{from{transform:translate(-46px,-160px) rotate(-16deg)}to{transform:none}}
 @keyframes bd1{from{transform:translate(0,-180px)}to{transform:none}}
 @keyframes bd2{from{transform:translate(46px,-160px) rotate(16deg)}to{transform:none}}
-#outv.bye .blid{animation:blc .5s ease-in 1.45s both}
+
 @keyframes blc{from{transform:rotateX(-165deg)}to{transform:none}}
 #outv.bye .bbox{animation:bwig .5s ease 1.95s both}
 @keyframes bwig{0%,100%{transform:none}30%{transform:rotate(-4deg) scale(1.03)}65%{transform:rotate(3deg)}}
@@ -215,6 +215,52 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 @keyframes bpop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:rotate(12deg);opacity:1}}
 #outv.bye .bcopy{animation:bfade .6s ease 2.5s both}
 @keyframes bfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tb{position:absolute}
+.tb3{position:absolute;top:0;left:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-28deg)}
+.tb3>div{position:absolute;top:0;left:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.tfront{border-radius:4px;background:linear-gradient(165deg,#e3254a 0%,#c0102f 45%,#8e0a21 100%);border:2px solid #c99a3f;box-shadow:inset 0 0 0 5px rgba(255,227,154,.22),inset 0 -26px 40px rgba(60,0,10,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#ffe9b0;padding:10px}
+.tfront::before{content:"";position:absolute;left:9px;right:9px;top:9px;bottom:9px;border:1.5px solid rgba(255,227,154,.55);border-radius:3px}
+.tfront::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:4px;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%)}
+.tfront span{font-size:34px;line-height:1;color:var(--brass);text-shadow:0 1px 0 #7a5410}
+.tfront b{font:900 21px/1.05 "Playfair Display",serif;margin-top:8px;text-shadow:0 2px 0 rgba(80,0,12,.6)}
+.tfront small{font-size:11px;letter-spacing:.08em;margin-top:8px;color:#ffd5dc}
+.tside{border-radius:3px;background:linear-gradient(180deg,#8f0b22,#5c0515);border:2px solid #a37a2c;box-shadow:inset 0 0 0 4px rgba(255,227,154,.12)}
+.tinB{border-radius:3px;background:linear-gradient(180deg,#4a0310,#6d0819)}
+.tinL{background:linear-gradient(90deg,#3a020c,#55050f)}
+.tinF{background:#2c0108}
+.tlid{-webkit-transform-origin:50% 100%;transform-origin:50% 100%;border-radius:3px 3px 2px 2px;background:linear-gradient(0deg,#b80f2c,#e2284c);border:2px solid #c99a3f;box-shadow:inset 0 0 0 4px rgba(255,227,154,.18);transition:transform .6s cubic-bezier(.4,1.4,.5,1)}
+.ttuck{position:absolute;left:-2px;right:-2px;background:linear-gradient(0deg,#c8133a,#ea3a5c);border:2px solid #c99a3f;border-bottom:0}
+.tshadow{position:absolute;left:-18%;right:-30%;bottom:-16px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));z-index:0}
+.iwrap,.iwrap *,.bwrap,.bwrap *{pointer-events:none}
+.intro:not(.x-open):not(.x-done) .ic{opacity:0}
+.ibb{z-index:1!important}.ic{z-index:2}.ibf{z-index:3!important}
+.bbb{z-index:1}.bc{z-index:2!important}.bbf{z-index:3}
+#outv.bye .bbb .tlid{animation:tbBclose .55s cubic-bezier(.5,0,.6,1.3) 1.45s both}
+.bseal{z-index:5}
+
+.tbA{width:180px;height:200px;perspective:900px;-webkit-perspective:900px}
+.tbA .tb3{width:180px;height:200px}
+.tbA .tfront{width:180px;height:200px;transform:translateZ(29px)}
+.tbA .tside{width:58px;height:200px;left:61px;transform:rotateY(90deg) translateZ(90px)}
+.tbA .tinB{width:180px;height:200px;transform:translateZ(-29px)}
+.tbA .tinL{width:58px;height:200px;left:61px;transform:rotateY(90deg) translateZ(-90px)}
+.tbA .tinF{width:180px;height:58px;top:71px;transform:translateY(100px) rotateX(90deg)}
+.tbA .tlid{width:180px;height:58px;top:-58px;transform:translateZ(-29px) rotateX(-90deg)}
+.tbA .tlid.open,.intro.x-open .tbA .tlid{transform:translateZ(-29px) rotateX(28deg)}
+.tbA .ttuck{height:24px;top:-24px;border-radius:24px 24px 3px 3px}
+@keyframes tbAclose{from{transform:translateZ(-29px) rotateX(28deg)}to{transform:translateZ(-29px) rotateX(-90deg)}}
+
+.tbB{width:150px;height:160px;perspective:900px;-webkit-perspective:900px}
+.tbB .tb3{width:150px;height:160px}
+.tbB .tfront{width:150px;height:160px;transform:translateZ(24px)}
+.tbB .tside{width:48px;height:160px;left:51px;transform:rotateY(90deg) translateZ(75px)}
+.tbB .tinB{width:150px;height:160px;transform:translateZ(-24px)}
+.tbB .tinL{width:48px;height:160px;left:51px;transform:rotateY(90deg) translateZ(-75px)}
+.tbB .tinF{width:150px;height:48px;top:56px;transform:translateY(80px) rotateX(90deg)}
+.tbB .tlid{width:150px;height:48px;top:-48px;transform:translateZ(-24px) rotateX(-90deg)}
+.tbB .tlid.open,.intro.x-open .tbB .tlid{transform:translateZ(-24px) rotateX(28deg)}
+.tbB .ttuck{height:20px;top:-20px;border-radius:20px 20px 3px 3px}
+@keyframes tbBclose{from{transform:translateZ(-24px) rotateX(28deg)}to{transform:translateZ(-24px) rotateX(-90deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 main,#reveal,#join,#accept,#locked{position:relative;z-index:1}
@@ -370,8 +416,8 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
 
 <section id="outv" class="solo">
   <div class="bwrap" aria-hidden="true">
-    <div class="bc bc0"></div><div class="bc bc1"></div><div class="bc bc2"></div>
-    <div class="bbox"><div class="iflap blid"></div><div class="ifront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div><div class="bseal">See you<br>next year!</div></div>
+    <div class="bbox bbb tb tbB"><div class="tshadow"></div><div class="tb3"><div class="tinF"></div><div class="tinL"></div><div class="tinB"></div><div class="tlid open"><div class="ttuck"></div></div></div></div><div class="bc bc0"></div><div class="bc bc1"></div><div class="bc bc2"></div>
+    <div class="bbox bbf tb tbB"><div class="tb3"><div class="tside"></div><div class="tfront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div></div><div class="bseal">See you<br>next year!</div></div>
   </div>
   <div class="bcopy">
     <p class="holly"><span>❦</span> Family Secret Santa</p>
@@ -405,7 +451,7 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
   <button class="iskip" id="iskip">Skip</button>
   <div class="iwrap" aria-hidden="true">
     <div class="ic" style="--i:0"></div><div class="ic" style="--i:1"></div><div class="ic" style="--i:2"></div><div class="ic" style="--i:3"></div><div class="ic" style="--i:4"></div>
-    <div class="ibox"><div class="iflap"></div><div class="ifront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div></div>
+    <div class="ibox ibb tb tbA"><div class="tshadow"></div><div class="tb3"><div class="tinF"></div><div class="tinL"></div><div class="tinB"></div><div class="tlid"><div class="ttuck"></div></div></div></div><div class="ibox ibf tb tbA"><div class="tb3"><div class="tside"></div><div class="tfront"><span>★</span><b>Family<br>Secret Santa</b><small>THE FAMILY DECK</small></div></div></div>
   </div>
   <div class="iwel">
     <p class="holly"><span>❦</span> Feliz Navidad · Merry Christmas</p>
