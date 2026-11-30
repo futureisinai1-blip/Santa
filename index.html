@@ -25,9 +25,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100
 
 .holly{font-size:15px;color:var(--brass);letter-spacing:.02em;margin:0 0 8px;font-weight:600}
 .holly span{color:#ff5a6e}
-.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.band{padding:32px 16px;padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
 h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+h1{font-size:38px;font-size:clamp(34px,6vw,52px);font-weight:900}
 h2{font-size:26px;margin-bottom:12px}
 .sub{color:var(--soft);margin:8px 0 0}
 button,input,textarea{font:inherit}
@@ -164,7 +164,7 @@ button.pc:hover{transform:translateY(-4px) rotate(-1deg)}
 .toast button{background:var(--cink);color:var(--card)}
 .copyfall{margin-top:8px}
 /* reveal */
-#reveal{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vw,60px) 18px 40px}
+#reveal{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:36px 18px 40px;padding:clamp(28px,6vw,60px) 18px 40px}
 body.rv #reveal{display:flex}body.rv #setup{display:none}
 .stage{position:relative;width:220px;height:308px;margin:28px auto 10px;perspective:1200px}
 .back,.flip{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:16px}
@@ -195,7 +195,7 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}.hand{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.pname{font-size:16px}.pip{font-size:26px}}
 .stage.up .flip{-webkit-transform:translateY(-14px) rotateY(180deg)}
-.bwrap{position:relative;width:150px;height:200px;perspective:700px;margin:clamp(40px,9vh,90px) auto 40px}
+.bwrap{position:relative;width:150px;height:200px;perspective:700px;margin:60px auto 40px;margin:clamp(40px,9vh,90px) auto 40px}
 .bbox{position:absolute;left:0;bottom:0;width:150px;height:160px;z-index:2}
 .bbf .tfront b{font-size:18px}.bbf .tfront span{font-size:28px}
 .bc{position:absolute;left:16px;bottom:8px;width:118px;height:132px;border-radius:10px;background:repeating-linear-gradient(45deg,#a50d26 0 7px,#8a0a1f 7px 14px);border:6px solid var(--card);box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:1}
@@ -264,6 +264,8 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 .tbB .tlid.open,.intro.x-open .tbB .tlid{transform:translateZ(-24px) rotateX(28deg)}
 .tbB .ttuck{height:20px;top:-20px;border-radius:20px 20px 3px 3px}
 @keyframes tbBclose{from{transform:translateZ(-24px) rotateX(28deg)}to{transform:translateZ(-24px) rotateX(-90deg)}}
+.swbtn{display:block;margin:18px auto 0;background:none;border:0;min-height:44px;padding:8px 12px;color:rgba(255,253,246,.7);font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+.swbtn:hover{color:#fff;background:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 main,#reveal,#join,#accept,#locked{position:relative;z-index:1}
@@ -295,7 +297,7 @@ main,#reveal,#join,#accept,#locked{position:relative;z-index:1}
 .info .price,.done .price{color:#9fe3b5}
 .wrow .wdel{grid-column:4;grid-row:1/5;background:transparent;color:#8a8f94;font-size:22px;padding:0}
 .wadd{margin-top:8px;background:transparent;color:var(--red);border:2px dashed #e3b4bc;width:100%}
-.solo{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vw,60px) 16px 40px}
+.solo{display:none;min-height:100vh;flex-direction:column;align-items:center;text-align:center;padding:36px 16px 40px;padding:clamp(28px,6vw,60px) 16px 40px}
 body.jn #join,body.ac #accept,body.lk #locked{display:flex}
 body.jn #setup,body.ac #setup,body.lk #setup{display:none}
 .big{font-size:18px;min-height:54px;padding:0 28px;margin-top:22px}
@@ -329,7 +331,7 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
 .nodraw{font-size:11px;font-weight:600;color:#8a8f94}
 
 .netbar{pointer-events:none;position:fixed;top:0;left:0;right:0;z-index:50;background:#e0b04f;color:#2a1a00;text-align:center;font-weight:700;font-size:14px;padding:8px 12px calc(8px + env(safe-area-inset-top))}
-@supports not (aspect-ratio:1){.pcw,.hand .addc{height:190px}.dk{min-height:40px}}
+@supports not (aspect-ratio:1){.tile>*,.ttop>*,.finds>*,.who>*,.chips>*,.dealrow>*,.acts>*,.prow>*,.facts>*{margin:4px}.pcw,.hand .addc{height:190px}.dk{min-height:40px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -414,6 +416,7 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
   <div class="who" id="wtWho"></div>
   <div class="wcard" id="wtCard"></div>
   <div class="dealrow" style="justify-content:center;margin-top:22px"><button class="btn" id="wtEdit">Edit my card</button><button class="btn" id="wtCheck">Check for the deal</button></div>
+  <button class="swbtn" id="wtSwitch">Sharing this phone? Add someone else</button>
   <p class="note" style="max-width:440px">Keep this link. When the cards are dealt, open it again to draw your person.</p>
 </section>
 
@@ -448,6 +451,7 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
   <button class="gold tap" id="draw">Draw my card</button>
   <div class="info" id="info"></div>
   <button class="btn" id="rvMine" style="margin-top:18px;display:none">See my own wish card</button>
+  <button class="swbtn" id="rvSwitch">Not you? This phone belongs to someone else</button>
 </section>
 
 <div class="intro" id="intro" hidden>
@@ -486,7 +490,7 @@ const run=async(fn,...a)=>{let last;for(let k=0;k<3;k++){try{return await run1(f
 let netT=null;function netNote(on){const el=$('net');if(!el)return;clearTimeout(netT);if(on){el.hidden=false;netT=setTimeout(()=>{el.hidden=true},6000)}else el.hidden=true}
 const errMsg=e=>String((e&&e.message)||e||'Something went wrong').replace(/^Error:\s*/,'').replace(/^Exception:\s*/,'');
 let tt=null;
-function toast(msg){$('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)}
+function toast(msg,ms){$('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),ms||Math.max(3200,String(msg).length*55))}
 function view(name){document.body.className=name;window.scrollTo(0,0)}
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast('Copied — paste it in the group chat')}catch(e){const box=btn.parentElement;let ta=box.querySelector('.copyfall');if(!ta){ta=document.createElement('textarea');ta.className='copyfall';ta.readOnly=true;box.appendChild(ta)}ta.value=text;ta.focus();ta.select();toast('Press and hold the text below, then Copy')}}
 const cleanUrl=u=>{u=String(u||'').trim();if(!/^https:\/\//i.test(u))return '';try{const x=new URL(u);if(/(^|\.)(amazon|target|walmart|bestbuy|etsy)\./i.test(x.hostname))x.search='';x.hash='';return x.href.slice(0,220)}catch(e){return ''}};
@@ -594,9 +598,18 @@ $('jnSend').onclick=async()=>{const nm=$('jnName').value.trim(),items=clean(read
   const bad=items.findIndex(i=>over(i,capNow));if(bad>=0){toast(("Wish "+(bad+1)+" is over the $"+(capNow)+" limit"));return}
   const b=$('jnSend');b.disabled=true;b.textContent='Saving…';
   try{const em=$('jnEmail').value.trim();let r=await run('api_join',token,nm,jnPick,items,em);
-    if(r&&r.reclaim){token=r.reclaim;try{localStorage.setItem('fss-token',token)}catch(e){}r=await run('api_join',token,nm,jnPick,items,em);toast('Welcome back! Your card is saved.')}else toast('You\'re in the deck!');
+    if(r&&r.linkSent){toast('Is that you? We just emailed your private link to '+r.linkSent+' — open it to get back in.',9000);b.disabled=false;b.textContent='Deal me in';return}
+    if(r&&r.reclaim){token=r.reclaim;try{localStorage.setItem('fss-token',token)}catch(e){}r=await run('api_join',token,nm,jnPick,items,em);toast('Welcome back! Your card is saved.')}
+    else if(r&&r.swapped!=null){toast('Your '+cardName(r.swapped)+' got snatched a second before you — you\'re the '+cardName(r.card)+' instead. Change it anytime with Edit my card.',8000)}
+    else toast('You\'re in the deck!');
     try{localStorage.removeItem('fss-draft')}catch(e){}await loadGuest(false)}
   catch(e){toast(errMsg(e));b.disabled=false;b.textContent=G&&G.me&&G.me.status==='in'?'Save my card':'Deal me in';try{G=await run('api_state',token);taken=new Set(G.taken);if(jnPick!=null&&taken.has(jnPick)&&!(G.me&&G.me.card===jnPick))jnPick=null;drawDeck()}catch(x){}}};
+function newPlayer(){const who=G&&G.me&&G.me.name;if(!confirmTap('sw','Tap again to add someone new on this phone'+(who?' — '+who+' stays in the deck':'')))return;
+  token=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24);
+  try{localStorage.setItem('fss-token',token);localStorage.removeItem('fss-draft')}catch(e){}
+  if(P.me){try{history.replaceState(null,'',location.pathname)}catch(e){}P.me=''}
+  location.reload()}
+$('wtSwitch').onclick=newPlayer;$('rvSwitch').onclick=newPlayer;
 $('jnNo').onclick=async()=>{const nm=$('jnName').value.trim();if(!nm){toast('Add your name at the top first');$('jnName').focus();return}
   try{await run('api_out',token,nm);bye(nm)}catch(e){toast(errMsg(e))}};
 function bye(nm){view('outv');$('outH').textContent=nm?'We\'ll miss you, '+nm+'!':'We\'ll miss you this year!';const o=$('outv');o.classList.remove('bye');void o.offsetWidth;o.classList.add('bye')}
@@ -636,18 +649,18 @@ function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==
   $('budget').innerHTML=opts.map(o=>("<button class=\"chip\" data-b=\""+(o)+"\" aria-pressed=\""+((S.budget||'')===o)+"\">"+(o?'$'+o:'Not yet')+"</button>")).join('')+("<input id=\"bcustom\" inputmode=\"decimal\" placeholder=\"Other $\" value=\""+(custom?esc(S.budget):'')+"\" aria-label=\"Custom budget\">");
   for(const k of ['date','host'])if(document.activeElement!==$(k))$(k).value=S[k]||'';
   $('sheetLink').href=A.sheetUrl||'#';
-  $('deal').textContent=A.dealtAt?'Re-deal':'Shuffle & deal';
+  $('deal').textContent=A.dealtAt?(A.stale?'Update the deal':'Re-deal everyone'):'Shuffle & deal';
   $('dealt').textContent=A.dealtAt&&!A.stale?("✓ Even: "+(A.dealtCount)+" give, "+(A.dealtCount)+" get · Dealt "+(new Date(A.dealtAt).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))):(""+(ins.length)+" players ready");
   $('remindRow').hidden=!(A.dealtAt&&!A.stale);
-  $('dealwarn').innerHTML=A.dealtAt&&A.stale?'<div class="warn">Players changed since the last deal. Deal again so everyone can draw.</div>':'';
+  $('dealwarn').innerHTML=A.dealtAt&&A.stale?'<div class="warn">Someone joined or left since the deal. Tap <b>Update the deal</b> — only the people next to them in the circle get a new person. Everyone else keeps theirs.</div>':'';
 }
 async function setSetting(obj,quiet){try{A.settings=await run('admin_settings',P.host,obj);if(!quiet)renderAdmin();else toast('Saved')}catch(e){toast(errMsg(e))}}
 async function removePlayer(id,nm){if(!confirmTap('rm'+id,'Tap Remove again to take '+nm+' off'))return;try{await run('admin_remove',P.host,id);toast(nm+' removed');await loadAdmin()}catch(e){toast(errMsg(e))}}
 const taps={};function confirmTap(k,msg){if(Date.now()-(taps[k]||0)<4000){taps[k]=0;return true}taps[k]=Date.now();toast(msg);return false}
 $('refresh').onclick=async()=>{await loadAdmin();toast('Up to date')};
 $('inv').onclick=e=>{const S=A.settings||{};copy(("🎄🃏 You're invited to Family Secret Santa 🎅 — our Christmas gift exchange!\nTap the link, pick your playing card and write your wish list. Brands, sizes and prices help!\nGifts: "+(budgetText(S.budget))+(S.date?'\nExchange: '+S.date:'')+"\nOpen the same link again after the cards are dealt to draw your person.\n"+(A.url)),e.currentTarget)};
-$('deal').onclick=async()=>{if(A.dealtAt&&!A.stale&&!confirmTap('deal','Tap Re-deal again to confirm — everyone gets a new person'))return;
-  const b=$('deal');b.disabled=true;b.textContent='Dealing…';try{const r=await run('admin_deal',P.host,$('dealMail').checked);toast(("Dealt evenly: "+(r.n)+" give, "+(r.n)+" get"+($('dealMail').checked?' · emailed '+r.sent:'')));confetti();await loadAdmin()}catch(e){toast(errMsg(e))}b.disabled=false;renderAdmin()};
+$('deal').onclick=async()=>{const full=!!(A.dealtAt&&!A.stale);if(full&&!confirmTap('deal','Tap Re-deal again to confirm — EVERYONE gets a new person, even people who already shopped'))return;
+  const b=$('deal');b.disabled=true;b.textContent='Dealing…';try{const r=await run('admin_deal',P.host,$('dealMail').checked,full);toast(r.fresh?("Dealt evenly: "+(r.n)+" give, "+(r.n)+" get"+($('dealMail').checked?' · emailed '+r.sent:'')):("Deal updated: only "+(r.changed)+" "+(r.changed===1?'person':'people')+" got a new person — everyone else keeps theirs"+($('dealMail').checked?' · emailed '+r.sent:'')),7000);confetti();await loadAdmin()}catch(e){toast(errMsg(e))}b.disabled=false;renderAdmin()};
 $('remind').onclick=async()=>{const b=$('remind');b.disabled=true;try{const r=await run('admin_remind',P.host);toast(("Reminder emailed to "+(r.sent)+(r.noEmail.length?' · no email for '+r.noEmail.join(', '):'')))}catch(e){toast(errMsg(e))}b.disabled=false};
 $('notifyJoin').onchange=e=>setSetting({notifyJoin:e.target.checked},true);
 $('reset').onclick=async()=>{if(!confirmTap('reset','Tap Reset again to confirm — this clears every player'))return;try{await run('admin_reset',P.host);toast('Fresh deck!');await loadAdmin()}catch(e){toast(errMsg(e))}};
