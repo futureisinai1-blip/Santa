@@ -173,19 +173,22 @@ body.rv #reveal{display:flex}body.rv #setup{display:none}
 .stage .back:nth-child(1){transform:translate(-6px,6px) rotate(-4deg)}
 .stage .back:nth-child(2){transform:translate(4px,3px) rotate(3deg)}
 .stage .back:nth-child(3){transform:translate(-2px,1px) rotate(-1deg)}
-.stage.shuf .back:nth-child(1){animation:sl .35s ease-in-out 4 alternate}
-.stage.shuf .back:nth-child(2){animation:sr .35s ease-in-out 4 alternate}
-@keyframes sl{to{transform:translate(-90px,0) rotate(-14deg)}}
-@keyframes sr{to{transform:translate(90px,0) rotate(14deg)}}
-.flip{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stage .back,.stage .flip{will-change:transform}
+.stage.shuf .back:nth-child(1){animation:sl 1.08s cubic-bezier(.45,.05,.55,.95) infinite}
+.stage.shuf .back:nth-child(2){animation:sr 1.08s cubic-bezier(.45,.05,.55,.95) .14s infinite}
+@keyframes sl{0%,100%{transform:translate(-6px,6px) rotate(-4deg)}28%{transform:translate(-104px,-10px) rotate(-17deg)}52%{transform:translate(-58px,-22px) rotate(-9deg)}78%{transform:translate(8px,-4px) rotate(2deg)}}
+@keyframes sr{0%,100%{transform:translate(4px,3px) rotate(3deg)}28%{transform:translate(104px,-10px) rotate(17deg)}52%{transform:translate(58px,-22px) rotate(9deg)}78%{transform:translate(-8px,-4px) rotate(-2deg)}}
+@keyframes sm{0%,100%{transform:translate(-2px,1px) rotate(-1deg)}50%{transform:translate(0,-16px) rotate(1.5deg)}}
+.flip{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
 .flip>div{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px}
-.flip .face{transform:rotateY(180deg);background:var(--card);color:var(--cink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.flip .face{transform:rotateY(180deg);background:var(--card);color:var(--cink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .flip .face.red{color:var(--red)}
 .flip .face .corner{font-size:24px}
 .flip .face .pip{font-size:58px}
-.flip .face small{color:#5b5f63;font-size:14px;margin-top:10px}
-.flip .face strong{font:900 clamp(28px,8vw,36px)/1.05 "Playfair Display",serif;color:var(--cink);overflow-wrap:anywhere}
-.stage.up .flip{transform:translateY(-14px) rotateY(180deg)}
+.flip .face small{display:block;width:100%;text-align:center;color:#5b5f63;font-size:14px;margin-top:10px}
+.flip .face strong{display:block;width:100%;text-align:center;font:900 clamp(28px,8vw,36px)/1.05 "Playfair Display",serif;color:var(--cink);overflow-wrap:anywhere}
+.flip .face .pip{display:block;width:100%;text-align:center;line-height:1}
+.stage.up .flip{transform:translateY(-14px) rotateY(180deg) scale(1.03)}
 .tap{margin-top:14px;font-size:18px;min-height:54px;padding:0 28px}
 .info{max-width:460px;width:100%;margin-top:22px;text-align:left;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:none}
 .info.on{display:block;animation:fade .6s ease}
@@ -284,7 +287,7 @@ body.pt #party{display:flex}body.pt #setup{display:none}
 .drum{position:absolute;left:50%;top:-6px;z-index:5;width:96px;height:96px;margin-left:-48px;border-radius:50%;display:grid;place-items:center;font:900 54px/1 "Playfair Display",serif;color:#2a1a00;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e0b04f 70%);box-shadow:0 0 0 4px rgba(255,227,154,.35),0 10px 30px rgba(0,0,0,.5);opacity:0;transform:scale(.4);pointer-events:none}
 .drum.on{animation:drum .7s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drum{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1.12)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
-.stage.shuf .back:nth-child(3){animation:sl .3s ease-in-out 6 alternate}
+.stage.shuf .back:nth-child(3){animation:sm 1.08s cubic-bezier(.45,.05,.55,.95) .07s infinite}
 .stage.boom::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;z-index:0;opacity:0;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(224,176,79,.5) 40%,rgba(224,176,79,0) 70%);animation:flash 1.1s ease-out .25s backwards;pointer-events:none}
 @keyframes flash{0%{transform:scale(1);opacity:0}25%{opacity:1}100%{transform:scale(34);opacity:0}}
 .stage.boom .face strong{animation:namepop .7s cubic-bezier(.3,1.6,.5,1) .55s both}
@@ -393,16 +396,47 @@ html,body{overflow-x:clip}
 .scratch canvas{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
 .scratch canvas.gone{opacity:0;pointer-events:none}
 .scrbtn{display:block;margin:6px auto 4px;font-size:13px}
-.coinpeek{position:relative;display:block;width:150px;height:150px;margin:10px auto 4px;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;-webkit-perspective:800px;perspective:800px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer;min-height:0}
+.tchip{display:flex;align-items:center;gap:14px;margin:22px auto 0;max-width:460px;padding:12px 16px 12px 12px;border-radius:18px;background:rgba(0,0,0,.22);border:1px dashed rgba(224,176,79,.55);text-align:left}
+.tchip .tctext{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:14px;line-height:1.4}
+.tchip .tctext b{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:#f3d27a}
+.tchip .tctext small{font-size:12.5px;opacity:.8}
+.coinpeek{position:relative;flex:none;display:block;width:96px;height:96px;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;-webkit-perspective:700px;perspective:700px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer;min-height:0}
+.tchip.ready .coinpeek{animation:chipbob 2.8s ease-in-out infinite}
+@keyframes chipbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
 .coinpeek .cin{position:absolute;top:0;left:0;right:0;bottom:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .5s ease}
 .coinpeek.on .cin{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
 .coinpeek .cf,.coinpeek .cb{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .coinpeek .cf svg{width:100%;height:100%;display:block}
-.coinpeek .cb{-webkit-transform:rotateY(180deg);transform:rotateY(180deg);background:#e8bd52;box-shadow:inset 0 0 0 7px #8a6418,inset 0 0 0 10px #d9a93c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;color:#3b2a06}
-.coinpeek .cb small{font-size:12px;font-weight:500;opacity:.85}
-.coinpeek .cb b{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.15;color:#5a1018;word-break:break-word}
+.coinpeek .cb{-webkit-transform:rotateY(180deg);transform:rotateY(180deg);background:radial-gradient(circle at 34% 26%,#4a4a52,#17171b 45%,#050506);box-shadow:inset 0 0 0 3px #e0b04f,inset 0 0 0 8px #0b0b0d,inset 0 0 0 10px #b98a2c,0 6px 12px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:#fbf6ea}
+.coinpeek .cb small{font-size:10.5px;font-weight:500;opacity:.9;line-height:1.2;color:#fbf6ea}
+.coinpeek .cb b{font-family:'Playfair Display',Georgia,serif;font-size:15px;line-height:1.1;color:#f3d27a;word-break:break-word}
+.pcw{position:relative}
+.cardchip{position:absolute;z-index:5;top:-12px;right:-10px;width:46px;height:46px;pointer-events:none;opacity:0;transform:translateY(-30px) scale(.6) rotate(-40deg);transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.cardchip svg{width:100%;height:100%;display:block}
+.pcw.haschip .cardchip{opacity:1;transform:none}
+.pcw.haschip .pcin{box-shadow:0 0 0 3px #f3d27a,0 0 22px rgba(243,210,122,.6);border-radius:12px}
+@media(prefers-reduced-motion:reduce){.tchip.ready .coinpeek{animation:none}.cardchip{transition:opacity .2s}}
 .face.coinface{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fbf6ea}
 .face.coinface svg{width:120px;height:120px;display:block;margin:0 auto 6px}
+
+.remote{margin-top:16px;padding:14px 16px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);text-align:center}
+.remote h3{margin:0 0 6px;font-family:'Playfair Display',Georgia,serif;font-size:19px;color:#f3d27a}
+.remote #rmNext{width:100%;max-width:340px;min-height:64px;font-size:22px;margin-top:6px}
+.ptfull{position:absolute;top:12px;right:12px;z-index:40;min-height:34px;padding:0 12px;font-size:13px;border-radius:10px;background:rgba(0,0,0,.35);color:#fbf6ea;border:1px solid rgba(255,255,255,.25)}
+#party{position:relative}
+@media(max-width:700px){.ptfull{display:none}}
+
+#ptH.hpop,#ptSub.hpop{animation:hpop .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes hpop{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+.chain .link:last-child{animation:hpop .5s cubic-bezier(.22,1,.36,1) both}
+.gift{margin:26px auto 0;max-width:520px;text-align:center;animation:hpop .8s cubic-bezier(.22,1,.36,1) .3s both}
+.gift svg{width:min(280px,70vw);height:auto;display:block;margin:0 auto}
+.gift p{margin:8px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:22px;color:#f3d27a}
+.gift .spk{animation:twk 1.6s ease-in-out infinite alternate}.gift .spk.b{animation-delay:.5s}.gift .spk.c{animation-delay:1s}
+@keyframes twk{from{opacity:.25}to{opacity:1}}
+@media(min-width:900px){.gift p{font-size:30px}.gift svg{width:320px}}
+@media(prefers-reduced-motion:reduce){.stage.shuf .back{animation:none!important}.gift .spk{animation:none}}
+@media(min-width:1100px){#party .gift{position:absolute;left:calc(50% + 230px);top:250px;margin:0;width:340px}}
 </style>
 </head>
 <body class="locked">
@@ -416,6 +450,10 @@ html,body{overflow-x:clip}
     <div class="live" id="live"><span class="ldot" aria-hidden="true"></span><div class="lnum"><b id="liveN">–</b><span id="liveL">joined</span></div><div class="lmeta" id="liveM">Live · updates on its own</div><button class="gold" id="liveCopy">Copy reminder</button></div>
     <div class="stats" id="stats"></div>
     <span class="cd" id="tblCd"></span>
+    <div class="tchip" id="coinBox" hidden>
+      <button type="button" class="coinpeek" id="coinPeek" aria-label="Press and hold to peek who has the Rodriguez Coin"><span class="cin"><span class="cf" id="coinFront"></span><span class="cb" id="coinBack"></span></span></button>
+      <div class="tctext"><b>🪙 The Rodriguez Coin</b><span id="coinNote"></span><small id="coinHint"></small></div>
+    </div>
     <div class="hand" id="hand"></div>
     <p class="note" id="outNote" hidden></p>
     <p class="note" id="emptyNote" hidden>No one's at the table yet. Send the invite below.</p>
@@ -447,11 +485,9 @@ html,body{overflow-x:clip}
     <h2>Deal the cards</h2>
     <div class="dealrow"><button class="gold" id="deal">Shuffle &amp; deal</button><span class="tag" id="dealt"></span></div>
     <label class="chk"><input type="checkbox" id="dealMail" checked> Email everyone their draw link when I deal</label>
-    <div id="coinBox" hidden style="margin-top:22px"><h2>🪙 The Rodriguez Coin</h2><p class="note" id="coinNote" style="margin-top:0"></p>
-      <button type="button" class="coinpeek" id="coinPeek" aria-label="Press and hold to peek who has the coin"><span class="cin"><span class="cf" id="coinFront"></span><span class="cb" id="coinBack"></span></span></button>
-      <p class="note" id="coinHint" style="text-align:center"></p></div>
     <div id="revealBox" hidden style="margin-top:22px"><h2>🎁 The big reveal</h2><p class="note" id="rvlNote" style="margin-top:0"></p>
-      <div class="dealrow" id="rvlBtns"><button class="gold" id="rvlGo">Start the big reveal</button><button class="btn" id="rvlParty">Open the party screen</button></div></div>
+      <div class="dealrow" id="rvlBtns"><button class="gold" id="rvlGo">Start the Santa reveal</button><button class="gold" id="rvlCoin" hidden>Start the coin reveal</button><button class="btn" id="rvlParty">Open the party screen</button></div>
+      <div class="remote" id="remoteBox" hidden><h3>📺 TV remote</h3><p class="note" id="rmNote" style="margin-top:0"></p><button class="gold big" id="rmNext">Next ▶</button><div class="dealrow" style="justify-content:center;margin-top:10px"><button class="btn" id="rmRestart">Start over from Santa 1</button><button class="btn" id="rmCopy">Copy TV link</button></div></div></div>
     <div class="dealrow" id="remindRow" hidden style="margin-top:12px"><button class="btn" id="remind">Remind people who haven't drawn</button></div>
     <p class="note">Everyone gives one gift and gets one — never themselves, and no two people just swap. The pairs are kept hidden, even from you and the spreadsheet.</p>
     <div id="dealwarn"></div>
@@ -554,6 +590,7 @@ html,body{overflow-x:clip}
 </div>
 
 <section id="party">
+  <button class="ptfull" id="ptFull" hidden>⛶ Full screen</button>
   <p class="holly"><span>❦</span> Family Secret Santa</p>
   <h1 id="ptH">The big reveal 🎄</h1>
   <p class="sub" id="ptSub">One Secret Santa at a time…</p>
@@ -747,7 +784,29 @@ let coinN=0;function coinSVG(){const cid='csh'+(++coinN),fl='<g fill="#fbf6ea"><
   '<path d="M88 270 L120 262 L120 300 L88 306 L98 288Z" fill="#c9c2b0"/><path d="M292 270 L260 262 L260 300 L292 306 L282 288Z" fill="#c9c2b0"/>'+
   '<path d="M116 262 C160 275 220 275 264 262 L264 298 C220 311 160 311 116 298Z" fill="#fbf6ea" stroke="#8a6418" stroke-width="1.5"/>'+
   '<text x="190" y="291" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="21" letter-spacing="2" fill="#5a1018">Rodriguez</text></svg>'}
-function scratchHTML(win){return '<div class="scratch" id="scr"><div class="sres">'+(win?coinSVG()+'<h3>You found the Rodriguez Coin! 🪙</h3><p>You win the <b>mystery gift</b>. Shh, keep it a secret until the party!</p>':'<div class="snocoin">🃏</div><h3>No coin this time</h3><p>Someone in the family is holding the Rodriguez Coin and the mystery gift. Find out at the party!</p>')+'</div><canvas id="scrC" aria-hidden="true"></canvas></div><button class="btn scrbtn" id="scrBtn">Tap to reveal your ticket</button>'}
+function chipSVG(){const n=++coinN,g='cg'+n,k='ck'+n,h='ch'+n,cl='cc'+n,sh='M113 78 L267 78 L267 175 C267 230 230 262 190 280 C150 262 113 230 113 175Z';let ins='',pips='';
+  for(let i=0;i<8;i++){ins+='<rect x="185" y="17" width="30" height="30" rx="3" fill="url(#'+g+')" transform="rotate('+(i*45)+' 200 192)"/>';pips+='<circle cx="200" cy="32" r="4.5" fill="#f6e3a1" transform="rotate('+(i*45+22.5)+' 200 192)"/>'}
+  const fl='<g fill="#fbf6ea"><path d="M0 -13 C5 -7 5 -2 0 4 C-5 -2 -5 -7 0 -13Z"/><path d="M-1 0 C-8 -6 -12 0 -7 4 C-5 1 -3 1 -1 3Z"/><path d="M1 0 C8 -6 12 0 7 4 C5 1 3 1 1 3Z"/><rect x="-6" y="3" width="12" height="3" rx="1"/><path d="M-2 6 L2 6 L1 11 L-1 11Z"/></g>',at=(x,y)=>'<g transform="translate('+x+' '+y+')">'+fl+'</g>';
+  return '<svg viewBox="0 0 400 404" aria-hidden="true" focusable="false"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e0b04f"/><stop offset="1" stop-color="#8a6418"/></linearGradient>'+
+  '<radialGradient id="'+k+'" cx=".34" cy=".26" r=".95"><stop offset="0" stop-color="#55555e"/><stop offset=".4" stop-color="#1c1c21"/><stop offset="1" stop-color="#050506"/></radialGradient>'+
+  '<linearGradient id="'+h+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="'+cl+'"><path d="'+sh+'"/></clipPath></defs>'+
+  '<ellipse cx="200" cy="393" rx="150" ry="9" fill="#000" opacity=".38"/><circle cx="200" cy="206" r="178" fill="#000"/><circle cx="200" cy="206" r="177" fill="none" stroke="url(#'+g+')" stroke-width="2.5" opacity=".55"/>'+
+  '<circle cx="200" cy="192" r="178" fill="url(#'+k+')"/>'+ins+pips+'<circle cx="200" cy="192" r="176.5" fill="none" stroke="url(#'+g+')" stroke-width="3.5"/>'+
+  '<circle cx="200" cy="192" r="140" fill="#0b0b0d" stroke="url(#'+g+')" stroke-width="5"/><circle cx="200" cy="192" r="129" fill="none" stroke="url(#'+g+')" stroke-width="1.5" stroke-dasharray="3 6"/>'+
+  '<g transform="translate(200 190) scale(.66) translate(-190 -188)"><path d="M105 70 L275 70 L275 175 C275 235 235 270 190 290 C145 270 105 235 105 175Z" fill="url(#'+g+')"/><path d="'+sh+'" fill="#b3202e"/>'+
+  '<g clip-path="url(#'+cl+')"><path d="M100 70 L128 70 L280 260 L280 290 L252 290 L100 100Z" fill="url(#'+g+')"/><path d="M280 70 L252 70 L100 260 L100 290 L128 290 L280 100Z" fill="url(#'+g+')"/></g>'+at(190,112)+at(140,172)+at(240,172)+at(190,238)+
+  '<path d="M88 270 L120 262 L120 300 L88 306 L98 288Z" fill="#b9a56a"/><path d="M292 270 L260 262 L260 300 L292 306 L282 288Z" fill="#b9a56a"/><path d="M116 262 C160 275 220 275 264 262 L264 298 C220 311 160 311 116 298Z" fill="#fbf6ea" stroke="#8a6418" stroke-width="1.5"/>'+
+  '<text x="190" y="291" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="21" letter-spacing="2" fill="#1a1205">Rodriguez</text></g>'+
+  '<ellipse cx="200" cy="104" rx="132" ry="74" fill="url(#'+h+')"/></svg>'}
+function giftSVG(){const sp=(x,y,c)=>'<path class="spk '+c+'" d="M'+x+' '+(y-9)+' L'+(x+2.5)+' '+(y-2.5)+' L'+(x+9)+' '+y+' L'+(x+2.5)+' '+(y+2.5)+' L'+x+' '+(y+9)+' L'+(x-2.5)+' '+(y+2.5)+' L'+(x-9)+' '+y+' L'+(x-2.5)+' '+(y-2.5)+'Z" fill="#fff1b8"/>';
+  return '<svg viewBox="0 0 320 250" aria-hidden="true" focusable="false"><ellipse cx="160" cy="232" rx="140" ry="12" fill="#000" opacity=".28"/><rect x="118" y="196" width="24" height="34" rx="3" fill="#6b4423"/>'+
+  '<path d="M130 26 L196 118 L64 118Z" fill="#1d7a46"/><path d="M130 70 L212 166 L48 166Z" fill="#17683f"/><path d="M130 116 L228 208 L32 208Z" fill="#125634"/>'+
+  '<path d="M130 8 L135 21 L149 21 L138 30 L142 43 L130 35 L118 43 L122 30 L111 21 L125 21Z" fill="#f3d27a"/>'+
+  '<circle cx="112" cy="100" r="6" fill="#c8102e"/><circle cx="152" cy="140" r="6" fill="#f3d27a"/><circle cx="92" cy="150" r="6" fill="#fbf6ea"/><circle cx="170" cy="186" r="6" fill="#c8102e"/><circle cx="76" cy="190" r="6" fill="#f3d27a"/><circle cx="128" cy="178" r="5" fill="#fbf6ea"/>'+
+  '<rect x="196" y="158" width="92" height="74" rx="5" fill="#d9a93c"/><rect x="196" y="158" width="92" height="74" rx="5" fill="none" stroke="#8a6418" stroke-width="2"/><rect x="190" y="146" width="104" height="22" rx="5" fill="#f0c44c" stroke="#8a6418" stroke-width="2"/>'+
+  '<rect x="234" y="146" width="16" height="86" fill="#fff1b8"/><path d="M242 146 C222 118 198 132 242 146Z" fill="#fff1b8" stroke="#8a6418" stroke-width="1.5"/><path d="M242 146 C262 118 286 132 242 146Z" fill="#fff1b8" stroke="#8a6418" stroke-width="1.5"/><circle cx="242" cy="145" r="5" fill="#f0c44c" stroke="#8a6418" stroke-width="1.5"/>'+
+  sp(300,140,'')+sp(184,134,'b')+sp(276,116,'c')+'</svg>'}
+function scratchHTML(win){return '<div class="scratch" id="scr"><div class="sres">'+(win?chipSVG()+'<h3>You found the Rodriguez Coin! 🪙</h3><p>You win the <b>mystery gift</b>. Look for the one under the tree in gold wrapping paper. Shh, keep it a secret until the party!</p>':'<div class="snocoin">🃏</div><h3>No coin this time</h3><p>Someone in the family is holding the Rodriguez Coin and the mystery gift. Find out at the party!</p>')+'</div><canvas id="scrC" aria-hidden="true"></canvas></div><button class="btn scrbtn" id="scrBtn">Tap to reveal your ticket</button>'}
 function setupScratch(win){const key='fss-scr-'+token,box=$('scr'),cv=$('scrC'),btn=$('scrBtn');if(!box)return;let done=false;
   const finish=()=>{if(done)return;done=true;cv.classList.add('gone');btn.style.display='none';try{localStorage.setItem(key,'1')}catch(e){}if(win){confetti();setTimeout(confetti,700)}};
   let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}
@@ -780,17 +839,27 @@ $('srGo').onclick=async()=>{$('srGo').style.display='none';$('srSub').textConten
 $('srClose').onclick=()=>{$('sr').hidden=true;document.documentElement.classList.remove('noscroll')};
 $('srCircle').onclick=()=>{location.href=location.pathname+'?party=1'};
 /* party screen: the whole circle, one Santa at a time */
-let PT={c:[],i:0,shown:false};
-async function loadParty(){view('pt');$('ptGo').hidden=true;$('ptAgain').hidden=true;$('ptSub').textContent='Getting the deck…';$('ptStep').textContent='';$('ptAll').innerHTML='';
-  let s;try{s=await run('api_state','party-screen')}catch(e){$('ptSub').textContent='Couldn\'t reach the deck — check the Wi-Fi.';$('ptAgain').hidden=false;return}
-  if(!s.revealed||!s.circle||s.circle.length<2){$('ptH').textContent='The big reveal 🎄';$('ptSub').textContent='The reveal hasn\'t started yet. The organizer will start it on exchange day.';$('ptAgain').hidden=false;return}
-  PT={c:s.circle,i:0,shown:false,coin:s.coin||null};ptSetup()}
+let PT={c:[],i:0,shown:false},ptPoll=null,ptWait=null;
+async function loadParty(quiet){clearTimeout(ptWait);clearInterval(ptPoll);ptPoll=null;if(quiet!==true){view('pt');$('ptGo').hidden=true;$('ptAgain').hidden=true;$('ptSub').textContent='Getting the deck…';$('ptStep').textContent='';$('ptAll').innerHTML=''}
+  let s;try{s=quiet===true?await run1('api_state',['party-screen']):await run('api_state','party-screen')}catch(e){if(quiet!==true){$('ptSub').textContent='Couldn\'t reach the deck — check the Wi-Fi.';$('ptAgain').hidden=false}ptWait=setTimeout(()=>loadParty(true),8000);return}
+  const hasS=!!(s.revealed&&s.circle&&s.circle.length>=2);
+  if(!hasS&&!s.coin){$('ptGo').hidden=true;$('ptH').textContent='The big reveal 🎄';$('ptSub').textContent='The reveal hasn\'t started yet. This screen starts by itself when the organizer taps Start.';$('ptAgain').hidden=false;ptWait=setTimeout(()=>loadParty(true),6000);return}
+  $('ptAgain').hidden=true;PT={c:hasS?s.circle:[],i:0,shown:false,coin:s.coin||null,mode:(hasS?'s':'')+(s.coin?'c':''),ep:s.party?s.party.e:null,ap:s.party?s.party.s:0};$('ptAll').innerHTML='';ptSetup();if(s.party)ptPoll=setInterval(ptSync,2500)}
+function ptReset(){PT.i=0;PT.coinNext=false;$('ptAll').innerHTML='';ptSetup()}
+async function ptSync(){if(PT.syncing||document.body.className!=='pt')return;PT.syncing=true;
+  try{const s=await run1('api_state',['party-screen']);
+    const hs=!!(s.revealed&&s.circle&&s.circle.length>=2),md=(hs?'s':'')+(s.coin?'c':'');if(md!==PT.mode){while(PT.busy)await sleep(200);PT.syncing=false;loadParty(md?true:undefined);return}
+    if(s.party){if(s.party.e!==PT.ep){PT.ep=s.party.e;PT.ap=0;while(PT.busy)await sleep(200);ptReset()}
+      let guard=0;while(PT.ap<s.party.s&&guard++<80){while(PT.busy)await sleep(200);await ptNext();PT.ap++}}}catch(e){}
+  PT.syncing=false}
 function ptSetup(){const c=PT.c,n=c.length,g=c[PT.i];$('stage3').classList.remove('up','boom');
+  if(!n){$('ptH').textContent='Who\'s holding the Rodriguez Coin? 🪙';$('ptSub').textContent='One of you has had it this whole time…';$('ptGo').hidden=false;$('ptGo').textContent='Reveal';$('ptStep').textContent='Tap Reveal, press the space bar, or tap the deck';PT.shown=false;PT.coinNext=true;return}
   $('ptH').textContent=g.n+' was Secret Santa for…';$('ptSub').textContent='Santa '+(PT.i+1)+' of '+n;$('ptGo').hidden=false;$('ptGo').textContent='Reveal';$('ptStep').textContent='Tap Reveal, press the space bar, or tap the deck';PT.shown=false}
 async function ptNext(){if(PT.busy)return;const c=PT.c,n=c.length;
   if(PT.coinNext){PT.coinNext=false;PT.busy=true;$('ptGo').hidden=true;$('ptAll').innerHTML='';$('ptH').textContent='Who\'s holding the Rodriguez Coin? 🪙';$('ptSub').textContent='One of you has had it this whole time…';
-    await drama($('stage3'),async()=>PT.coin,x=>{$('face3').className='face coinface';$('face3').innerHTML=coinSVG()+'<small>The mystery gift goes to</small><strong>'+esc(x.n)+'</strong>'});
-    PT.busy=false;$('ptH').textContent=PT.coin.n+' has the coin! 🪙🎁';$('ptSub').textContent='Come get your mystery gift!';$('ptGo').hidden=false;$('ptGo').textContent='Start over';setTimeout(confetti,1500);setTimeout(confetti,2300);return}
+    await drama($('stage3'),async()=>PT.coin,x=>{$('face3').className='face coinface';$('face3').innerHTML=chipSVG()+'<small>The mystery gift goes to</small><strong>'+esc(x.n)+'</strong>'});
+    PT.busy=false;$('ptH').textContent=PT.coin.n+' has the coin! 🪙🎁';$('ptSub').textContent='Your mystery gift is waiting under the tree';$('ptAll').innerHTML='<div class="gift">'+giftSVG()+'<p>Under the tree, in gold wrapping paper 🎁</p></div>';$('ptGo').hidden=false;$('ptGo').textContent='Start over';setTimeout(confetti,1500);setTimeout(confetti,2300);return}
+  if(!n){$('ptAll').innerHTML='';ptSetup();return}
   if(!PT.shown){PT.busy=true;$('ptGo').hidden=true;$('ptStep').textContent='';const r=c[(PT.i+1)%n];
     await drama($('stage3'),async()=>r,x=>{const k=card(x.c==null?0:x.c);$('face3').className='face '+(isRed(k.s)?'red':'');$('face3').innerHTML=(""+(corner(k,'tl'))+"<span class=\"pip\">"+(k.s)+"</span><small>"+(esc(c[PT.i].n))+" gave to</small><strong>"+(esc(x.n))+"</strong>"+(corner(k,'br')))});
     PT.shown=true;PT.busy=false;$('ptH').textContent=c[PT.i].n+' → '+r.n+'! 🎁';
@@ -798,6 +867,8 @@ async function ptNext(){if(PT.busy)return;const c=PT.c,n=c.length;
     if(PT.i+1>=n){$('ptH').textContent='That\'s everyone! 🎄';$('ptSub').textContent='The whole family circle — Merry Christmas!';$('ptGo').hidden=false;$('ptGo').textContent=PT.coin?'🪙 One more thing…':'Start over';PT.coinNext=!!PT.coin;$('ptStep').textContent='';setTimeout(confetti,1500);setTimeout(confetti,2300)}
     else{$('ptGo').hidden=false;$('ptGo').textContent='Next: '+r.n+'\'s turn →'}return}
   if(PT.i+1>=n){PT.i=0;$('ptAll').innerHTML=''}else PT.i++;ptSetup()}
+(function(){const b=$('ptFull'),de=document.documentElement;if(!b||!de.requestFullscreen)return;b.hidden=false;b.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():de.requestFullscreen()}catch(e){}};document.addEventListener('fullscreenchange',()=>{b.textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'})})();
+['ptH','ptSub'].forEach(id=>{const el=$(id);if(!el||!window.MutationObserver)return;new MutationObserver(()=>{el.classList.remove('hpop');void el.offsetWidth;el.classList.add('hpop')}).observe(el,{childList:true,characterData:true,subtree:true})});
 $('ptGo').onclick=ptNext;$('stage3').onclick=ptNext;$('ptAgain').onclick=loadParty;
 document.addEventListener('keydown',e=>{if(document.body.className==='pt'&&(e.key===' '||e.key==='Enter'||e.key==='ArrowRight')){e.preventDefault();if(!$('ptGo').hidden||PT.shown===false)ptNext()}});
 $('draw').onclick=draw;$('stage').onclick=()=>{if($('draw').style.display!=='none')draw()};
@@ -807,12 +878,25 @@ $('rvMine').onclick=()=>showJoin();
 let A=null,setT=null;
 async function loadAdmin(){try{A=await run('admin_state',P.host)}catch(e){if(/organizer/i.test(String(e&&e.message))){view('locked');$('lkTitle').textContent='Ho, ho, hold on!';$('lkSub').textContent='This table is just for the organizer. Use the invite link from the family group chat to join.'}else showOops('Couldn\'t reach the table','Check your signal, then tap Try again.');return}
   view('');renderAdmin();startLive()}
+let RM={c:null,coin:null,loading:false};
+function rmStep(){const a=A.party,b=RM.p;const p=b&&(!a||b.e>a.e||(b.e===a.e&&b.s>a.s))?b:a;return (p&&p.s)||0}
+function rmLabel(){const c=RM.c,k=rmStep(),tail='. The TV follows within about 3 seconds.';if(!RM.ok)return 'Each tap of Next presses the button on the TV'+tail;
+  if(!c||!c.length)return (RM.coin?(k%2===0?'Next tap: 🪙 reveal who has the Rodriguez Coin':'Next tap: start over'):'Each tap of Next presses the button on the TV')+tail;
+  const n=c.length,m=k%(2*n+(RM.coin?1:0));let t;
+  if(m<2*n-1){t=m%2===0?'Next tap: reveal who '+c[m/2].n+' had':'Next tap: move on to '+c[(m+1)/2].n+'\'s turn'}
+  else if(m===2*n-1&&RM.coin){t='Next tap: 🪙 reveal who has the Rodriguez Coin'}
+  else t='Next tap: start over';
+  return t+'. The TV follows within about 3 seconds.'}
+async function renderRemote(){const b=$('remoteBox');if(!b||!A)return;const S=A.settings||{},on=!!(A.canRemote&&(S.revealed||S.coinRevealed)&&A.dealtAt),key=(S.revealed?'s':'')+(S.coinRevealed?'c':'');b.hidden=!on;if(!on){RM.c=null;RM.ok=false;return}if(RM.key!==key){RM.key=key;RM.c=null;RM.coin=null;RM.ok=false}
+  $('rmNote').textContent=rmLabel();
+  if(!RM.ok&&!RM.loading){RM.loading=true;try{const s=await run1('api_state',['party-screen']);if(s){RM.c=s.revealed&&s.circle?s.circle:[];RM.coin=s.coin||null;RM.ok=true;$('rmNote').textContent=rmLabel()}}catch(e){}RM.loading=false}}
 function renderCoin(){const b=$('coinBox');if(!b||!A)return;b.hidden=!A.canCoin;if(!A.canCoin)return;
-  if(!$('coinFront').innerHTML)$('coinFront').innerHTML=coinSVG();const ok=A.dealtAt&&!A.stale&&A.coin;
-  $('coinNote').textContent=ok?'One player secretly holds the golden coin and wins the mystery gift. They find out when they scratch their ticket after drawing, and the party screen reveals it last.':'When you deal, one player (you included) secretly gets the golden coin and wins the mystery gift.';
+  if(!$('coinFront').innerHTML)$('coinFront').innerHTML=chipSVG();const ok=A.dealtAt&&!A.stale&&A.coin;b.classList.toggle('ready',!!ok);
+  $('coinNote').textContent=ok?'Someone at this table is holding it and wins the mystery gift: the one under the tree in gold wrapping paper.':'At the deal, one player (you too) secretly gets it and wins the mystery gift: the one under the tree in gold wrapping paper.';
   $('coinBack').innerHTML=ok?'<small>The coin is with</small><b>'+esc(A.coin.n)+'</b>':'<small>Not dealt yet</small>';
-  $('coinHint').textContent=ok?'Hidden from you too. Press and hold the coin to peek.':'Press and hold the coin to peek after the deal.'}
-(function(){const c=$('coinPeek');if(!c)return;let t=null;const on=e=>{if(e&&e.cancelable)e.preventDefault();clearTimeout(t);t=setTimeout(()=>{c.classList.add('on');try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}},450)},off=()=>{clearTimeout(t);c.classList.remove('on')};
+  $('coinHint').textContent=ok?'Hidden from you too. Press and hold the chip to peek.':'Hold the chip to peek after the deal.'}
+function markChip(on){document.querySelectorAll('.pcw.haschip').forEach(e=>e.classList.remove('haschip'));if(!on||!A||!A.coin||!A.dealtAt||A.stale)return;const h=A.players&&A.players.find(p=>p.name===A.coin.n&&p.status==='in');const w=h&&document.querySelector('.pcw[data-flip="'+(window.CSS&&CSS.escape?CSS.escape(h.id):h.id)+'"]');if(w)w.classList.add('haschip')}
+(function(){const c=$('coinPeek');if(!c)return;let t=null;const on=e=>{if(e&&e.cancelable)e.preventDefault();clearTimeout(t);t=setTimeout(()=>{c.classList.add('on');markChip(true);try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}},450)},off=()=>{clearTimeout(t);c.classList.remove('on');markChip(false)};
   if(window.PointerEvent){c.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(k=>c.addEventListener(k,off))}else{c.addEventListener('touchstart',on,{passive:false});c.addEventListener('touchend',off);c.addEventListener('mousedown',on);c.addEventListener('mouseup',off);c.addEventListener('mouseleave',off)}
   c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)on(e)}});c.addEventListener('keyup',off);c.addEventListener('blur',off)})();
 function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==='in'),outs=A.players.filter(p=>p.status==='out'),wl=ins.filter(p=>p.wishes.length).length;
@@ -823,10 +907,11 @@ function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==
   $('outNote').hidden=!outs.length;$('outNote').textContent=outs.length?'Sitting out this year: '+outs.map(p=>p.name).join(', '):'';
   const phById={};try{matchGuests(loadGuests(),ins).res.forEach(r=>{const ph=r.p&&phoneOf(r.g);if(ph)phById[r.p.id]=ph})}catch(e){}
   const txtLink=p=>'sms:'+phById[p.id]+'?&body='+encodeURIComponent('Hi '+p.name+'! 🎄 Here\'s your private Family Secret Santa link. It opens your own card and wish list'+(A.dealtAt&&!A.stale?' and shows who you\'re buying for':'')+'. Keep it just for you, don\'t share it: '+A.url+'?me='+p.id);
+  const chipMini=chipSVG();
   $('hand').innerHTML=ins.map(p=>{const c=card((p.card==null?0:p.card)),k=p.wishes.length;
     const back=k?'<ol class="pbl">'+p.wishes.map(i=>'<li><span>'+esc(i.t||i.b)+(i.b&&i.t?' <em>'+esc(i.b)+'</em>':'')+'</span>'+(i.u?' 🔗':'')+(money(i.p)!=null?'<b class="'+(over(i,S.budget)?'ov':'')+'">$'+esc(money(i.p))+'</b>':'')+'</li>').join('')+'</ol>':'<p class="pbe">No wishes yet</p>';
     const badges=(complete(p.wishes)?'<span class="done-badge">✓ List complete</span>':'')+(A.dealtAt&&!A.stale?(p.drew?'<span class="done-badge">✓ Drew</span>':'<span class="nodraw">Not drawn yet</span>'):'');
-    return ("<div class=\"pcw\" data-flip=\""+(esc(p.id))+"\" role=\"button\" tabindex=\"0\" aria-label=\""+(esc(p.name))+", tap to flip\"><div class=\"pcin\"><div class=\"pc pf "+(isRed(c.s)?'red':'')+"\">"+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><span class=\"pname\">"+(esc(p.name))+"</span><span class=\"pmeta\">"+(k?k+' wish'+(k>1?'es':''):'No wishes yet')+(p.hasEmail?' · ✉':'')+"</span>"+(badges)+"<span class=\"pflip\">Tap to flip</span>"+(corner(c,'br'))+"</div><div class=\"pc pb\"><span class=\"pbh\">"+(c.r)+(c.s)+" "+(esc(p.name))+"</span>"+(back)+"<div style=\"display:flex;gap:4px;min-width:0\"><button class=\"pbe-btn\" style=\"flex:1\" data-me=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Link</button>"+(phById[p.id]?'<a class="pbe-btn ptext" style="flex:1" href="'+esc(txtLink(p))+'" aria-label="Text '+esc(p.name)+' their link">Text</a>':'')+"<button class=\"pbe-btn\" style=\"flex:0 0 38px;background:#8a0a1f;font-size:15px\" data-rm=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\" aria-label=\"Remove "+(esc(p.name))+"\" title=\"Remove "+(esc(p.name))+"\">✕</button></div></div></div></div>")}).join('');
+    return ("<div class=\"pcw\" data-flip=\""+(esc(p.id))+"\" role=\"button\" tabindex=\"0\" aria-label=\""+(esc(p.name))+", tap to flip\"><span class=\"cardchip\" aria-hidden=\"true\">"+(chipMini)+"</span><div class=\"pcin\"><div class=\"pc pf "+(isRed(c.s)?'red':'')+"\">"+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><span class=\"pname\">"+(esc(p.name))+"</span><span class=\"pmeta\">"+(k?k+' wish'+(k>1?'es':''):'No wishes yet')+(p.hasEmail?' · ✉':'')+"</span>"+(badges)+"<span class=\"pflip\">Tap to flip</span>"+(corner(c,'br'))+"</div><div class=\"pc pb\"><span class=\"pbh\">"+(c.r)+(c.s)+" "+(esc(p.name))+"</span>"+(back)+"<div style=\"display:flex;gap:4px;min-width:0\"><button class=\"pbe-btn\" style=\"flex:1\" data-me=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\">Link</button>"+(phById[p.id]?'<a class="pbe-btn ptext" style="flex:1" href="'+esc(txtLink(p))+'" aria-label="Text '+esc(p.name)+' their link">Text</a>':'')+"<button class=\"pbe-btn\" style=\"flex:0 0 38px;background:#8a0a1f;font-size:15px\" data-rm=\""+(esc(p.id))+"\" data-nm=\""+(esc(p.name))+"\" aria-label=\"Remove "+(esc(p.name))+"\" title=\"Remove "+(esc(p.name))+"\">✕</button></div></div></div></div>")}).join('');
   const opts=['','20','25','50','75','100'],custom=S.budget&&!opts.includes(S.budget);
   $('budget').innerHTML=opts.map(o=>("<button class=\"chip\" data-b=\""+(o)+"\" aria-pressed=\""+((S.budget||'')===o)+"\">"+(o?'$'+o:'Not yet')+"</button>")).join('')+("<input id=\"bcustom\" inputmode=\"decimal\" placeholder=\"Other $\" value=\""+(custom?esc(S.budget):'')+"\" aria-label=\"Custom budget\">");
   for(const k of ['date','host'])if(document.activeElement!==$(k))$(k).value=S[k]||'';
@@ -837,9 +922,11 @@ function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==
   $('dealwarn').innerHTML=A.dealtAt&&A.stale?'<div class="warn">Someone joined or left since the deal. Tap <b>Update the deal</b> — only the people next to them in the circle get a new person. Everyone else keeps theirs.</div>':'';
   const rb=$('revealBox');rb.hidden=!A.dealtAt;
   if(A.dealtAt){if(!A.canReveal){$('rvlNote').textContent='Coming soon: this needs a quick update on the Google side first. Ask Claude next time you\'re at your PC.';$('rvlBtns').hidden=true}
-    else{$('rvlBtns').hidden=false;$('rvlNote').innerHTML=S.revealed?'<b>Revealed! 🎉</b> Everyone\'s link now shows who their Secret Santa was. Open the party screen on a TV or laptop to reveal the whole circle together.':'On exchange day, tap this and everyone\'s link gets a <b>Who was MY Secret Santa?</b> button. Until then it stays secret — even from you.';
-      $('rvlGo').textContent=S.revealed?'Hide the reveal again':'Start the big reveal';$('rvlGo').className=S.revealed?'btn':'gold'}}
-  renderMissing();renderLive();renderCoin();
+    else{$('rvlBtns').hidden=false;const cr=!!A.canCoinReveal;
+      $('rvlNote').innerHTML=(S.revealed?'<b>Santas revealed! 🎉</b> Everyone\'s link shows who their Secret Santa was.':'<b>Santa reveal:</b> everyone\'s link gets a <b>Who was MY Secret Santa?</b> button, and the TV shows the whole circle. Skip it if the family wants to keep that secret.')+(cr?'<br>'+(S.coinRevealed?'<b>Coin revealed! 🪙</b> The TV shows who holds the Rodriguez Coin.':'<b>Coin reveal:</b> the TV shows who holds the Rodriguez Coin. It works by itself or after the Santas.'):'')+'<br>The two are separate. Start one, the other, or both.';
+      $('rvlGo').textContent=S.revealed?'Hide the Santa reveal':'Start the Santa reveal';$('rvlGo').className=S.revealed?'btn':'gold';
+      $('rvlCoin').hidden=!cr;$('rvlCoin').textContent=S.coinRevealed?'Hide the coin reveal':'Start the coin reveal';$('rvlCoin').className=S.coinRevealed?'btn':'gold'}}
+  renderMissing();renderLive();renderCoin();renderRemote();
 }
 async function setSetting(obj,quiet){try{A.settings=await run('admin_settings',P.host,obj);if(!quiet)renderAdmin();else toast('Saved')}catch(e){toast(errMsg(e))}}
 async function removePlayer(id,nm){if(!confirmTap('rm'+id,'Tap Remove again to take '+nm+' off'))return;try{await run('admin_remove',P.host,id);toast(nm+' removed');await loadAdmin()}catch(e){toast(errMsg(e))}}
@@ -889,7 +976,12 @@ $('expTxt').onclick=()=>{if(!A||!(A.players||[]).length){toast('No one has joine
   (A.players||[]).filter(p=>(p.wishes||[]).length).forEach(p=>{t+='\n'+p.name+(p.status==='out'?' (sat out)':'')+'\n';(p.wishes||[]).forEach(i=>{const pr=money(i.p);t+='• '+(i.t||i.b||'Gift')+(i.b&&i.t?' — '+i.b:'')+(pr!=null?' ($'+pr+')':'')+(i.n?' · '+i.n:'')+(i.u?'\n  '+i.u:'')+'\n'})});
   copy(t,$('expTxt'),'Copied every wish list — paste it into Notes to keep it');};
 $('rvlGo').onclick=async()=>{const S=A.settings||{},on=!S.revealed;if(on&&!confirmTap('rvl','Tap again to reveal — everyone will see who their Secret Santa was'))return;
-  try{await run('admin_settings',P.host,{revealed:on});if(on){confetti();toast('Revealed! Everyone can see who had them now 🎉',5000)}else toast('Hidden again');await loadAdmin()}catch(e){toast(errMsg(e))}};
+  try{await run('admin_settings',P.host,{revealed:on});if(on){confetti();toast('Santas revealed! Everyone can see who had them now 🎉',5000)}else toast('Hidden again');await loadAdmin()}catch(e){toast(errMsg(e))}};
+$('rvlCoin').onclick=async()=>{const S=A.settings||{},on=!S.coinRevealed;if(on&&!confirmTap('rvc','Tap again — the TV will be able to show who has the coin'))return;
+  try{await run('admin_settings',P.host,{coinRevealed:on});toast(on?'Coin reveal is on 🪙 Use the TV remote to show it':'Coin reveal hidden again',5000);await loadAdmin()}catch(e){toast(errMsg(e))}};
+$('rmNext').onclick=async()=>{const b=$('rmNext');b.disabled=true;try{RM.p=A.party=await run('admin_party',P.host,'next');$('rmNote').textContent=rmLabel();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}catch(e){toast(errMsg(e))}setTimeout(()=>{b.disabled=false},1200)};
+$('rmRestart').onclick=async()=>{if(!confirmTap('rmr','Tap again to send the TV back to Santa 1'))return;try{RM.p=A.party=await run('admin_party',P.host,'restart');$('rmNote').textContent=rmLabel();toast('TV is back at the start')}catch(e){toast(errMsg(e))}};
+$('rmCopy').onclick=e=>copy((A&&A.url||location.pathname)+'?party=1',e.currentTarget,'TV link copied — send it to whoever is at the TV');
 $('rvlParty').onclick=()=>{window.open((A&&A.url||location.pathname)+'?party=1','_blank')};
 
 function guestStats(){const guests=loadGuests(),pl=(A&&A.players)||[];if(!guests.length)return null;const {res}=matchGuests(guests,pl);
