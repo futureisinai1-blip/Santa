@@ -384,6 +384,25 @@ body.wait #setup,body.outv #setup,body.locked #setup,body.jn #setup,body.rv #set
 a.pbe-btn.ptext{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#1f7a46;color:#fff;font-weight:600}
 
 html,body{overflow-x:clip}
+.scratch{position:relative;max-width:300px;min-height:200px;margin:10px auto 8px;border-radius:16px;overflow:hidden;background:#fbf6ea;color:#3b2a06;box-shadow:0 0 0 3px #d9a93c,0 10px 24px rgba(0,0,0,.35)}
+.scratch .sres{padding:16px 16px 14px;text-align:center}
+.scratch .sres svg{width:92px;height:92px;display:block;margin:0 auto 4px}
+.scratch .sres h3{margin:4px 0;font-family:'Playfair Display',Georgia,serif;font-size:19px;color:#5a1018}
+.scratch .sres p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#3b2a06}
+.scratch .snocoin{font-size:54px;line-height:1.1;margin:8px 0 2px}
+.scratch canvas{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.scratch canvas.gone{opacity:0;pointer-events:none}
+.scrbtn{display:block;margin:6px auto 4px;font-size:13px}
+.coinpeek{position:relative;display:block;width:150px;height:150px;margin:10px auto 4px;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;-webkit-perspective:800px;perspective:800px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer;min-height:0}
+.coinpeek .cin{position:absolute;top:0;left:0;right:0;bottom:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .5s ease}
+.coinpeek.on .cin{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.coinpeek .cf,.coinpeek .cb{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.coinpeek .cf svg{width:100%;height:100%;display:block}
+.coinpeek .cb{-webkit-transform:rotateY(180deg);transform:rotateY(180deg);background:#e8bd52;box-shadow:inset 0 0 0 7px #8a6418,inset 0 0 0 10px #d9a93c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;color:#3b2a06}
+.coinpeek .cb small{font-size:12px;font-weight:500;opacity:.85}
+.coinpeek .cb b{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.15;color:#5a1018;word-break:break-word}
+.face.coinface{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fbf6ea}
+.face.coinface svg{width:120px;height:120px;display:block;margin:0 auto 6px}
 </style>
 </head>
 <body class="locked">
@@ -428,6 +447,9 @@ html,body{overflow-x:clip}
     <h2>Deal the cards</h2>
     <div class="dealrow"><button class="gold" id="deal">Shuffle &amp; deal</button><span class="tag" id="dealt"></span></div>
     <label class="chk"><input type="checkbox" id="dealMail" checked> Email everyone their draw link when I deal</label>
+    <div id="coinBox" hidden style="margin-top:22px"><h2>🪙 The Rodriguez Coin</h2><p class="note" id="coinNote" style="margin-top:0"></p>
+      <button type="button" class="coinpeek" id="coinPeek" aria-label="Press and hold to peek who has the coin"><span class="cin"><span class="cf" id="coinFront"></span><span class="cb" id="coinBack"></span></span></button>
+      <p class="note" id="coinHint" style="text-align:center"></p></div>
     <div id="revealBox" hidden style="margin-top:22px"><h2>🎁 The big reveal</h2><p class="note" id="rvlNote" style="margin-top:0"></p>
       <div class="dealrow" id="rvlBtns"><button class="gold" id="rvlGo">Start the big reveal</button><button class="btn" id="rvlParty">Open the party screen</button></div></div>
     <div class="dealrow" id="remindRow" hidden style="margin-top:12px"><button class="btn" id="remind">Remind people who haven't drawn</button></div>
@@ -716,14 +738,39 @@ async function drama(st,getData,setFace){const reduce=matchMedia('(prefers-reduc
   setFace(data);await sleep(Math.max(0,2150-(Date.now()-t0)));clearInterval(iv);drum.className='drum';
   st.classList.remove('shuf');st.classList.add('up','boom');try{navigator.vibrate&&navigator.vibrate([25,40,70])}catch(e){}
   setTimeout(confetti,reduce?0:350);setTimeout(confetti,reduce?0:1100);setTimeout(()=>spot.classList.remove('on'),reduce?400:1900);await sleep(reduce?200:900);return data}
+let coinN=0;function coinSVG(){const cid='csh'+(++coinN),fl='<g fill="#fbf6ea"><path d="M0 -13 C5 -7 5 -2 0 4 C-5 -2 -5 -7 0 -13Z"/><path d="M-1 0 C-8 -6 -12 0 -7 4 C-5 1 -3 1 -1 3Z"/><path d="M1 0 C8 -6 12 0 7 4 C5 1 3 1 1 3Z"/><rect x="-6" y="3" width="12" height="3" rx="1"/><path d="M-2 6 L2 6 L1 11 L-1 11Z"/></g>';
+  const at=(x,y)=>'<g transform="translate('+x+' '+y+')">'+fl+'</g>',sh='M113 78 L267 78 L267 175 C267 230 230 262 190 280 C150 262 113 230 113 175Z';
+  return '<svg viewBox="18 18 344 344" aria-hidden="true" focusable="false"><circle cx="190" cy="190" r="170" fill="#8a6418"/><circle cx="190" cy="190" r="162" fill="#d9a93c"/><circle cx="190" cy="190" r="146" fill="none" stroke="#8a6418" stroke-width="2"/><circle cx="190" cy="190" r="140" fill="#e8bd52"/>'+
+  '<path d="M105 70 L275 70 L275 175 C275 235 235 270 190 290 C145 270 105 235 105 175Z" fill="#8a6418"/><path d="'+sh+'" fill="#b3202e"/>'+
+  '<clipPath id="'+cid+'"><path d="'+sh+'"/></clipPath><g clip-path="url(#'+cid+')"><path d="M100 70 L128 70 L280 260 L280 290 L252 290 L100 100Z" fill="#f0c44c"/><path d="M280 70 L252 70 L100 260 L100 290 L128 290 L280 100Z" fill="#f0c44c"/></g>'+
+  at(190,112)+at(140,172)+at(240,172)+at(190,238)+
+  '<path d="M88 270 L120 262 L120 300 L88 306 L98 288Z" fill="#c9c2b0"/><path d="M292 270 L260 262 L260 300 L292 306 L282 288Z" fill="#c9c2b0"/>'+
+  '<path d="M116 262 C160 275 220 275 264 262 L264 298 C220 311 160 311 116 298Z" fill="#fbf6ea" stroke="#8a6418" stroke-width="1.5"/>'+
+  '<text x="190" y="291" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="21" letter-spacing="2" fill="#5a1018">Rodriguez</text></svg>'}
+function scratchHTML(win){return '<div class="scratch" id="scr"><div class="sres">'+(win?coinSVG()+'<h3>You found the Rodriguez Coin! 🪙</h3><p>You win the <b>mystery gift</b>. Shh, keep it a secret until the party!</p>':'<div class="snocoin">🃏</div><h3>No coin this time</h3><p>Someone in the family is holding the Rodriguez Coin and the mystery gift. Find out at the party!</p>')+'</div><canvas id="scrC" aria-hidden="true"></canvas></div><button class="btn scrbtn" id="scrBtn">Tap to reveal your ticket</button>'}
+function setupScratch(win){const key='fss-scr-'+token,box=$('scr'),cv=$('scrC'),btn=$('scrBtn');if(!box)return;let done=false;
+  const finish=()=>{if(done)return;done=true;cv.classList.add('gone');btn.style.display='none';try{localStorage.setItem(key,'1')}catch(e){}if(win){confetti();setTimeout(confetti,700)}};
+  let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}
+  if(seen){cv.style.display='none';btn.style.display='none';return}
+  btn.onclick=finish;
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=box.clientWidth||280,h=box.clientHeight||180;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext('2d');if(!x){btn.style.display='';return}
+  x.scale(dpr,dpr);x.fillStyle='#c9a24a';x.fillRect(0,0,w,h);x.fillStyle='#d9b45e';for(let i=0;i<w;i+=10)for(let j=(i/10)%2?5:0;j<h;j+=10)x.fillRect(i,j,3,3);
+  x.fillStyle='#5a3f0c';x.textAlign='center';x.font='700 20px Outfit,system-ui,sans-serif';x.fillText('Scratch here 🪙',w/2,h/2-4);x.font='500 13px Outfit,system-ui,sans-serif';x.fillText('Rub with your finger',w/2,h/2+18);
+  x.globalCompositeOperation='destination-out';let down=false,moves=0;
+  const pt=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]};
+  const rub=e=>{if(!down||done)return;if(e.cancelable)e.preventDefault();const [a,b]=pt(e);x.beginPath();x.arc(a,b,20,0,Math.PI*2);x.fill();if(++moves%8===0)check()};
+  const check=()=>{try{const d=x.getImageData(0,0,cv.width,cv.height).data;let clear=0,n=0;for(let i=3;i<d.length;i+=4*97){n++;if(d[i]<40)clear++}if(clear/n>.45)finish()}catch(e){finish()}};
+  const start=e=>{down=true;rub(e)},end=()=>{down=false};
+  if(window.PointerEvent){cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}start(e)});cv.addEventListener('pointermove',rub);cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
+  else{cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',rub,{passive:false});cv.addEventListener('touchend',end);cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',rub);window.addEventListener('mouseup',end)}}
 async function draw(){$('draw').style.display='none';$('rvSub').textContent='Shuffling the deck…';
   try{await drama($('stage'),()=>run('api_draw',token),p=>{const c=card((p.c==null?0:p.c));
     $('face').className='face '+(isRed(c.s)?'red':'');
     $('face').innerHTML=(""+(corner(c,'tl'))+"<span class=\"pip\">"+(c.s)+"</span><small>You're Secret Santa for</small><strong>"+(esc(p.r))+"</strong>"+(corner(c,'br')));drawData=p})}
   catch(e){$('draw').style.display='';$('rvSub').textContent='Tap the deck to draw your person. Keep it a secret!';toast(errMsg(e));return}
   const p=drawData,cdT=countdown(p.d);$('rvSub').textContent='Your person is…';
-  $('info').innerHTML='<h2>'+esc(p.r)+"'s wish list</h2>"+listHTML(p.w,p.b,true)+'<div class="facts"><span>Spend <b>'+esc(budgetText(p.b))+'</b>'+(p.b?' — not a penny more':'')+'</span>'+(p.d?'<span>Exchange <b>'+esc(p.d)+'</b></span>':'')+'</div><p class="note">Their list updates if they change it, so open this link again before you shop. Shh, and Merry Christmas!</p>'+(cdT?'<p><span class="cd">'+esc(cdT)+'</span></p>':'')+'<div class="who">'+whoHTML(p.roster,"Who's playing")+'</div>';
-  setTimeout(()=>{$('info').classList.add('on');$('rvMine').style.display=''},400)}
+  $('info').innerHTML='<h2>'+esc(p.r)+"'s wish list</h2>"+listHTML(p.w,p.b,true)+'<div class="facts"><span>Spend <b>'+esc(budgetText(p.b))+'</b>'+(p.b?' — not a penny more':'')+'</span>'+(p.d?'<span>Exchange <b>'+esc(p.d)+'</b></span>':'')+'</div><p class="note">Their list updates if they change it, so open this link again before you shop. Shh, and Merry Christmas!</p>'+(cdT?'<p><span class="cd">'+esc(cdT)+'</span></p>':'')+(p.coin!==undefined?'<h2 style="margin-top:18px">🪙 Your scratch ticket</h2>'+scratchHTML(!!p.coin):'')+'<div class="who">'+whoHTML(p.roster,"Who's playing")+'</div>';
+  setTimeout(()=>{$('info').classList.add('on');$('rvMine').style.display='';if(p.coin!==undefined)requestAnimationFrame(()=>setupScratch(!!p.coin))},400)}
 /* reveal day: who was MY Santa */
 function openSanta(){const s=G&&G.santa;if(!s)return;$('sr').hidden=false;document.documentElement.classList.add('noscroll');$('srAfter').hidden=true;$('srGo').style.display='';$('srH').textContent='Who was your Secret Santa?';$('srSub').textContent='Someone in the family has been shopping just for you…';$('stage2').classList.remove('up','boom')}
 $('rvSanta').onclick=openSanta;
@@ -737,15 +784,18 @@ let PT={c:[],i:0,shown:false};
 async function loadParty(){view('pt');$('ptGo').hidden=true;$('ptAgain').hidden=true;$('ptSub').textContent='Getting the deck…';$('ptStep').textContent='';$('ptAll').innerHTML='';
   let s;try{s=await run('api_state','party-screen')}catch(e){$('ptSub').textContent='Couldn\'t reach the deck — check the Wi-Fi.';$('ptAgain').hidden=false;return}
   if(!s.revealed||!s.circle||s.circle.length<2){$('ptH').textContent='The big reveal 🎄';$('ptSub').textContent='The reveal hasn\'t started yet. The organizer will start it on exchange day.';$('ptAgain').hidden=false;return}
-  PT={c:s.circle,i:0,shown:false};ptSetup()}
+  PT={c:s.circle,i:0,shown:false,coin:s.coin||null};ptSetup()}
 function ptSetup(){const c=PT.c,n=c.length,g=c[PT.i];$('stage3').classList.remove('up','boom');
   $('ptH').textContent=g.n+' was Secret Santa for…';$('ptSub').textContent='Santa '+(PT.i+1)+' of '+n;$('ptGo').hidden=false;$('ptGo').textContent='Reveal';$('ptStep').textContent='Tap Reveal, press the space bar, or tap the deck';PT.shown=false}
 async function ptNext(){if(PT.busy)return;const c=PT.c,n=c.length;
+  if(PT.coinNext){PT.coinNext=false;PT.busy=true;$('ptGo').hidden=true;$('ptAll').innerHTML='';$('ptH').textContent='Who\'s holding the Rodriguez Coin? 🪙';$('ptSub').textContent='One of you has had it this whole time…';
+    await drama($('stage3'),async()=>PT.coin,x=>{$('face3').className='face coinface';$('face3').innerHTML=coinSVG()+'<small>The mystery gift goes to</small><strong>'+esc(x.n)+'</strong>'});
+    PT.busy=false;$('ptH').textContent=PT.coin.n+' has the coin! 🪙🎁';$('ptSub').textContent='Come get your mystery gift!';$('ptGo').hidden=false;$('ptGo').textContent='Start over';setTimeout(confetti,1500);setTimeout(confetti,2300);return}
   if(!PT.shown){PT.busy=true;$('ptGo').hidden=true;$('ptStep').textContent='';const r=c[(PT.i+1)%n];
     await drama($('stage3'),async()=>r,x=>{const k=card(x.c==null?0:x.c);$('face3').className='face '+(isRed(k.s)?'red':'');$('face3').innerHTML=(""+(corner(k,'tl'))+"<span class=\"pip\">"+(k.s)+"</span><small>"+(esc(c[PT.i].n))+" gave to</small><strong>"+(esc(x.n))+"</strong>"+(corner(k,'br')))});
     PT.shown=true;PT.busy=false;$('ptH').textContent=c[PT.i].n+' → '+r.n+'! 🎁';
     $('ptAll').innerHTML='<div class="chain">'+c.slice(0,PT.i+2>n?n:PT.i+2).map((x,j)=>'<span class="link">'+esc(x.n)+'</span>').join('<span class="arr">→</span>')+(PT.i+1>=n?'<span class="arr">→</span><span class="link">'+esc(c[0].n)+'</span>':'')+'</div>';
-    if(PT.i+1>=n){$('ptH').textContent='That\'s everyone! 🎄';$('ptSub').textContent='The whole family circle — Merry Christmas!';$('ptGo').hidden=false;$('ptGo').textContent='Start over';$('ptStep').textContent='';setTimeout(confetti,1500);setTimeout(confetti,2300)}
+    if(PT.i+1>=n){$('ptH').textContent='That\'s everyone! 🎄';$('ptSub').textContent='The whole family circle — Merry Christmas!';$('ptGo').hidden=false;$('ptGo').textContent=PT.coin?'🪙 One more thing…':'Start over';PT.coinNext=!!PT.coin;$('ptStep').textContent='';setTimeout(confetti,1500);setTimeout(confetti,2300)}
     else{$('ptGo').hidden=false;$('ptGo').textContent='Next: '+r.n+'\'s turn →'}return}
   if(PT.i+1>=n){PT.i=0;$('ptAll').innerHTML=''}else PT.i++;ptSetup()}
 $('ptGo').onclick=ptNext;$('stage3').onclick=ptNext;$('ptAgain').onclick=loadParty;
@@ -757,6 +807,14 @@ $('rvMine').onclick=()=>showJoin();
 let A=null,setT=null;
 async function loadAdmin(){try{A=await run('admin_state',P.host)}catch(e){if(/organizer/i.test(String(e&&e.message))){view('locked');$('lkTitle').textContent='Ho, ho, hold on!';$('lkSub').textContent='This table is just for the organizer. Use the invite link from the family group chat to join.'}else showOops('Couldn\'t reach the table','Check your signal, then tap Try again.');return}
   view('');renderAdmin();startLive()}
+function renderCoin(){const b=$('coinBox');if(!b||!A)return;b.hidden=!A.canCoin;if(!A.canCoin)return;
+  if(!$('coinFront').innerHTML)$('coinFront').innerHTML=coinSVG();const ok=A.dealtAt&&!A.stale&&A.coin;
+  $('coinNote').textContent=ok?'One player secretly holds the golden coin and wins the mystery gift. They find out when they scratch their ticket after drawing, and the party screen reveals it last.':'When you deal, one player (you included) secretly gets the golden coin and wins the mystery gift.';
+  $('coinBack').innerHTML=ok?'<small>The coin is with</small><b>'+esc(A.coin.n)+'</b>':'<small>Not dealt yet</small>';
+  $('coinHint').textContent=ok?'Hidden from you too. Press and hold the coin to peek.':'Press and hold the coin to peek after the deal.'}
+(function(){const c=$('coinPeek');if(!c)return;let t=null;const on=e=>{if(e&&e.cancelable)e.preventDefault();clearTimeout(t);t=setTimeout(()=>{c.classList.add('on');try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}},450)},off=()=>{clearTimeout(t);c.classList.remove('on')};
+  if(window.PointerEvent){c.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(k=>c.addEventListener(k,off))}else{c.addEventListener('touchstart',on,{passive:false});c.addEventListener('touchend',off);c.addEventListener('mousedown',on);c.addEventListener('mouseup',off);c.addEventListener('mouseleave',off)}
+  c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)on(e)}});c.addEventListener('keyup',off);c.addEventListener('blur',off)})();
 function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==='in'),outs=A.players.filter(p=>p.status==='out'),wl=ins.filter(p=>p.wishes.length).length;
   capNow=S.budget||'';$('tblCd').textContent=countdown(S.date);if(document.activeElement!==$('notifyJoin'))$('notifyJoin').checked=S.notifyJoin!==false;
   const drewN=ins.filter(p=>p.drew).length;
@@ -781,7 +839,7 @@ function renderAdmin(){const S=A.settings||{},ins=A.players.filter(p=>p.status==
   if(A.dealtAt){if(!A.canReveal){$('rvlNote').textContent='Coming soon: this needs a quick update on the Google side first. Ask Claude next time you\'re at your PC.';$('rvlBtns').hidden=true}
     else{$('rvlBtns').hidden=false;$('rvlNote').innerHTML=S.revealed?'<b>Revealed! 🎉</b> Everyone\'s link now shows who their Secret Santa was. Open the party screen on a TV or laptop to reveal the whole circle together.':'On exchange day, tap this and everyone\'s link gets a <b>Who was MY Secret Santa?</b> button. Until then it stays secret — even from you.';
       $('rvlGo').textContent=S.revealed?'Hide the reveal again':'Start the big reveal';$('rvlGo').className=S.revealed?'btn':'gold'}}
-  renderMissing();renderLive();
+  renderMissing();renderLive();renderCoin();
 }
 async function setSetting(obj,quiet){try{A.settings=await run('admin_settings',P.host,obj);if(!quiet)renderAdmin();else toast('Saved')}catch(e){toast(errMsg(e))}}
 async function removePlayer(id,nm){if(!confirmTap('rm'+id,'Tap Remove again to take '+nm+' off'))return;try{await run('admin_remove',P.host,id);toast(nm+' removed');await loadAdmin()}catch(e){toast(errMsg(e))}}
